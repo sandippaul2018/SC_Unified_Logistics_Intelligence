@@ -1,0 +1,98 @@
+
+STANDARD OPERATING PROCEDURE: CUSTOMS COMPLIANCE AND HOLDS
+==========================================================
+
+Document ID: SOP-CUSTOMS-003
+Version: 4.0
+Effective Date: January 15, 2025
+Last Updated: December 10, 2025
+
+PURPOSE:
+Define procedures for managing customs holds, inspections, and compliance issues
+to expedite clearance and minimize delay impacts.
+
+SCOPE:
+All international shipments requiring customs clearance at ports of entry.
+
+PRE-CLEARANCE REQUIREMENTS:
+
+1. DOCUMENTATION CHECKLIST:
+   - Commercial Invoice (3 copies, certified)
+   - Bill of Lading (original and 2 copies)
+   - Packing List (detailed item-level description)
+   - Certificate of Origin (if preferential tariff claimed)
+   - Import License (where applicable)
+   - Safety Data Sheets (for hazardous materials)
+
+2. ELECTRONIC FILING:
+   - Submit customs declaration 72 hours before vessel arrival
+   - Ensure Harmonized System (HS) codes are accurate
+   - Declare actual cargo value (under-valuation triggers auto-hold)
+   - Include complete shipper and consignee details
+
+CUSTOMS HOLD RESPONSE:
+
+LEVEL 1 - DOCUMENTATION REVIEW:
+- Timeline: Typically resolved in 24-48 hours
+- Action: Customs broker submits missing/corrected documents
+- Communication: Update customer within 4 hours of hold notification
+
+LEVEL 2 - PHYSICAL INSPECTION:
+- Timeline: 3-5 business days
+- Action: Coordinate inspection scheduling with customs
+- Ensure cargo is accessible for inspection
+- Inspector accompaniment by licensed customs broker
+- Photo documentation of inspection process
+
+LEVEL 3 - REGULATORY INVESTIGATION:
+- Timeline: 7-14 days or longer
+- Action: Engage legal counsel specializing in customs law
+- Prepare detailed compliance reports
+- Executive escalation to customer
+- Consider duty payment under protest
+
+COMMON HOLD REASONS AND RESOLUTIONS:
+
+Valuation Disputes:
+- Provide comparable transaction evidence
+- Submit supplier invoices and payment records
+- Engage licensed appraiser if necessary
+
+HS Code Classification Issues:
+- Request binding ruling from customs authority
+- Provide technical product specifications
+- Engage product classification specialist
+
+Missing Documentation:
+- Courier original documents via express service
+- Obtain certified true copies if originals unavailable
+- Notarization may be required
+
+RED FLAGS TO AVOID:
+- Inconsistent cargo descriptions across documents
+- Under-declaration of cargo value by >10%
+- Vague or generic product descriptions
+- Missing required certifications (FDA, EPA, FCC, etc.)
+- Incorrect country of origin declarations
+
+EXPEDITED CLEARANCE PROGRAMS:
+
+Trusted Trader Status:
+- Maintain compliance history above 98%
+- Reduced inspection rates (2% vs. 15% standard)
+- Priority processing for members
+
+Pre-Arrival Processing:
+- Submit complete documentation 120 hours in advance
+- Receive conditional clearance before vessel arrival
+- Immediate release upon cargo availability
+
+ESCALATION PROCEDURES:
+- Customs holds >5 days: Notify Director of Compliance
+- Customer impact >$10,000: Executive notification required
+- Potential penalties: Immediate legal counsel engagement
+
+COMPLIANCE CONTACTS:
+Customs Broker: broker@customspartners.com
+Legal Compliance: legal@logistics.com
+Emergency Line: +1-555-0300 (24/7)

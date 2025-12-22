@@ -1,0 +1,56 @@
+From: carrier_ops@logistics.com
+To: internal_support@titanium_goods.com
+Subject: URGENT: Delay Update for Shipment SHP-0365
+Date: December 17, 2025 at 06:53 PM
+Priority: HIGH
+
+Dear Logistics Team,
+
+This is an urgent notification regarding shipment SHP-0365 currently operated by Yang Ming.
+
+SHIPMENT DETAILS:
+-----------------
+Shipment ID: SHP-0365
+Carrier: Yang Ming
+Route: Dubai, UAE → Rotterdam, Netherlands
+Current Status: DELAYED
+
+DELAY INFORMATION:
+------------------
+Reason: Customs Hold
+Delay Duration: 44 hours (1 days, 20 hours)
+
+Original ETA: December 21, 2025 at 09:53 AM
+Revised ETA: December 23, 2025 at 05:53 AM
+
+SITUATION EXPLANATION:
+----------------------
+The shipment has been flagged for additional customs inspection at the port. Documentation discrepancies have been identified and are being resolved with customs authorities.
+
+ACTIONS TAKEN:
+--------------
+1. Immediate notification sent to all stakeholders
+2. Alternative routing options being evaluated
+3. Real-time monitoring activated for this shipment
+4. Daily status updates scheduled until resolution
+5. Compensation assessment initiated per service level agreement
+
+NEXT STEPS:
+-----------
+- Our operations team is in constant communication with Yang Ming
+- We will provide the next update within 24 hours or sooner if significant developments occur
+- For urgent queries, please contact our emergency hotline: +1-555-LOGISTICS
+
+We sincerely apologize for any inconvenience this delay may cause and appreciate your patience as we work to resolve this situation.
+
+Best regards,
+
+Operations Center
+Global Logistics Network
+24/7 Support: support@logistics.com
+Emergency Hotline: +1-555-0100
+
+---
+This is an automated notification from our Shipment Tracking System.
+Shipment Reference: SHP-0365
+Generated: 2025-12-17 18:53:00

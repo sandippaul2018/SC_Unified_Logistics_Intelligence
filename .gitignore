@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual Environment
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment
+.env
+.env.local
+
+# Jupyter
+.ipynb_checkpoints
+
+# Data (optional - uncomment if needed)
+# data/synthetic/*.csv
+# data/documents/*.pdf
+
+# ChromaDB
+chroma_data/
+*.db
+
+# Models (cache)
+.cache/
+models/
+
+# OS
+.DS_Store
+Thumbs.db
+nul
+
+# Logs
+*.log

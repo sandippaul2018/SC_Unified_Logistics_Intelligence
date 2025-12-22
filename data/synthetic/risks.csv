@@ -1,0 +1,4 @@
+RiskID,Type,Description,Severity,Lat,Long,Radius_km,Risk_Factor
+RISK-001,Hurricane,Hurricane Zeta - Category 4 storm in North Atlantic,CRITICAL,28.5,-65.0,600,Hurricane Warning
+RISK-002,Port Strike,Dockworkers strike at European ports - indefinite duration,HIGH,53.5511,9.9937,80,Port Strike
+RISK-003,Geopolitical,Maritime security threat in Red Sea shipping lane,HIGH,15.5,42.0,500,Customs Hold

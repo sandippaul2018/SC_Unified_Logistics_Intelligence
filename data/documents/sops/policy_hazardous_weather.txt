@@ -1,0 +1,69 @@
+
+STANDARD OPERATING PROCEDURE: HAZARDOUS WEATHER PROTOCOLS
+=========================================================
+
+Document ID: SOP-WEATHER-001
+Version: 3.2
+Effective Date: January 1, 2025
+Last Updated: December 15, 2025
+
+PURPOSE:
+This SOP establishes protocols for vessel operations during hazardous weather conditions
+to ensure crew safety, cargo integrity, and compliance with international maritime regulations.
+
+SCOPE:
+Applies to all vessels operated by our logistics network, including container ships,
+bulk carriers, and specialized cargo vessels.
+
+DEFINITIONS:
+- Category 4 Hurricane: Wind speeds 130-156 mph (209-251 km/h)
+- Tropical Storm: Wind speeds 39-73 mph (63-118 km/h)
+- Severe Weather Advisory: Official warning issued by meteorological authorities
+
+PROCEDURES:
+
+1. HURRICANE RESPONSE (Category 3-5):
+   - All vessels must reroute at least 200 nautical miles from the projected hurricane path
+   - If within 500 miles of a Category 4+ hurricane, seek nearest safe harbor immediately
+   - Maintain continuous communication with fleet operations center every 4 hours
+   - Secure all cargo and deck equipment according to heavy weather protocol
+   - Ballast tanks must be adjusted to optimal stability configuration
+
+2. TROPICAL STORM RESPONSE:
+   - Reduce speed to safe maneuvering velocity (typically 8-12 knots)
+   - Alter course to avoid storm center, maintaining 100+ nautical miles distance
+   - Update ETA estimates and notify all stakeholders of delay
+   - Conduct hourly weather monitoring and assessment
+
+3. COMMUNICATION PROTOCOLS:
+   - Immediate notification to Operations Center when weather advisory is received
+   - Update customers within 2 hours of any route deviation
+   - Daily status reports during extended weather delays
+   - Post-storm damage assessment and reporting within 6 hours of weather clearing
+
+4. CARGO PROTECTION:
+   - Double-lash all containers and secure loose items
+   - Climate-controlled cargo must maintain temperature logs throughout deviation
+   - Hazardous materials must be inspected before and after weather event
+   - Document any cargo damage with timestamped photos
+
+5. CREW SAFETY:
+   - All personnel must wear appropriate safety equipment during heavy weather
+   - Non-essential crew confined to quarters during severe conditions
+   - Emergency drills conducted within 24 hours of weather advisory
+   - Medical supplies and emergency equipment verified and accessible
+
+ESCALATION:
+- Vessel Captain has final authority on all weather-related decisions
+- Fleet Operations Manager must approve all route deviations exceeding 100 nautical miles
+- Executive notification required for weather delays exceeding 48 hours
+
+COMPLIANCE:
+Failure to follow these procedures may result in:
+- Disciplinary action for vessel crew
+- Insurance claim denial
+- Regulatory penalties from maritime authorities
+
+For questions or clarifications, contact:
+Fleet Safety Department: safety@logistics.com
+Operations Center: +1-555-0100 (24/7)

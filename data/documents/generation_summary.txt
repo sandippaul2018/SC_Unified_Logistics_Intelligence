@@ -1,0 +1,56 @@
+
+======================================================================
+DOCUMENT GENERATION SUMMARY REPORT
+======================================================================
+
+Generated: December 17, 2025 at 06:53 PM
+
+STATISTICS:
+-----------
+Total Shipments in Database: 500
+At-Risk Shipments (with Risk Zones): 15
+  ├─ Delayed: 14
+  └─ Rerouted: 1
+Email Threads Generated: 15
+SOP Documents Generated: 5
+Total Documents Created: 20
+
+OUTPUT DIRECTORIES:
+-------------------
+Email Threads: data/documents\emails
+SOP Documents: data/documents\sops
+
+SHIPMENT STATUS BREAKDOWN:
+--------------------------
+In-Transit: 481 shipments
+Delayed: 14 shipments
+Delivered: 4 shipments
+Rerouted: 1 shipments
+
+RISK FACTOR DISTRIBUTION (At-Risk Shipments):
+----------------------------------------------
+Hurricane Warning: 6 occurrences
+Port Strike: 5 occurrences
+Customs Hold: 3 occurrences
+Rerouted via AI: 1 occurrences
+
+======================================================================
+✅ DOCUMENT GENERATION COMPLETE
+======================================================================
+
+All documents are ready for RAG (Retrieval Augmented Generation) system ingestion.
+
+The generated documents include:
+1. Email threads with real ShipmentIDs from the database
+2. Detailed delay explanations and ETAs
+3. Comprehensive SOP documents for various scenarios
+4. Realistic communication formats and professional language
+
+Next Steps:
+-----------
+1. Verify document content in the output directories
+2. Configure RAG system to ingest these text files
+3. Test retrieval accuracy with sample queries
+4. Monitor system performance and update documents as needed
+
+For questions or issues, contact the development team.

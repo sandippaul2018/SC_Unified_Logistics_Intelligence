@@ -1,0 +1,1923 @@
+"""
+Logistics Control Tower - Advanced Streamlit Application with Time Simulation
+==============================================================================
+Author: Sandip Paul
+Date: December 17, 2025
+
+Features:
+- Smart map logic: Show only risky shipments by default
+- Individual shipment selection with route visualization
+- AI-powered reroute recommendations
+- Interactive route planning with approval workflow
+- Risk zone avoidance suggestions
+- **NEW: Time-based simulation engine**
+- **NEW: Chaos Monkey - Random delay injection**
+- **NEW: Dynamic shipment movement**
+"""
+
+import streamlit as st
+import pandas as pd
+import folium
+from folium import PolyLine, Circle, Marker
+from streamlit_folium import st_folium
+import os
+import numpy as np
+from datetime import datetime, timedelta
+from src.agents.graph import run_agent
+
+
+# ===================================================================
+# PAGE CONFIGURATION
+# ===================================================================
+
+st.set_page_config(
+    page_title="Logistics Control Tower - AI Enhanced with Time Simulation",
+    page_icon="🌍",
+    layout="wide",
+    initial_sidebar_state="expanded"
+)
+
+
+# ===================================================================
+# SESSION STATE INITIALIZATION
+# ===================================================================
+
+def initialize_session_state():
+    """Initialize session state variables for persistent data."""
+    if 'rerouted_shipments' not in st.session_state:
+        st.session_state.rerouted_shipments = {}  # {ShipmentID: alternative_route}
+    
+    if 'show_ai_reroute' not in st.session_state:
+        st.session_state.show_ai_reroute = False
+    
+    if 'time_saving' not in st.session_state:
+        st.session_state.time_saving = 0
+    
+    if 'current_shipment_id' not in st.session_state:
+        st.session_state.current_shipment_id = None
+    
+    # NEW: Simulation state
+    if 'simulation_date' not in st.session_state:
+        st.session_state.simulation_date = datetime.now()
+    
+    # NEW: Store modified shipment data in session for simulation
+    if 'shipments_data' not in st.session_state:
+        st.session_state.shipments_data = None
+    
+    # NEW: Track simulation events
+    if 'simulation_log' not in st.session_state:
+        st.session_state.simulation_log = []
+    
+    # Chat interface messages
+    if 'messages' not in st.session_state:
+        st.session_state.messages = []
+
+
+# ===================================================================
+# DATA LOADING FUNCTIONS
+# ===================================================================
+
+def load_shipments():
+    """Load shipments data from CSV with customer mapping - CRITICAL FIX APPLIED."""
+    shipments_path = "data/synthetic/shipments.csv"
+    orders_path = "data/synthetic/orders.csv"
+    
+    if not os.path.exists(shipments_path):
+        st.error(f"❌ Shipments file not found: {shipments_path}")
+        return pd.DataFrame()
+    
+    # CRITICAL FIX: Read CSV with explicit dtype for Risk_Factor_Log
+    df = pd.read_csv(shipments_path, dtype={'Risk_Factor_Log': str})
+    
+    # CRITICAL FIX: Immediately fill NaN values in Risk_Factor_Log with "None" string
+    df['Risk_Factor_Log'] = df['Risk_Factor_Log'].fillna("None")
+    
+    # CRITICAL FIX: Ensure Risk_Factor_Log is explicitly cast to str
+    df['Risk_Factor_Log'] = df['Risk_Factor_Log'].astype(str)
+    
+    # CRITICAL FIX: Convert date columns to datetime objects
+    date_columns = ['Start_Date', 'ETA_Original', 'ETA_Current']
+    for col in date_columns:
+        if col in df.columns:
+            df[col] = pd.to_datetime(df[col], errors='coerce')
+    
+    # Merge with orders to get customer names
+    if os.path.exists(orders_path):
+        orders_df = pd.read_csv(orders_path)
+        shipment_customers = orders_df.groupby('ShipmentID')['CustomerName'].first().reset_index()
+        df = df.merge(shipment_customers, on='ShipmentID', how='left')
+    
+    return df
+
+
+@st.cache_data
+def load_risks():
+    """Load risks data from CSV."""
+    path = "data/synthetic/risks.csv"
+    if os.path.exists(path):
+        return pd.read_csv(path)
+    else:
+        st.warning(f"⚠️ Risks file not found: {path}")
+        return pd.DataFrame()
+
+
+# RAG engine is now handled by the multi-agent system (src.agents.graph)
+# No need for separate initialization - run_agent handles everything
+
+
+# ===================================================================
+# SIMULATION FUNCTIONS
+# ===================================================================
+
+def calculate_distance(lat1, lon1, lat2, lon2):
+    """Calculate Haversine distance between two points."""
+    R = 6371  # Earth radius in km
+    
+    dlat = np.radians(lat2 - lat1)
+    dlon = np.radians(lon2 - lon1)
+    
+    a = (np.sin(dlat/2)**2 + 
+         np.cos(np.radians(lat1)) * np.cos(np.radians(lat2)) * np.sin(dlon/2)**2)
+    
+    c = 2 * np.arctan2(np.sqrt(a), np.sqrt(1-a))
+    
+    return R * c
+
+
+def move_shipment(ship_row, progress_increase=5):
+    """
+    Move a shipment along its route by increasing progress.
+    
+    Args:
+        ship_row: Shipment data row
+        progress_increase: Progress percentage increase (default 5%)
+    
+    Returns:
+        dict: Updated shipment data
+    """
+    new_progress = min(ship_row['Progress_Pct'] + progress_increase, 100)
+    
+    # If completed, mark as delivered
+    if new_progress >= 100:
+        ship_row['Status'] = 'Delivered'
+        ship_row['Progress_Pct'] = 100
+        ship_row['Current_Lat'] = ship_row['Dest_Lat']
+        ship_row['Current_Long'] = ship_row['Dest_Long']
+    else:
+        # Calculate new position based on progress
+        progress_ratio = new_progress / 100.0
+        
+        ship_row['Current_Lat'] = (
+            ship_row['Source_Lat'] + 
+            (ship_row['Dest_Lat'] - ship_row['Source_Lat']) * progress_ratio
+        )
+        ship_row['Current_Long'] = (
+            ship_row['Source_Long'] + 
+            (ship_row['Dest_Long'] - ship_row['Source_Long']) * progress_ratio
+        )
+        ship_row['Progress_Pct'] = new_progress
+    
+    return ship_row
+
+
+def inject_chaos_monkey(df, risks_df):
+    """
+    Chaos Monkey: Randomly inject delays into 3% of currently on-time shipments.
+    
+    Args:
+        df: Shipments dataframe
+        risks_df: Risk zones dataframe
+    
+    Returns:
+        tuple: (updated_df, list of affected shipment IDs)
+    """
+    # Get on-time in-transit shipments (exclude already delayed/delivered/rerouted)
+    on_time_mask = (df['Status'] == 'In-Transit') & (df['Risk_Zone'].isna())
+    on_time_shipments = df[on_time_mask]
+    
+    if len(on_time_shipments) == 0:
+        return df, []
+    
+    # Select 3% randomly (minimum 1, maximum 5)
+    num_to_affect = max(1, min(5, int(len(on_time_shipments) * 0.03)))
+    affected_indices = np.random.choice(on_time_shipments.index, size=num_to_affect, replace=False)
+    
+    # Unknown delay reasons
+    unknown_reasons = [
+        "Engine Failure",
+        "Documentation Error",
+        "Border Hold",
+        "Mechanical Breakdown",
+        "Crew Change Delay",
+        "Fuel Supply Issue",
+        "Weather Deviation",
+        "Port Congestion"
+    ]
+    
+    affected_ids = []
+    
+    for idx in affected_indices:
+        # Change status to delayed
+        df.at[idx, 'Status'] = 'Delayed'
+        
+        # Add random unknown reason
+        reason = np.random.choice(unknown_reasons)
+        df.at[idx, 'Risk_Factor_Log'] = reason
+        
+        # Push ETA by 24-48 hours
+        delay_hours = np.random.randint(24, 49)
+        current_eta = pd.to_datetime(df.at[idx, 'ETA_Current'])
+        new_eta = current_eta + timedelta(hours=delay_hours)
+        df.at[idx, 'ETA_Current'] = new_eta.strftime('%Y-%m-%d %H:%M:%S')
+        
+        affected_ids.append(df.at[idx, 'ShipmentID'])
+    
+    return df, affected_ids
+
+
+def advance_time_simulation(df, risks_df):
+    """
+    Advance simulation by 24 hours:
+    1. Move all in-transit shipments
+    2. Inject random delays (chaos monkey)
+    3. Update simulation date
+    
+    Args:
+        df: Shipments dataframe
+        risks_df: Risk zones dataframe
+    
+    Returns:
+        tuple: (updated_df, simulation_log_entry)
+    """
+    log_entry = {
+        'timestamp': st.session_state.simulation_date,
+        'events': []
+    }
+    
+    # Move all in-transit shipments
+    in_transit_mask = df['Status'].isin(['In-Transit', 'Delayed'])
+    moved_count = 0
+    
+    for idx in df[in_transit_mask].index:
+        df.loc[idx] = move_shipment(df.loc[idx])
+        moved_count += 1
+    
+    log_entry['events'].append(f"Moved {moved_count} shipments (+5% progress)")
+    
+    # Check for newly delivered
+    newly_delivered = df[(df['Status'] == 'Delivered') & (df['Progress_Pct'] == 100)]
+    if len(newly_delivered) > 0:
+        log_entry['events'].append(f"✅ {len(newly_delivered)} shipments delivered")
+    
+    # Inject chaos monkey delays
+    df, affected_ids = inject_chaos_monkey(df, risks_df)
+    
+    if len(affected_ids) > 0:
+        log_entry['events'].append(f"🔴 Chaos Monkey: {len(affected_ids)} new delays ({', '.join(affected_ids)})")
+    
+    # Advance simulation date by 24 hours
+    st.session_state.simulation_date += timedelta(hours=24)
+    
+    return df, log_entry
+
+
+# ===================================================================
+# AI REROUTE GENERATION
+# ===================================================================
+
+def generate_alternative_route(source_lat, source_lon, dest_lat, dest_lon, 
+                               current_lat, current_lon, risk_lat, risk_lon):
+    """
+    Generate an alternative route that curves around the risk zone.
+    
+    Args:
+        source_lat, source_lon: Starting coordinates
+        dest_lat, dest_lon: Destination coordinates
+        current_lat, current_lon: Current position
+        risk_lat, risk_lon: Risk zone center
+    
+    Returns:
+        list: List of (lat, lon) tuples for the alternative route
+    """
+    # Calculate perpendicular offset to avoid risk zone
+    # Move the midpoint away from the risk zone
+    mid_lat = (current_lat + dest_lat) / 2
+    mid_lon = (current_lon + dest_lon) / 2
+    
+    # Calculate direction vector from risk to midpoint
+    dx = mid_lon - risk_lon
+    dy = mid_lat - risk_lat
+    
+    # Normalize and scale offset (roughly 10 degrees offset)
+    length = np.sqrt(dx**2 + dy**2)
+    if length > 0:
+        offset_scale = 8.0
+        offset_lat = (dy / length) * offset_scale
+        offset_lon = (dx / length) * offset_scale
+    else:
+        offset_lat = 5.0
+        offset_lon = 5.0
+    
+    # Create waypoint that curves around the risk
+    waypoint_lat = mid_lat + offset_lat
+    waypoint_lon = mid_lon + offset_lon
+    
+    # Build alternative route: Current -> Waypoint -> Destination
+    alternative_route = [
+        (current_lat, current_lon),
+        (waypoint_lat, waypoint_lon),
+        (dest_lat, dest_lon)
+    ]
+    
+    return alternative_route
+
+
+def calculate_time_saving():
+    """Generate realistic time saving estimate."""
+    return np.random.randint(8, 20)  # 8-20 hours
+
+
+def calculate_reroute_options(ship_data, current_date):
+    """
+    Calculate two reroute options: Expedite (Air) vs Eco-Route (Sea).
+    
+    Args:
+        ship_data: Single shipment row (pd.Series)
+        current_date: Current simulation date
+    
+    Returns:
+        dict: Two options with metrics (expedite, eco)
+    """
+    current_co2 = ship_data.get('CO2_Emissions_Kg', 10000)
+    current_weight = ship_data.get('Weight_Kg', 15000)
+    
+    # Option 1: Expedite (Air Freight)
+    expedite_option = {
+        'mode': 'Air',
+        'mode_emoji': '✈️',
+        'eta': current_date + timedelta(days=2),
+        'co2_kg': current_co2 * 50,  # Air is very carbon-intensive
+        'cost_usd': 5000 + (current_weight * 0.3),  # High cost
+        'time_saved_hours': 120,  # 5 days faster than original
+        'label': '🚀 Expedite (Air Freight)',
+        'description': 'Fastest delivery with air freight'
+    }
+    
+    # Option 2: Eco-Route (Sea Optimization)
+    eco_option = {
+        'mode': 'Sea',
+        'mode_emoji': '🚢',
+        'eta': current_date + timedelta(days=7),
+        'co2_kg': current_co2 * 1.1,  # Slightly higher due to detour
+        'cost_usd': 500 + (current_weight * 0.02),  # Low cost
+        'time_saved_hours': -48,  # 2 days slower than original
+        'label': '🌿 Eco-Route (Sea Optimization)',
+        'description': 'Lowest emissions with optimized sea route'
+    }
+    
+    return {
+        'expedite': expedite_option,
+        'eco': eco_option
+    }
+
+
+# ===================================================================
+# MAP CREATION FUNCTIONS
+# ===================================================================
+
+def create_smart_map(shipments_df, risks_df, selected_shipment_id):
+    """
+    Create smart map based on selection mode.
+    
+    Args:
+        shipments_df: Full shipment dataframe
+        risks_df: Risk zones dataframe
+        selected_shipment_id: Selected shipment ID or "Show Only Risks (Default)"
+    
+    Returns:
+        folium.Map: Interactive map object
+    """
+    # Initialize map
+    m = folium.Map(
+        location=[20, 0],
+        zoom_start=2,
+        tiles='CartoDB positron'
+    )
+    
+    # Always draw risk zones
+    for _, risk in risks_df.iterrows():
+        Circle(
+            location=[risk['Lat'], risk['Long']],
+            radius=risk['Radius_km'] * 1000,
+            color='red',
+            fill=True,
+            fillColor='red',
+            fillOpacity=0.25,
+            popup=folium.Popup(
+                f"<b>{risk['Type']}</b><br>"
+                f"{risk['Description']}<br>"
+                f"<b>Severity:</b> {risk['Severity']}<br>"
+                f"<b>Radius:</b> {risk['Radius_km']} km",
+                max_width=300
+            ),
+            tooltip=f"⚠️ {risk['Type']} - {risk['Severity']}"
+        ).add_to(m)
+    
+    # SCENARIO A: Show only risky/delayed shipments (default)
+    # EXCLUDE rerouted shipments from risk view (they're fixed!)
+    if selected_shipment_id == "Show Only Risks (Default)":
+        delayed_shipments = shipments_df[shipments_df['Status'] == 'Delayed']
+        
+        for _, ship in delayed_shipments.iterrows():
+            # Check if this shipment has been rerouted
+            if ship['ShipmentID'] in st.session_state.rerouted_shipments:
+                # Draw GREEN route for rerouted shipment
+                alt_route = st.session_state.rerouted_shipments[ship['ShipmentID']]
+                PolyLine(
+                    locations=alt_route,
+                    color='green',
+                    weight=3,
+                    opacity=0.8,
+                    dash_array='10, 5',
+                    tooltip=f"✅ {ship['ShipmentID']} - REROUTED (SAFE)"
+                ).add_to(m)
+                
+                # Green marker at current location (FIX 2: Show ETA_Current with Updated indicator)
+                mode_emoji = {'Air': '✈️', 'Sea': '🚢', 'Road': '🚛'}.get(ship.get('Transport_Mode', ''), '🚢')
+                co2_info = f"<b>CO2:</b> {ship.get('CO2_Emissions_Kg', 'N/A'):.2f} kg<br>" if 'CO2_Emissions_Kg' in ship else ""
+                mode_info = f"<b>Mode:</b> {mode_emoji} {ship.get('Transport_Mode', 'N/A')}<br>" if 'Transport_Mode' in ship else ""
+                
+                Marker(
+                    location=[ship['Current_Lat'], ship['Current_Long']],
+                    popup=folium.Popup(
+                        f"<b>✅ {ship['ShipmentID']}</b><br>"
+                        f"<b>Status:</b> <span style='color: green;'>REROUTED</span><br>"
+                        f"<b>Carrier:</b> {ship['Carrier']}<br>"
+                        f"<b>Route:</b> {ship['Source']} → {ship['Destination']}<br>"
+                        f"{mode_info}"
+                        f"<b>Progress:</b> {ship['Progress_Pct']}%<br>"
+                        f"<b>ETA:</b> {ship['ETA_Current']} (Updated)<br>"
+                        f"{co2_info}"
+                        f"<b>Note:</b> AI-optimized safe route",
+                        max_width=300
+                    ),
+                    tooltip=f"✅ {ship['ShipmentID']} - SAFE",
+                    icon=folium.Icon(color='green', icon='check-circle', prefix='fa')
+                ).add_to(m)
+            else:
+                # Draw red polyline: Source -> Current -> Destination (original delayed route)
+                route_coords = [
+                    (ship['Source_Lat'], ship['Source_Long']),
+                    (ship['Current_Lat'], ship['Current_Long']),
+                    (ship['Dest_Lat'], ship['Dest_Long'])
+                ]
+                
+                PolyLine(
+                    locations=route_coords,
+                    color='red',
+                    weight=3,
+                    opacity=0.7,
+                    tooltip=f"🚢 {ship['ShipmentID']} - DELAYED"
+                ).add_to(m)
+                
+                # Red marker at current location (FIX 2: Show ETA_Current)
+                mode_emoji = {'Air': '✈️', 'Sea': '🚢', 'Road': '🚛'}.get(ship.get('Transport_Mode', ''), '🚢')
+                co2_info = f"<b>CO2:</b> {ship.get('CO2_Emissions_Kg', 'N/A'):.2f} kg<br>" if 'CO2_Emissions_Kg' in ship else ""
+                mode_info = f"<b>Mode:</b> {mode_emoji} {ship.get('Transport_Mode', 'N/A')}<br>" if 'Transport_Mode' in ship else ""
+                
+                Marker(
+                    location=[ship['Current_Lat'], ship['Current_Long']],
+                    popup=folium.Popup(
+                        f"<b>🚨 {ship['ShipmentID']}</b><br>"
+                        f"<b>Status:</b> <span style='color: red;'>DELAYED</span><br>"
+                        f"<b>Carrier:</b> {ship['Carrier']}<br>"
+                        f"<b>Route:</b> {ship['Source']} → {ship['Destination']}<br>"
+                        f"{mode_info}"
+                        f"<b>Progress:</b> {ship['Progress_Pct']}%<br>"
+                        f"<b>ETA:</b> {ship['ETA_Current']}<br>"
+                        f"{co2_info}"
+                        f"<b>Risk Factor:</b> {ship['Risk_Factor_Log']}",
+                        max_width=300
+                    ),
+                    tooltip=f"🚨 {ship['ShipmentID']}",
+                    icon=folium.Icon(color='red', icon='exclamation-triangle', prefix='fa')
+                ).add_to(m)
+    
+    # SCENARIO B: Show specific selected shipment
+    else:
+        selected_ship = shipments_df[shipments_df['ShipmentID'] == selected_shipment_id]
+        
+        if not selected_ship.empty:
+            ship = selected_ship.iloc[0]
+            
+            # Check if this shipment has been rerouted
+            if ship['ShipmentID'] in st.session_state.rerouted_shipments:
+                # Show GREEN route for rerouted shipment
+                color = 'green'
+                icon = 'check-circle'
+                alt_route = st.session_state.rerouted_shipments[ship['ShipmentID']]
+                
+                PolyLine(
+                    locations=alt_route,
+                    color='green',
+                    weight=4,
+                    opacity=0.9,
+                    dash_array='15, 10',
+                    tooltip=f"✅ {ship['ShipmentID']} - REROUTED"
+                ).add_to(m)
+            else:
+                # Determine color based on original status
+                if ship['Status'] == 'Delayed':
+                    color = 'red'
+                    icon = 'exclamation-triangle'
+                elif ship['Status'] == 'Delivered':
+                    color = 'green'
+                    icon = 'check-circle'
+                else:
+                    color = 'blue'
+                    icon = 'ship'
+                
+                # Draw original route line
+                route_coords = [
+                    (ship['Source_Lat'], ship['Source_Long']),
+                    (ship['Current_Lat'], ship['Current_Long']),
+                    (ship['Dest_Lat'], ship['Dest_Long'])
+                ]
+                
+                PolyLine(
+                    locations=route_coords,
+                    color=color,
+                    weight=4,
+                    opacity=0.8,
+                    tooltip=f"🚢 {ship['ShipmentID']}"
+                ).add_to(m)
+            
+            # Marker at current location
+            # FIX 2: Show ETA_Current instead of ETA_Original
+            eta_display = ship['ETA_Current']
+            if ship['Status'] == 'Rerouted':
+                eta_display = f"{ship['ETA_Current']} (Updated)"
+            
+            mode_emoji = {'Air': '✈️', 'Sea': '🚢', 'Road': '🚛'}.get(ship.get('Transport_Mode', ''), '🚢')
+            co2_info = f"<b>CO2:</b> {ship.get('CO2_Emissions_Kg', 'N/A'):.2f} kg<br>" if 'CO2_Emissions_Kg' in ship else ""
+            mode_info = f"<b>Mode:</b> {mode_emoji} {ship.get('Transport_Mode', 'N/A')}<br>" if 'Transport_Mode' in ship else ""
+            
+            Marker(
+                location=[ship['Current_Lat'], ship['Current_Long']],
+                popup=folium.Popup(
+                    f"<b>🚢 {ship['ShipmentID']}</b><br>"
+                    f"<b>Status:</b> {ship['Status']}<br>"
+                    f"<b>Carrier:</b> {ship['Carrier']}<br>"
+                    f"<b>Route:</b> {ship['Source']} → {ship['Destination']}<br>"
+                    f"{mode_info}"
+                    f"<b>Progress:</b> {ship['Progress_Pct']}%<br>"
+                    f"<b>ETA:</b> {eta_display}<br>"
+                    f"{co2_info}",
+                    max_width=300
+                ),
+                tooltip=f"🚢 {ship['ShipmentID']}",
+                icon=folium.Icon(color=color, icon=icon, prefix='fa')
+            ).add_to(m)
+            
+            # Add source and destination markers
+            Marker(
+                location=[ship['Source_Lat'], ship['Source_Long']],
+                popup=f"<b>Origin:</b> {ship['Source']}",
+                tooltip=f"📍 {ship['Source']}",
+                icon=folium.Icon(color='green', icon='play', prefix='fa')
+            ).add_to(m)
+            
+            Marker(
+                location=[ship['Dest_Lat'], ship['Dest_Long']],
+                popup=f"<b>Destination:</b> {ship['Destination']}",
+                tooltip=f"🎯 {ship['Destination']}",
+                icon=folium.Icon(color='purple', icon='flag-checkered', prefix='fa')
+            ).add_to(m)
+    
+    return m
+
+
+def create_map_with_alternative_route(ship_data, risks_df, alternative_route, selected_option=None):
+    """
+    Create map showing original route and AI-generated alternative routes.
+    
+    Args:
+        ship_data: Single shipment row (pd.Series)
+        risks_df: Risk zones dataframe
+        alternative_route: List of (lat, lon) tuples for alternative route
+        selected_option: 'expedite', 'eco', or None (shows both)
+    
+    Returns:
+        folium.Map: Map with routes
+    """
+    m = folium.Map(
+        location=[ship_data['Current_Lat'], ship_data['Current_Long']],
+        zoom_start=4,
+        tiles='CartoDB positron'
+    )
+    
+    # Draw risk zones
+    for _, risk in risks_df.iterrows():
+        Circle(
+            location=[risk['Lat'], risk['Long']],
+            radius=risk['Radius_km'] * 1000,
+            color='red',
+            fill=True,
+            fillColor='red',
+            fillOpacity=0.25,
+            popup=f"<b>{risk['Type']}</b><br>{risk['Description']}",
+            tooltip=f"⚠️ {risk['Type']}"
+        ).add_to(m)
+    
+    # Original route (red, delayed)
+    original_route = [
+        (ship_data['Source_Lat'], ship_data['Source_Long']),
+        (ship_data['Current_Lat'], ship_data['Current_Long']),
+        (ship_data['Dest_Lat'], ship_data['Dest_Long'])
+    ]
+    
+    PolyLine(
+        locations=original_route,
+        color='red',
+        weight=3,
+        opacity=0.6,
+        dash_array='10',
+        tooltip="❌ Original Route (Delayed)"
+    ).add_to(m)
+    
+    # Show both options or selected option
+    if selected_option is None or selected_option == 'expedite':
+        # Air Expedite route (blue, solid line)
+        PolyLine(
+            locations=alternative_route,
+            color='#1E90FF',  # Dodger Blue
+            weight=5,
+            opacity=0.9 if selected_option == 'expedite' else 0.6,
+            dash_array='5, 10' if selected_option is None else None,
+            tooltip="✈️ Expedite (Air) - Fast Route"
+        ).add_to(m)
+    
+    if selected_option is None or selected_option == 'eco':
+        # Eco Sea route (green, dashed line)
+        PolyLine(
+            locations=alternative_route,
+            color='#32CD32',  # Lime Green
+            weight=5,
+            opacity=0.9 if selected_option == 'eco' else 0.6,
+            dash_array='15, 10',
+            tooltip="🌿 Eco-Route (Sea) - Sustainable Route"
+        ).add_to(m)
+    
+    # Current position marker
+    Marker(
+        location=[ship_data['Current_Lat'], ship_data['Current_Long']],
+        popup=f"<b>Current Position</b><br>{ship_data['ShipmentID']}",
+        tooltip="📍 Current Location",
+        icon=folium.Icon(color='blue', icon='ship', prefix='fa')
+    ).add_to(m)
+    
+    # Destination marker
+    Marker(
+        location=[ship_data['Dest_Lat'], ship_data['Dest_Long']],
+        popup=f"<b>Destination:</b> {ship_data['Destination']}",
+        tooltip=f"🎯 {ship_data['Destination']}",
+        icon=folium.Icon(color='purple', icon='flag-checkered', prefix='fa')
+    ).add_to(m)
+    
+    return m
+
+
+# ===================================================================
+# MAIN APPLICATION
+# ===================================================================
+
+def main():
+    """Main application entry point."""
+    
+    # Initialize session state
+    initialize_session_state()
+    
+    # Header
+    st.title("🌍 Logistics Control Tower - AI Enhanced with Time Simulation")
+    st.markdown("**Smart Route Monitoring, AI-Powered Risk Mitigation & Time-Based Simulation Engine**")
+    st.divider()
+    
+    # Load data (only first time or when explicitly reloaded)
+    if st.session_state.shipments_data is None:
+        st.session_state.shipments_data = load_shipments()
+    
+    shipments_df = st.session_state.shipments_data.copy()
+    risks_df = load_risks()
+    
+    if shipments_df.empty:
+        st.error("❌ No shipment data available. Please run the data generator first.")
+        st.code("python src/utils/data_generator.py")
+        return
+    
+    # Apply rerouted status to dataframe (in-memory update for this session)
+    for shipment_id in st.session_state.rerouted_shipments:
+        shipments_df.loc[shipments_df['ShipmentID'] == shipment_id, 'Status'] = 'Rerouted'
+    
+    # ===================================================================
+    # TABS: Map Dashboard, AI Copilot & Simulations
+    # ===================================================================
+    
+    tab1, tab2, tab3 = st.tabs(["🗺️ Map Dashboard", "🤖 AI Copilot", "⏰ Simulations"])
+    
+    # ===================================================================
+    # TAB 1: MAP DASHBOARD (Original functionality)
+    # ===================================================================
+    
+    with tab1:
+        render_map_dashboard(shipments_df, risks_df)
+    
+    # ===================================================================
+    # TAB 2: AI COPILOT (Chat Interface with RAG)
+    # ===================================================================
+    
+    with tab2:
+        render_ai_copilot(shipments_df, risks_df)
+    
+    # ===================================================================
+    # TAB 3: SIMULATIONS (Time-based Digital Twin)
+    # ===================================================================
+    
+    with tab3:
+        render_simulations_tab(shipments_df, risks_df)
+
+
+def render_map_dashboard(shipments_df, risks_df):
+    """Render the map dashboard tab."""
+    
+    # ===================================================================
+    # SIDEBAR - PROFESSIONAL UI REDESIGN
+    # ===================================================================
+    
+    st.sidebar.header("⚙️ Logistics Control")
+    st.sidebar.markdown("**Digital Twin Command Center**")
+    st.sidebar.divider()
+    
+    # ===================================================================
+    # SECTION 1: FILTERS (Cleanly Grouped)
+    # ===================================================================
+    
+    st.sidebar.subheader("🔍 Filters")
+    
+    # Customer filter with Titanium as default
+    if 'CustomerName' in shipments_df.columns:
+        unique_customers = sorted(shipments_df['CustomerName'].dropna().unique().tolist())
+        
+        # Set default to Titanium Consumer Goods if exists
+        default_customer = "Titanium Consumer Goods" if "Titanium Consumer Goods" in unique_customers else unique_customers[0]
+        default_index = unique_customers.index(default_customer) if default_customer in unique_customers else 0
+        
+        selected_customer = st.sidebar.selectbox(
+            "Customer:",
+            options=["All"] + unique_customers,
+            index=default_index + 1 if default_customer != "All" else 0,
+            help="Select customer to filter shipments"
+        )
+    else:
+        selected_customer = 'All'
+    
+    # Status filter - multiselect dropdown for flexibility
+    unique_statuses = shipments_df['Status'].unique().tolist()
+    selected_statuses = st.sidebar.multiselect(
+        "Status:",
+        options=unique_statuses,
+        default=unique_statuses,
+        help="Select one or more statuses to display",
+        placeholder="Choose status filters"
+    )
+    
+    # 🌱 NEW: Transport Mode filter
+    if 'Transport_Mode' in shipments_df.columns:
+        unique_modes = sorted(shipments_df['Transport_Mode'].dropna().unique().tolist())
+        selected_modes = st.sidebar.multiselect(
+            "🌱 Transport Mode:",
+            options=unique_modes,
+            default=unique_modes,
+            help="Filter by transport mode (Sea, Road, Air)",
+            placeholder="Choose transport modes"
+        )
+    else:
+        selected_modes = []
+    
+    st.sidebar.divider()
+    
+    # Apply filters
+    filtered_df = shipments_df.copy()
+    
+    if selected_customer != 'All':
+        filtered_df = filtered_df[filtered_df['CustomerName'] == selected_customer]
+    
+    # Apply multiselect status filter
+    if selected_statuses:
+        filtered_df = filtered_df[filtered_df['Status'].isin(selected_statuses)]
+    
+    # 🌱 NEW: Apply transport mode filter
+    if 'Transport_Mode' in shipments_df.columns and selected_modes:
+        filtered_df = filtered_df[filtered_df['Transport_Mode'].isin(selected_modes)]
+    
+    # Sidebar metrics - moved to bottom
+    st.sidebar.divider()
+    st.sidebar.subheader("📊 Quick Stats")
+    
+    col1, col2 = st.sidebar.columns(2)
+    with col1:
+        st.metric("Total", len(filtered_df))
+        st.metric("🚨 Delayed", len(filtered_df[filtered_df['Status'] == 'Delayed']))
+    with col2:
+        st.metric("🚢 Transit", len(filtered_df[filtered_df['Status'] == 'In-Transit']))
+        st.metric("✅ Delivered", len(filtered_df[filtered_df['Status'] == 'Delivered']))
+    
+    # 🌱 NEW: Sustainability metrics in sidebar
+    if 'CO2_Emissions_Kg' in filtered_df.columns:
+        st.sidebar.divider()
+        st.sidebar.subheader("🌱 Sustainability")
+        
+        total_co2 = filtered_df['CO2_Emissions_Kg'].sum()
+        avg_co2 = filtered_df['CO2_Emissions_Kg'].mean()
+        
+        # Convert to tonnes if > 1000 kg
+        if total_co2 > 1000:
+            st.sidebar.metric("Total Carbon", f"{total_co2/1000:.2f} tonnes")
+        else:
+            st.sidebar.metric("Total Carbon", f"{total_co2:.2f} kg")
+        
+        st.sidebar.metric("Avg per Shipment", f"{avg_co2:.2f} kg")
+    
+    # ===================================================================
+    # SIDEBAR: DOCUMENTATION LINKS
+    # ===================================================================
+    st.sidebar.divider()
+    st.sidebar.markdown("### 📚 Documentation")
+    
+    # Use webbrowser to open HTML files
+    import webbrowser
+    current_dir = os.path.dirname(os.path.abspath(__file__))
+    project_details_path = os.path.join(current_dir, "data", "project_details.html")
+    technical_details_path = os.path.join(current_dir, "data", "technical_details.html")
+    
+    # Create two columns for the buttons
+    doc_col1, doc_col2 = st.sidebar.columns(2)
+    
+    with doc_col1:
+        if st.button("📋 Project\nDetails", key="project_btn", use_container_width=True, help="Open project overview"):
+            webbrowser.open(f"file:///{project_details_path}")
+    
+    with doc_col2:
+        if st.button("⚙️ Technical\nDetails", key="tech_btn", use_container_width=True, help="Open technical architecture"):
+            webbrowser.open(f"file:///{technical_details_path}")
+    
+    st.sidebar.markdown("")  # Add spacing
+    
+    # ===================================================================
+    # MAIN AREA: SHIPMENT SELECTOR
+    # ===================================================================
+    
+    st.subheader("🎯 Shipment Selector")
+    
+    # Build selector options
+    selector_options = ["Show Only Risks (Default)"] + filtered_df['ShipmentID'].tolist()
+    
+    selected_shipment = st.selectbox(
+        "Select view mode:",
+        options=selector_options,
+        index=0,
+        help="Choose 'Show Only Risks' to see all delayed shipments, or select a specific shipment ID"
+    )
+    
+    st.divider()
+    
+    # ===================================================================
+    # 🌱 NEW: SUSTAINABILITY METRICS (TOP OF DASHBOARD)
+    # ===================================================================
+    
+    if 'CO2_Emissions_Kg' in filtered_df.columns:
+        st.subheader("🌱 Sustainability Dashboard")
+        
+        # Custom CSS to reduce metric font size for better readability
+        st.markdown("""
+        <style>
+        [data-testid="stMetricValue"] {
+            font-size: 1.5rem !important;
+        }
+        </style>
+        """, unsafe_allow_html=True)
+        
+        metric_col1, metric_col2, metric_col3, metric_col4 = st.columns(4)
+        
+        with metric_col1:
+            total_co2 = filtered_df['CO2_Emissions_Kg'].sum()
+            if total_co2 > 1000:
+                st.metric(
+                    "Total Carbon Footprint", 
+                    f"{total_co2/1000:.2f} tonnes",
+                    help="Total CO2 emissions for all active shipments"
+                )
+            else:
+                st.metric(
+                    "Total Carbon Footprint", 
+                    f"{total_co2:.2f} kg",
+                    help="Total CO2 emissions for all active shipments"
+                )
+        
+        with metric_col2:
+            avg_co2 = filtered_df['CO2_Emissions_Kg'].mean()
+            st.metric(
+                "Avg Emission per Shipment", 
+                f"{avg_co2:.2f} kg",
+                help="Average CO2 emissions per shipment"
+            )
+        
+        with metric_col3:
+            if 'Weight_Kg' in filtered_df.columns:
+                total_weight = filtered_df['Weight_Kg'].sum()
+                st.metric(
+                    "Total Cargo Weight", 
+                    f"{total_weight/1000:.2f} tonnes",
+                    help="Total weight of all cargo"
+                )
+        
+        with metric_col4:
+            if 'Transport_Mode' in filtered_df.columns:
+                # Calculate most eco-friendly mode percentage
+                sea_count = len(filtered_df[filtered_df['Transport_Mode'] == 'Sea'])
+                eco_pct = (sea_count / len(filtered_df) * 100) if len(filtered_df) > 0 else 0
+                st.metric(
+                    "Eco-Friendly %", 
+                    f"{eco_pct:.1f}%",
+                    help="Percentage of shipments using Sea transport (most eco-friendly)"
+                )
+        
+        st.divider()
+    
+    # ===================================================================
+    # MAIN AREA: MAP
+    # ===================================================================
+    
+    st.subheader("🗺️ Interactive Map")
+    
+    if selected_shipment == "Show Only Risks (Default)":
+        delayed_count = len(filtered_df[filtered_df['Status'] == 'Delayed'])
+        rerouted_count = len(filtered_df[filtered_df['Status'] == 'Rerouted'])
+        st.info(f"📊 **Default View:** {delayed_count} delayed shipments, {rerouted_count} rerouted (safe), {len(risks_df)} active risk zones")
+    else:
+        ship_info = filtered_df[filtered_df['ShipmentID'] == selected_shipment].iloc[0]
+        status_display = ship_info['Status']
+        if ship_info['ShipmentID'] in st.session_state.rerouted_shipments:
+            status_display = "✅ Rerouted (Safe)"
+        st.info(f"🚢 **Selected:** {selected_shipment} | **Status:** {status_display} | **Carrier:** {ship_info['Carrier']}")
+    
+    # Create and display map
+    control_map = create_smart_map(filtered_df, risks_df, selected_shipment)
+    st_folium(
+        control_map,
+        width=None,
+        height=550,
+        returned_objects=[]
+    )
+    
+    st.divider()
+    
+    # ===================================================================
+    # AI RECOMMENDATION SECTION
+    # ===================================================================
+    
+    # Show AI recommendations if specific shipment is selected and is delayed/at risk
+    if selected_shipment != "Show Only Risks (Default)":
+        ship_data = filtered_df[filtered_df['ShipmentID'] == selected_shipment].iloc[0]
+        
+        # Check if shipment is delayed or in risk zone
+        is_at_risk = ship_data['Status'] == 'Delayed' or pd.notna(ship_data['Risk_Zone'])
+        
+        if is_at_risk:
+            st.subheader("🤖 AI Recommendation Engine")
+            
+            col1, col2 = st.columns([2, 1])
+            
+            with col1:
+                # Check if already rerouted (FIX 1: Show green banner for rerouted)
+                if ship_data['Status'] == 'Rerouted' or selected_shipment in st.session_state.rerouted_shipments:
+                    st.success(f"✅ **Shipment Rerouted & Optimized:** {selected_shipment} is now using the AI-recommended safe route")
+                elif is_at_risk:
+                    st.warning(f"⚠️ **Risk Detected:** {selected_shipment} is {'delayed' if ship_data['Status'] == 'Delayed' else 'in a risk zone'}")
+                    
+                    if st.button("⚡ Generate AI Reroute Proposal", type="primary", use_container_width=True):
+                        st.session_state.show_ai_reroute = True
+                        st.session_state.current_shipment_id = selected_shipment
+                        st.session_state.time_saving = calculate_time_saving()
+            
+            with col2:
+                if is_at_risk and pd.notna(ship_data['Risk_Zone']):
+                    risk_info = risks_df[risks_df['RiskID'] == ship_data['Risk_Zone']]
+                    if not risk_info.empty:
+                        st.error(f"**Threat:** {risk_info.iloc[0]['Type']}")
+                        st.error(f"**Severity:** {risk_info.iloc[0]['Severity']}")
+            
+            # Show AI reroute if generated
+            if st.session_state.show_ai_reroute:
+                st.divider()
+                st.subheader("✨ AI-Generated Green Decision Making")
+                st.info("🌱 **Green Logistics:** Choose between speed and sustainability")
+                
+                # Find the risk zone coordinates
+                if pd.notna(ship_data['Risk_Zone']):
+                    risk_info = risks_df[risks_df['RiskID'] == ship_data['Risk_Zone']]
+                    if not risk_info.empty:
+                        risk_lat = risk_info.iloc[0]['Lat']
+                        risk_lon = risk_info.iloc[0]['Long']
+                    else:
+                        risk_lat = ship_data['Current_Lat']
+                        risk_lon = ship_data['Current_Long']
+                else:
+                    risk_lat = ship_data['Current_Lat']
+                    risk_lon = ship_data['Current_Long']
+                
+                # Generate alternative route coordinates
+                alt_route = generate_alternative_route(
+                    ship_data['Source_Lat'], ship_data['Source_Long'],
+                    ship_data['Dest_Lat'], ship_data['Dest_Long'],
+                    ship_data['Current_Lat'], ship_data['Current_Long'],
+                    risk_lat, risk_lon
+                )
+                
+                # Calculate two reroute options
+                current_sim_date = st.session_state.simulation_date
+                options = calculate_reroute_options(ship_data, current_sim_date)
+                
+                # ===================================================================
+                # TWO-COLUMN LAYOUT: Expedite vs Eco-Route
+                # ===================================================================
+                option_col1, option_col2 = st.columns(2)
+                
+                # ===================================================================
+                # OPTION 1: EXPEDITE (AIR FREIGHT)
+                # ===================================================================
+                with option_col1:
+                    st.markdown("#### 🚀 Expedite (Air Freight)")
+                    st.markdown("**Fast delivery, higher emissions**")
+                    
+                    exp_opt = options['expedite']
+                    
+                    exp_met1, exp_met2 = st.columns(2)
+                    with exp_met1:
+                        st.metric(
+                            "ETA",
+                            exp_opt['eta'].strftime('%m/%d %H:%M'),
+                            delta="2 days",
+                            delta_color="normal"
+                        )
+                    with exp_met2:
+                        st.metric(
+                            "Mode",
+                            f"{exp_opt['mode_emoji']} Air",
+                            delta="Fastest"
+                        )
+                    
+                    exp_met3, exp_met4 = st.columns(2)
+                    with exp_met3:
+                        st.metric(
+                            "CO2 Emissions",
+                            f"{exp_opt['co2_kg']/1000:.1f} tonnes",
+                            delta=f"+{(exp_opt['co2_kg']/ship_data.get('CO2_Emissions_Kg', 10000)*100 - 100):.0f}%",
+                            delta_color="inverse"
+                        )
+                    with exp_met4:
+                        st.metric(
+                            "Estimated Cost",
+                            f"${exp_opt['cost_usd']:.0f}",
+                            delta="High",
+                            delta_color="inverse"
+                        )
+                    
+                    st.markdown("---")
+                    if st.button(
+                        "✈️ Select Expedited",
+                        type="primary",
+                        use_container_width=True,
+                        key=f"expedite_{selected_shipment}"
+                    ):
+                        st.session_state.selected_reroute_option = 'expedite'
+                        st.session_state.reroute_details = exp_opt
+                        st.session_state.reroute_alternative_route = alt_route
+                
+                # ===================================================================
+                # OPTION 2: ECO-ROUTE (SEA OPTIMIZATION)
+                # ===================================================================
+                with option_col2:
+                    st.markdown("#### 🌿 Eco-Route (Sea Optimization)")
+                    st.markdown("**Sustainable delivery, lower cost**")
+                    
+                    eco_opt = options['eco']
+                    
+                    eco_met1, eco_met2 = st.columns(2)
+                    with eco_met1:
+                        st.metric(
+                            "ETA",
+                            eco_opt['eta'].strftime('%m/%d %H:%M'),
+                            delta="7 days",
+                            delta_color="normal"
+                        )
+                    with eco_met2:
+                        st.metric(
+                            "Mode",
+                            f"{eco_opt['mode_emoji']} Sea",
+                            delta="Eco-Friendly"
+                        )
+                    
+                    eco_met3, eco_met4 = st.columns(2)
+                    with eco_met3:
+                        st.metric(
+                            "CO2 Emissions",
+                            f"{eco_opt['co2_kg']/1000:.1f} tonnes",
+                            delta=f"+{(eco_opt['co2_kg']/ship_data.get('CO2_Emissions_Kg', 10000)*100 - 100):.0f}%",
+                            delta_color="normal"
+                        )
+                    with eco_met4:
+                        st.metric(
+                            "Estimated Cost",
+                            f"${eco_opt['cost_usd']:.0f}",
+                            delta="Low",
+                            delta_color="normal"
+                        )
+                    
+                    st.markdown("---")
+                    if st.button(
+                        "🌿 Select Eco-Route",
+                        type="secondary",
+                        use_container_width=True,
+                        key=f"eco_{selected_shipment}"
+                    ):
+                        st.session_state.selected_reroute_option = 'eco'
+                        st.session_state.reroute_details = eco_opt
+                        st.session_state.reroute_alternative_route = alt_route
+                
+                # ===================================================================
+                # SHOW MAP WITH ALTERNATIVE ROUTE
+                # ===================================================================
+                st.divider()
+                st.markdown("**📍 Route Visualization:**")
+                
+                # Determine which option to highlight on map
+                selected_map_option = None
+                if hasattr(st.session_state, 'selected_reroute_option'):
+                    selected_map_option = st.session_state.selected_reroute_option
+                
+                # Show legend
+                if selected_map_option is None:
+                    st.info("🗺️ **Map Legend:** ❌ Red (Delayed) | ✈️ Blue (Air Fast) | 🌿 Green (Sea Eco)")
+                elif selected_map_option == 'expedite':
+                    st.info("🗺️ **Selected Route:** ✈️ Blue (Air Expedite) - 2 days")
+                else:
+                    st.info("🗺️ **Selected Route:** 🌿 Green (Sea Eco-Route) - 7 days")
+                
+                reroute_map = create_map_with_alternative_route(ship_data, risks_df, alt_route, selected_map_option)
+                st_folium(
+                    reroute_map,
+                    width=None,
+                    height=450,
+                    returned_objects=[]
+                )
+                
+                # ===================================================================
+                # APPROVAL WORKFLOW (After Option Selection)
+                # ===================================================================
+                if hasattr(st.session_state, 'selected_reroute_option'):
+                    st.markdown("---")
+                    st.markdown("### 🔒 Final Approval Required")
+                    
+                    selected_option = st.session_state.selected_reroute_option
+                    reroute_details = st.session_state.reroute_details
+                    
+                    st.info(f"**Selected Option:** {reroute_details['label']}")
+                    
+                    approve_col1, approve_col2, approve_col3 = st.columns([2, 1, 1])
+                    
+                    with approve_col1:
+                        st.markdown(f"**Mode:** {reroute_details['mode_emoji']} {reroute_details['mode']} | **ETA:** {reroute_details['eta'].strftime('%Y-%m-%d %H:%M')} | **CO2:** {reroute_details['co2_kg']:.0f} kg")
+                    
+                    with approve_col2:
+                        if st.button("✅ Approve", type="primary", use_container_width=True, key=f"approve_{selected_shipment}"):
+                            # Store the alternative route in session state
+                            st.session_state.rerouted_shipments[selected_shipment] = st.session_state.reroute_alternative_route
+                            
+                            # Get selected option details
+                            reroute_opt = st.session_state.reroute_details
+                            option_type = st.session_state.selected_reroute_option
+                            
+                            # ===== GREEN REROUTE: Save to CSV with new mode and CO2 =====
+                            try:
+                                # Load the original CSV file
+                                csv_path = "data/synthetic/shipments.csv"
+                                df_disk = pd.read_csv(csv_path, dtype={'Risk_Factor_Log': str})
+                                
+                                # Find and update the shipment row
+                                mask = df_disk['ShipmentID'] == selected_shipment
+                                if mask.any():
+                                    # Update Status based on option
+                                    if option_type == 'expedite':
+                                        df_disk.loc[mask, 'Status'] = 'Rerouted (Expedited)'
+                                        df_disk.loc[mask, 'Risk_Factor_Log'] = 'Rerouted via AI - Air Expedite'
+                                    else:  # eco
+                                        df_disk.loc[mask, 'Status'] = 'Rerouted (Green)'
+                                        df_disk.loc[mask, 'Risk_Factor_Log'] = 'Rerouted via AI - Eco Sea Route'
+                                    
+                                    # Update Transport Mode
+                                    df_disk.loc[mask, 'Transport_Mode'] = reroute_opt['mode']
+                                    
+                                    # Update CO2 Emissions
+                                    df_disk.loc[mask, 'CO2_Emissions_Kg'] = reroute_opt['co2_kg']
+                                    
+                                    # Update ETA to new calculated ETA
+                                    df_disk.loc[mask, 'ETA_Current'] = reroute_opt['eta'].strftime('%Y-%m-%d %H:%M:%S')
+                                    
+                                    # Save back to CSV
+                                    df_disk.to_csv(csv_path, index=False)
+                                    
+                                    # Update session state dataframe
+                                    status_val = 'Rerouted (Expedited)' if option_type == 'expedite' else 'Rerouted (Green)'
+                                    st.session_state.shipments_data.loc[
+                                        st.session_state.shipments_data['ShipmentID'] == selected_shipment, 
+                                        'Status'
+                                    ] = status_val
+                                    st.session_state.shipments_data.loc[
+                                        st.session_state.shipments_data['ShipmentID'] == selected_shipment, 
+                                        'Transport_Mode'
+                                    ] = reroute_opt['mode']
+                                    st.session_state.shipments_data.loc[
+                                        st.session_state.shipments_data['ShipmentID'] == selected_shipment, 
+                                        'CO2_Emissions_Kg'
+                                    ] = reroute_opt['co2_kg']
+                                    st.session_state.shipments_data.loc[
+                                        st.session_state.shipments_data['ShipmentID'] == selected_shipment, 
+                                        'ETA_Current'
+                                    ] = reroute_opt['eta']
+                                    
+                                    # Reset AI reroute view
+                                    st.session_state.show_ai_reroute = False
+                                    del st.session_state.selected_reroute_option
+                                    del st.session_state.reroute_details
+                                    
+                                    # Show success with toast notification
+                                    st.toast(f"✅ {reroute_opt['label']} approved and saved!", icon="✅")
+                                    st.success(f"✅ Reroute approved! Instructions sent to {ship_data['Carrier']}")
+                                    st.balloons()
+                                    st.rerun()
+                                else:
+                                    st.error(f"❌ Shipment {selected_shipment} not found in database")
+                            except Exception as e:
+                                st.error(f"❌ Failed to save reroute to database: {str(e)}")
+                                # Still update session state even if file save fails
+                                st.session_state.shipments_data.loc[
+                                    st.session_state.shipments_data['ShipmentID'] == selected_shipment, 
+                                    'Status'
+                                ] = 'Rerouted'
+                                st.session_state.show_ai_reroute = False
+                                st.rerun()
+                
+                    with approve_col3:
+                        if st.button("❌ Reject", use_container_width=True, key=f"reject_{selected_shipment}"):
+                            st.info("Reroute rejected. Maintaining current course.")
+                            st.session_state.show_ai_reroute = False
+                            if hasattr(st.session_state, 'selected_reroute_option'):
+                                del st.session_state.selected_reroute_option
+                                del st.session_state.reroute_details
+                            st.rerun()
+                        st.rerun()
+    
+    st.divider()
+    
+    # ===================================================================
+    # DATA GRID (UPDATED WITH TIME COLUMNS)
+    # ===================================================================
+    
+    st.subheader("📋 Shipment Data Grid")
+    
+    # 🌱 NEW: Add transport mode emoji mapping
+    def get_mode_emoji(mode):
+        emoji_map = {'Air': '✈️', 'Sea': '🚢', 'Road': '🚛'}
+        return emoji_map.get(mode, '🚢')
+    
+    # 🌱 NEW: Add Mode column with emojis
+    if 'Transport_Mode' in filtered_df.columns:
+        filtered_df['Mode'] = filtered_df['Transport_Mode'].apply(
+            lambda x: f"{get_mode_emoji(x)} {x}" if pd.notna(x) else "N/A"
+        )
+    
+    # Prepare display columns with NEW time columns and 🌱 green logistics columns
+    display_columns = [
+        'ShipmentID', 'Status', 'Carrier', 'Source', 'Destination', 
+        'Progress_Pct', 'Start_Date', 'ETA_Original', 'ETA_Current', 
+        'Risk_Factor_Log'
+    ]
+    
+    if 'CustomerName' in filtered_df.columns:
+        display_columns.insert(1, 'CustomerName')
+    
+    # 🌱 NEW: Add green logistics columns to display
+    if 'Mode' in filtered_df.columns:
+        display_columns.insert(6, 'Mode')
+    if 'Weight_Kg' in filtered_df.columns:
+        display_columns.insert(7, 'Weight_Kg')
+    if 'CO2_Emissions_Kg' in filtered_df.columns:
+        # Rename for better display
+        filtered_df['CO2 (kg)'] = filtered_df['CO2_Emissions_Kg'].round(2)
+        display_columns.insert(8, 'CO2 (kg)')
+    
+    # Add current location display
+    filtered_df['Current_Location'] = filtered_df.apply(
+        lambda row: f"({row['Current_Lat']:.2f}, {row['Current_Long']:.2f})", axis=1
+    )
+    display_columns.append('Current_Location')
+    
+    # Filter existing columns
+    display_columns = [col for col in display_columns if col in filtered_df.columns]
+    
+    # NEW: Calculate ETA delays for display
+    filtered_df['ETA_Delay_Hours'] = 0
+    for idx, row in filtered_df.iterrows():
+        try:
+            eta_orig = pd.to_datetime(row['ETA_Original'])
+            eta_curr = pd.to_datetime(row['ETA_Current'])
+            delay = (eta_curr - eta_orig).total_seconds() / 3600
+            filtered_df.at[idx, 'ETA_Delay_Hours'] = int(delay)
+        except:
+            filtered_df.at[idx, 'ETA_Delay_Hours'] = 0
+    
+    # Display dataframe with styling
+    def highlight_status(row):
+        # Red for delayed
+        if row['Status'] == 'Delayed':
+            return ['background-color: #ffcccc'] * len(row)
+        # Green for delivered
+        elif row['Status'] == 'Delivered':
+            return ['background-color: #ccffcc'] * len(row)
+        # Light blue for rerouted
+        elif row['Status'] == 'Rerouted':
+            return ['background-color: #ccffee'] * len(row)
+        else:
+            return [''] * len(row)
+    
+    styled_df = filtered_df[display_columns].style.apply(highlight_status, axis=1)
+    
+    st.dataframe(
+        styled_df,
+        use_container_width=True,
+        height=400
+    )
+    
+    # ETA Delay Summary
+    st.markdown("**⏰ ETA Delay Summary:**")
+    delay_col1, delay_col2, delay_col3 = st.columns(3)
+    
+    with delay_col1:
+        delayed_shipments = filtered_df[filtered_df['ETA_Delay_Hours'] > 0]
+        st.metric("Shipments with Delays", len(delayed_shipments))
+    
+    with delay_col2:
+        if len(delayed_shipments) > 0:
+            avg_delay = delayed_shipments['ETA_Delay_Hours'].mean()
+            st.metric("Avg Delay", f"{avg_delay:.1f} hours")
+        else:
+            st.metric("Avg Delay", "0 hours")
+    
+    with delay_col3:
+        if len(delayed_shipments) > 0:
+            max_delay = delayed_shipments['ETA_Delay_Hours'].max()
+            st.metric("Max Delay", f"{int(max_delay)} hours")
+        else:
+            st.metric("Max Delay", "0 hours")
+    
+    st.divider()
+    
+    # Download button
+    csv = filtered_df[display_columns].to_csv(index=False).encode('utf-8')
+    
+    # Create filename with selected filters
+    status_str = '_'.join(selected_statuses) if selected_statuses else 'All'
+    st.download_button(
+        label="📥 Download as CSV",
+        data=csv,
+        file_name=f"logistics_data_{selected_customer}_{status_str}_{st.session_state.simulation_date.strftime('%Y%m%d')}.csv",
+        mime="text/csv"
+    )
+
+
+def extract_shipment_id(query: str) -> str:
+    """
+    Extract shipment ID from user query.
+    
+    Args:
+        query: User's question
+    
+    Returns:
+        Shipment ID (e.g., 'SHP-0293') or None
+    """
+    import re
+    # Pattern to match SHP-XXXX or SHP-TCG-XXX format
+    pattern = r'SHP-(?:TCG-)?\d+'
+    match = re.search(pattern, query, re.IGNORECASE)
+    return match.group(0).upper() if match else None
+
+
+def get_shipment_details(shipment_id: str, shipments_df: pd.DataFrame) -> dict:
+    """
+    Get detailed information about a specific shipment.
+    
+    Args:
+        shipment_id: Shipment ID to look up
+        shipments_df: DataFrame with shipment data
+    
+    Returns:
+        Dictionary with shipment details or None if not found
+    """
+    shipment = shipments_df[shipments_df['ShipmentID'] == shipment_id]
+    
+    if shipment.empty:
+        return None
+    
+    row = shipment.iloc[0]
+    
+    # Calculate delay if applicable
+    delay_hours = 0
+    if row['Status'] in ['Delayed', 'Rerouted']:
+        eta_orig = pd.to_datetime(row['ETA_Original'])
+        eta_curr = pd.to_datetime(row['ETA_Current'])
+        delay_hours = (eta_curr - eta_orig).total_seconds() / 3600
+    
+    # Calculate distance using haversine formula
+    from math import radians, cos, sin, asin, sqrt
+    def haversine(lat1, lon1, lat2, lon2):
+        lat1, lon1, lat2, lon2 = map(radians, [lat1, lon1, lat2, lon2])
+        dlat = lat2 - lat1
+        dlon = lon2 - lon1
+        a = sin(dlat/2)**2 + cos(lat1) * cos(lat2) * sin(dlon/2)**2
+        c = 2 * asin(sqrt(a))
+        km = 6371 * c
+        return km
+    
+    source_lat = row.get('Source_Lat', 0)
+    source_lon = row.get('Source_Long', 0)
+    dest_lat = row.get('Dest_Lat', 0)
+    dest_lon = row.get('Dest_Long', 0)
+    
+    distance_km = haversine(source_lat, source_lon, dest_lat, dest_lon) if all([source_lat, source_lon, dest_lat, dest_lon]) else 0
+    
+    # Handle Risk_Factor_Log properly (can be NaN, None, or string 'nan')
+    risk_factor = row.get('Risk_Factor_Log', 'None')
+    if pd.isna(risk_factor) or str(risk_factor).lower() == 'nan':
+        risk_factor = 'None'
+    
+    return {
+        'ShipmentID': row['ShipmentID'],
+        'Customer': row.get('CustomerName', 'Unknown'),
+        'Status': row['Status'],
+        'Source': row.get('Source', 'Unknown'),
+        'Destination': row.get('Destination', 'Unknown'),
+        'Route': f"{row.get('Source', 'Unknown')} → {row.get('Destination', 'Unknown')}",
+        'Current_Lat': row.get('Current_Lat', 'N/A'),
+        'Current_Lon': row.get('Current_Long', 'N/A'),
+        'Progress': row.get('Progress_Pct', 0),
+        'ETA_Original': row['ETA_Original'],
+        'ETA_Current': row['ETA_Current'],
+        'Risk_Factor': risk_factor,
+        'Delay_Hours': delay_hours,
+        'Distance_KM': distance_km,
+        'Carrier': row.get('Carrier', 'Unknown')
+    }
+
+
+def format_shipment_response(details: dict) -> str:
+    """
+    Format shipment details into a structured response.
+    
+    Args:
+        details: Dictionary with shipment information
+    
+    Returns:
+        Formatted markdown response
+    """
+    response = f"## 📦 Shipment Details: {details['ShipmentID']}\n\n"
+    
+    # Basic Information
+    response += "### 🏢 Customer & Shipment Info\n"
+    response += f"- **Customer:** {details['Customer']}\n"
+    response += f"- **Carrier:** {details['Carrier']}\n"
+    response += f"- **Route:** {details['Route']}\n"
+    response += f"  - Source: {details['Source']}\n"
+    response += f"  - Destination: {details['Destination']}\n"
+    
+    if details['Distance_KM'] > 0:
+        response += f"- **Distance:** {details['Distance_KM']:,.0f} km\n"
+    
+    response += "\n"
+    
+    # Status Information
+    status_emoji = {
+        'In-Transit': '🚢',
+        'Delayed': '⚠️',
+        'Rerouted': '🔄',
+        'Delivered': '✅'
+    }
+    emoji = status_emoji.get(details['Status'], '📍')
+    
+    response += f"### {emoji} Current Status\n"
+    response += f"- **Status:** {details['Status']}\n"
+    response += f"- **Progress:** {details['Progress']:.1f}%\n"
+    
+    if details['Current_Lat'] != 'N/A':
+        response += f"- **Current Location:** ({details['Current_Lat']:.4f}, {details['Current_Lon']:.4f})\n"
+    
+    response += "\n"
+    
+    # ETA Information with Reroute Analysis
+    response += "### ⏰ Timeline & ETA\n"
+    
+    try:
+        eta_orig = pd.to_datetime(details['ETA_Original'])
+        eta_curr = pd.to_datetime(details['ETA_Current'])
+        
+        response += f"- **Original ETA:** {eta_orig.strftime('%Y-%m-%d %H:%M')}\n"
+        response += f"- **Current ETA:** {eta_curr.strftime('%Y-%m-%d %H:%M')}\n"
+        
+        if details['Status'] in ['Delayed', 'Rerouted']:
+            delay_hours = details['Delay_Hours']
+            response += f"- **Delay:** +{delay_hours:.1f} hours\n"
+            
+            # Reroute Action Explanation
+            if details['Status'] == 'Rerouted':
+                response += "\n### 🔄 Reroute Action Taken\n"
+                response += f"- **Reason:** {details['Risk_Factor']}\n"
+                response += f"- **Action:** Alternative route approved to minimize delay\n"
+                response += f"- **Time Impact:** Originally delayed by {delay_hours:.1f} hours, optimized to {delay_hours:.1f} hours with reroute\n"
+                
+                # Cost Impact Estimation
+                if delay_hours > 48:
+                    cost_impact = "HIGH - Significant fuel and operational costs"
+                elif delay_hours > 24:
+                    cost_impact = "MEDIUM - Moderate additional costs"
+                else:
+                    cost_impact = "LOW - Minimal additional costs"
+                
+                response += f"- **Cost Impact:** {cost_impact}\n"
+                response += f"- **Status:** ✅ Reroute successfully implemented\n"
+            
+            elif details['Status'] == 'Delayed':
+                response += "\n### ⚠️ Delay Information\n"
+                response += f"- **Risk Factor:** {details['Risk_Factor']}\n"
+                response += f"- **Impact:** {delay_hours:.1f} hours behind schedule\n"
+                
+                # Recommendations
+                if delay_hours > 48:
+                    response += f"- **Recommendation:** Consider rerouting to minimize further delays\n"
+                    response += f"- **Priority:** HIGH - Customer notification recommended\n"
+                else:
+                    response += f"- **Recommendation:** Monitor closely for any changes\n"
+        
+        elif details['Status'] == 'In-Transit':
+            now = datetime.now()
+            hours_remaining = (eta_curr - now).total_seconds() / 3600
+            if hours_remaining > 0:
+                response += f"- **Time Remaining:** {hours_remaining:.1f} hours\n"
+                response += f"- **Status:** ✅ On schedule\n"
+        
+        elif details['Status'] == 'Delivered':
+            response += f"- **Status:** ✅ Successfully delivered\n"
+    
+    except:
+        response += f"- **ETA Information:** Available in dashboard\n"
+    
+    response += "\n---\n"
+    response += "*For more details, check the Map Dashboard or contact operations.*\n"
+    
+    return response
+
+
+def extract_relevant_section(full_text: str, query: str, max_chars: int = 800) -> str:
+    """
+    Extract the most relevant section from a document based on the query.
+    
+    Args:
+        full_text: Full document text
+        query: User's question
+        max_chars: Maximum characters to return
+    
+    Returns:
+        Relevant excerpt from the document
+    """
+    # Split document into paragraphs
+    paragraphs = [p.strip() for p in full_text.split('\n\n') if p.strip()]
+    
+    # Extract key terms from query (simple approach)
+    query_lower = query.lower()
+    query_terms = set(query_lower.replace('?', '').replace('what', '').replace('is', '').replace('the', '').replace('your', '').split())
+    query_terms = {term for term in query_terms if len(term) > 3}  # Keep only significant words
+    
+    # Score each paragraph based on query term matches
+    scored_paragraphs = []
+    for para in paragraphs:
+        para_lower = para.lower()
+        # Count matches
+        score = sum(1 for term in query_terms if term in para_lower)
+        # Bonus for terms in first line (likely a heading)
+        first_line = para.split('\n')[0].lower() if '\n' in para else para_lower
+        score += sum(2 for term in query_terms if term in first_line)
+        scored_paragraphs.append((score, para))
+    
+    # Sort by score
+    scored_paragraphs.sort(reverse=True, key=lambda x: x[0])
+    
+    # Build response from top paragraphs
+    result = []
+    total_chars = 0
+    
+    for score, para in scored_paragraphs:
+        if score == 0:  # Stop if no matches
+            break
+        if total_chars + len(para) > max_chars:
+            # Add truncated paragraph if we have room
+            remaining = max_chars - total_chars
+            if remaining > 100:  # Only add if meaningful
+                result.append(para[:remaining] + "...")
+            break
+        result.append(para)
+        total_chars += len(para) + 2  # +2 for paragraph separation
+    
+    if not result:
+        # If no matches, return first section (likely header + first paragraph)
+        return '\n\n'.join(paragraphs[:2])[:max_chars] + "..."
+    
+    return '\n\n'.join(result)
+
+
+def render_ai_copilot(shipments_df, risks_df):
+    """Render the AI Copilot chat interface powered by Multi-Agent System."""
+    
+    st.subheader("🤖 AI Copilot - Intelligent Logistics Assistant")
+    st.markdown("Ask questions about shipments, policies, procedures, or request email drafts.")
+    st.divider()
+    
+    # Chat input at the top
+    if prompt := st.chat_input("Ask about any shipment or policy..."):
+        # Add to history
+        st.session_state.messages.append({"role": "user", "content": prompt})
+        
+        # Query Multi-Agent System
+        with st.spinner("🤖 AI Agents analyzing your query..."):
+            try:
+                # Use the new multi-agent system
+                response = run_agent(prompt)
+                
+                # Email draft feature - append to agent response if user asks for email
+                if "email" in prompt.lower():
+                    response += "\n\n**📧 DRAFT EMAIL GENERATED:**\n\n"
+                    response += "```\n"
+                    response += "Subject: Update on Shipment Status\n\n"
+                    response += "Dear Valued Customer,\n\n"
+                    response += "We regret to inform you that your shipment has experienced a delay due to unforeseen circumstances. "
+                    response += "Our team is actively working to minimize the impact and expedite delivery.\n\n"
+                    response += "We will keep you updated on the progress and appreciate your patience.\n\n"
+                    response += "Best regards,\n"
+                    response += "Logistics Operations Team\n"
+                    response += "```\n"
+                
+                # Add to history
+                st.session_state.messages.append({"role": "assistant", "content": response})
+                
+            except Exception as e:
+                error_msg = f"❌ Error with AI Agent: {str(e)}"
+                st.session_state.messages.append({"role": "assistant", "content": error_msg})
+    
+    # Display chat history - newest conversation pairs first, but Q then A within each pair
+    st.markdown("### 💬 Conversation History")
+    st.caption("Most recent conversations appear first")
+    st.divider()
+    
+    # Group messages into Q&A pairs and display in reverse order
+    messages = st.session_state.messages
+    
+    # Display pairs from newest to oldest
+    i = len(messages) - 1
+    while i >= 0:
+        # Check if this is an assistant message (response)
+        if i > 0 and messages[i]["role"] == "assistant" and messages[i-1]["role"] == "user":
+            # Display user question first
+            with st.chat_message("user"):
+                st.markdown(messages[i-1]["content"])
+            # Then display assistant response
+            with st.chat_message("assistant"):
+                st.markdown(messages[i]["content"])
+            i -= 2  # Skip both messages in the pair
+        else:
+            # Handle orphaned messages
+            with st.chat_message(messages[i]["role"]):
+                st.markdown(messages[i]["content"])
+            i -= 1
+    
+    # Clear chat button
+    st.divider()
+    col1, col2, col3 = st.columns([1, 1, 2])
+    with col1:
+        if st.button("🗑️ Clear Chat", width="stretch"):
+            st.session_state.messages = []
+            st.rerun()
+    
+    with col2:
+        st.metric("Messages", len(st.session_state.messages))
+
+
+def render_simulations_tab(shipments_df, risks_df):
+    """Render the Simulations tab with time control and event tracking."""
+    
+    st.subheader("⏰ Simulation Engine - Digital Twin Time Control")
+    st.markdown("Advance time to simulate shipment progression, risk events, and Chaos Monkey disruptions.")
+    st.divider()
+    
+    # Create layout with two columns
+    col1, col2 = st.columns([2, 1])
+    
+    with col1:
+        # ===================================================================
+        # SIMULATION CONTROLS
+        # ===================================================================
+        st.markdown("### 🎮 Simulation Controls")
+        
+        with st.container(border=True):
+            # Calculate days advanced
+            initial_date = datetime.now()
+            days_advanced = (st.session_state.simulation_date - initial_date).days
+            
+            # Display current simulation date prominently
+            st.markdown(f"### Simulated Date")
+            st.markdown(f"## {st.session_state.simulation_date.strftime('%b %d, %Y')}")
+            
+            if days_advanced > 0:
+                st.success(f"↑ **{days_advanced} Day{'s' if days_advanced != 1 else ''} Advanced**")
+            else:
+                st.info("⏱️ **Current Time** - No simulation yet")
+            
+            st.divider()
+            
+            # Advance time button - large and prominent
+            if st.button(
+                "⏩ Advance Time (24 Hours)", 
+                type="primary", 
+                use_container_width=True,
+                help="Move simulation forward by 1 day"
+            ):
+                # Run simulation
+                with st.spinner("⏳ Simulating 24 hours..."):
+                    updated_df, log_entry = advance_time_simulation(shipments_df, risks_df)
+                    
+                    # Update session state
+                    st.session_state.shipments_data = updated_df
+                    st.session_state.simulation_log.append(log_entry)
+                    
+                    # Show success message
+                    st.success(f"✅ Simulation advanced to {st.session_state.simulation_date.strftime('%b %d, %Y')}")
+                    
+                    # Trigger rerun to refresh everything
+                    st.rerun()
+            
+            # Reset simulation button
+            col_reset1, col_reset2 = st.columns(2)
+            with col_reset1:
+                if st.button("🔄 Reset Simulation", use_container_width=True, help="Reset to current date"):
+                    st.session_state.simulation_date = datetime.now()
+                    st.session_state.simulation_log = []
+                    st.session_state.shipments_data = None
+                    st.rerun()
+            
+            with col_reset2:
+                if st.button("⏭️ Skip +7 Days", use_container_width=True, help="Fast forward 7 days"):
+                    for _ in range(7):
+                        updated_df, log_entry = advance_time_simulation(
+                            st.session_state.shipments_data if st.session_state.shipments_data is not None else shipments_df,
+                            risks_df
+                        )
+                        st.session_state.shipments_data = updated_df
+                        st.session_state.simulation_log.append(log_entry)
+                    st.success(f"⏩ Fast-forwarded 7 days to {st.session_state.simulation_date.strftime('%b %d, %Y')}")
+                    st.rerun()
+    
+    with col2:
+        # ===================================================================
+        # SIMULATION STATISTICS
+        # ===================================================================
+        st.markdown("### 📊 Simulation Stats")
+        
+        with st.container(border=True):
+            st.metric("Days Simulated", days_advanced)
+            st.metric("Total Events", len(st.session_state.simulation_log))
+            
+            # Count chaos monkey events
+            chaos_events = 0
+            for log in st.session_state.simulation_log:
+                for event in log['events']:
+                    if '🔴 Chaos Monkey' in event:
+                        chaos_events += 1
+            
+            st.metric("Chaos Events", chaos_events)
+            
+            # Shipment status distribution
+            if st.session_state.shipments_data is not None:
+                current_df = st.session_state.shipments_data
+            else:
+                current_df = shipments_df
+            
+            delayed = len(current_df[current_df['Status'] == 'Delayed'])
+            in_transit = len(current_df[current_df['Status'] == 'In-Transit'])
+            delivered = len(current_df[current_df['Status'] == 'Delivered'])
+            
+            st.divider()
+            st.markdown("**Current Shipment Status:**")
+            st.metric("🚨 Delayed", delayed)
+            st.metric("🚢 In Transit", in_transit)
+            st.metric("✅ Delivered", delivered)
+    
+    st.divider()
+    
+    # ===================================================================
+    # EVENT LOG SECTION
+    # ===================================================================
+    st.markdown("### ⚠️ Simulation Event Log")
+    
+    if len(st.session_state.simulation_log) > 0:
+        # Display event timeline
+        with st.container(border=True):
+            # Show most recent events first
+            for log in reversed(st.session_state.simulation_log[-20:]):  # Show last 20 events
+                timestamp = log['timestamp'].strftime('%b %d, %Y %H:%M')
+                
+                with st.expander(f"📅 {timestamp} ({len(log['events'])} events)", expanded=False):
+                    for event in log['events']:
+                        if '🔴 Chaos Monkey' in event:
+                            st.error(event)
+                        elif 'delivered' in event.lower():
+                            st.success(event)
+                        elif 'delayed' in event.lower() or 'risk' in event.lower():
+                            st.warning(event)
+                        else:
+                            st.info(event)
+    else:
+        st.info("📭 No simulation events yet. Click '⏩ Advance Time' to start simulating shipment movements and risk events.")
+    
+    st.divider()
+    
+    # ===================================================================
+    # RISK EVENTS SUMMARY
+    # ===================================================================
+    if len(st.session_state.simulation_log) > 0:
+        st.markdown("### 🎯 Recent Risk Events Summary")
+        
+        # Extract chaos monkey events
+        risk_events = []
+        for log in reversed(st.session_state.simulation_log[-10:]):
+            for event in log['events']:
+                if '🔴 Chaos Monkey' in event:
+                    if '(' in event and ')' in event:
+                        ships = event.split('(')[1].split(')')[0]
+                        timestamp = log['timestamp'].strftime('%b %d, %H:%M')
+                        risk_events.append((timestamp, ships, event))
+        
+        if risk_events:
+            st.markdown("**Unexpected Situations Detected:**")
+            
+            # Show in a nice table format
+            for timestamp, ships, full_event in risk_events[:10]:  # Show last 10
+                ship_ids = ships.split(', ')
+                for ship_id in ship_ids:
+                    # Get current shipment info
+                    current_df = st.session_state.shipments_data if st.session_state.shipments_data is not None else shipments_df
+                    ship_info = current_df[current_df['ShipmentID'] == ship_id]
+                    
+                    if not ship_info.empty:
+                        risk_factor = ship_info.iloc[0]['Risk_Factor_Log']
+                        status = ship_info.iloc[0]['Status']
+                        
+                        if risk_factor != "None":
+                            col_time, col_ship, col_risk, col_status = st.columns([1, 2, 2, 1])
+                            
+                            with col_time:
+                                st.markdown(f"🕐 **{timestamp}**")
+                            with col_ship:
+                                st.markdown(f"`{ship_id}`")
+                            with col_risk:
+                                st.markdown(f"⚠️ {risk_factor}")
+                            with col_status:
+                                if status == 'Delayed':
+                                    st.markdown("🔴 Delayed")
+                                elif status == 'Rerouted':
+                                    st.markdown("🟡 Rerouted")
+                                else:
+                                    st.markdown(f"🟢 {status}")
+                            
+                            st.divider()
+        else:
+            st.success("✅ No risk events detected yet in simulation.")
+
+
+if __name__ == "__main__":
+    main()

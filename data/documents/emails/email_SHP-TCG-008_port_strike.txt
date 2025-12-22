@@ -1,0 +1,56 @@
+From: fleet_management@oceanfreight.com
+To: internal_support@titanium_goods.com
+Subject: URGENT: Delay Update for Shipment SHP-TCG-008
+Date: December 17, 2025 at 06:53 PM
+Priority: HIGH
+
+Dear Logistics Team,
+
+This is an urgent notification regarding shipment SHP-TCG-008 currently operated by Yang Ming.
+
+SHIPMENT DETAILS:
+-----------------
+Shipment ID: SHP-TCG-008
+Carrier: Yang Ming
+Route: Mumbai, India → London, UK
+Current Status: DELAYED
+
+DELAY INFORMATION:
+------------------
+Reason: Port Strike
+Delay Duration: 48 hours (2 days, 0 hours)
+
+Original ETA: December 18, 2025 at 02:28 AM
+Revised ETA: December 20, 2025 at 02:28 AM
+
+SITUATION EXPLANATION:
+----------------------
+Ongoing dockworkers strike at the destination port has caused severe delays in berthing and unloading operations. We are exploring alternative ports and working with labor unions.
+
+ACTIONS TAKEN:
+--------------
+1. Immediate notification sent to all stakeholders
+2. Alternative routing options being evaluated
+3. Real-time monitoring activated for this shipment
+4. Daily status updates scheduled until resolution
+5. Compensation assessment initiated per service level agreement
+
+NEXT STEPS:
+-----------
+- Our operations team is in constant communication with Yang Ming
+- We will provide the next update within 24 hours or sooner if significant developments occur
+- For urgent queries, please contact our emergency hotline: +1-555-LOGISTICS
+
+We sincerely apologize for any inconvenience this delay may cause and appreciate your patience as we work to resolve this situation.
+
+Best regards,
+
+Operations Center
+Global Logistics Network
+24/7 Support: support@logistics.com
+Emergency Hotline: +1-555-0100
+
+---
+This is an automated notification from our Shipment Tracking System.
+Shipment Reference: SHP-TCG-008
+Generated: 2025-12-17 18:53:00

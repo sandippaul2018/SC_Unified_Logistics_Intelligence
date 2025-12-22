@@ -1,0 +1,124 @@
+
+STANDARD OPERATING PROCEDURE: VESSEL MECHANICAL FAILURE RESPONSE
+================================================================
+
+Document ID: SOP-MAINT-004
+Version: 3.0
+Effective Date: February 1, 2025
+Last Updated: December 5, 2025
+
+PURPOSE:
+Establish response protocols for vessel mechanical failures to ensure crew safety,
+cargo protection, and timely resolution with minimal customer impact.
+
+SCOPE:
+All vessels in our fleet, including owned and chartered vessels.
+
+FAILURE CATEGORIES:
+
+CRITICAL (Immediate Safety Risk):
+- Main engine failure
+- Steering mechanism failure
+- Fire suppression system failure
+- Hull breach or flooding
+Response: Immediate anchor drop, distress signal, emergency towing
+
+HIGH PRIORITY (Operational Impact):
+- Auxiliary engine failure
+- Cooling system malfunction
+- Electrical power loss
+- Refrigeration system failure (for temp-controlled cargo)
+Response: Safe harbor within 24 hours, emergency repair mobilization
+
+MEDIUM PRIORITY (Performance Degradation):
+- Fuel efficiency issues
+- Navigation equipment malfunction
+- Communication system problems
+Response: Scheduled repair at next port, continue voyage with redundant systems
+
+RESPONSE PROCEDURES:
+
+1. IMMEDIATE ACTIONS (First Hour):
+   - Captain declares mechanical emergency to Operations Center
+   - Assess crew safety and cargo integrity
+   - Determine vessel capability (safe to continue or not)
+   - Issue preliminary delay notification to affected customers
+   - Activate emergency response team
+
+2. ENGINEERING ASSESSMENT (Hours 2-6):
+   - Chief Engineer provides detailed failure analysis
+   - Estimate repair time and required parts/expertise
+   - Identify nearest repair facility with required capabilities
+   - Determine if at-sea repair is possible
+   - Calculate revised ETA for all affected shipments
+
+3. REPAIR MOBILIZATION (Hours 6-24):
+   - Dispatch specialized engineers to vessel location
+   - Arrange parts delivery via fastest means (air freight if critical)
+   - Coordinate with port authorities for emergency berthing if needed
+   - Establish repair timeline with vendor partners
+   - Set up daily progress reporting
+
+4. CUSTOMER MANAGEMENT:
+   - Titanium customers: Phone call within 2 hours
+   - All customers: Email notification within 4 hours
+   - Provide alternative delivery options where feasible
+   - Daily updates until vessel returns to normal operations
+   - Compensation assessment per service level agreements
+
+CARGO PROTECTION:
+
+Temperature-Controlled Cargo:
+- Activate backup refrigeration units immediately
+- Monitor temperature logs every 30 minutes
+- If temp cannot be maintained, arrange emergency transfer to nearby vessel
+- Document all temperature excursions for insurance purposes
+
+High-Value Cargo:
+- Increased security measures during repair period
+- 24/7 security team if repairs conducted at anchor
+- Update cargo insurance provider within 12 hours
+
+Hazardous Materials:
+- Immediate notification to coast guard and port authorities
+- Ensure hazmat containment systems remain functional
+- Safety inspection by certified hazmat specialist
+
+REPAIR VENDOR MANAGEMENT:
+
+Pre-Approved Vendors (Global Network):
+- 24/7 emergency response guarantee
+- Pre-negotiated emergency service rates
+- Mobile repair teams for at-sea service
+- Guaranteed parts availability for common failures
+
+Vendor Response Standards:
+- Mobilization within 12 hours of notification
+- Daily progress reports to Operations Center
+- Quality assurance inspection before vessel departure
+- 90-day warranty on all emergency repairs
+
+COST MANAGEMENT:
+- Emergency repairs: Approve up to $50,000 without executive sign-off
+- Major repairs (>$50,000): CFO approval required within 6 hours
+- Chartered vessel failures: Review charter party terms for liability
+- Document all costs for insurance claim submission
+
+POST-REPAIR PROCEDURES:
+- Sea trial before resuming normal operations
+- Complete incident report within 48 hours
+- Root cause analysis for recurring failures
+- Update preventive maintenance schedule
+- Customer debrief and relationship management
+
+PREVENTIVE MAINTENANCE:
+- Monthly inspection of critical systems
+- Quarterly full vessel maintenance shutdown
+- Annual dry dock inspection and certification
+- Real-time engine monitoring systems
+- Predictive maintenance analytics
+
+CONTACTS:
+Fleet Engineering: engineering@logistics.com
+Emergency Repair Dispatch: +1-555-0400 (24/7)
+Insurance Claims: claims@maritimeinsurance.com

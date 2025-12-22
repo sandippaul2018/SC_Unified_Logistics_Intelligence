@@ -1,0 +1,56 @@
+From: carrier_ops@logistics.com
+To: internal_support@titanium_goods.com
+Subject: URGENT: Delay Update for Shipment SHP-0477
+Date: December 17, 2025 at 06:53 PM
+Priority: HIGH
+
+Dear Logistics Team,
+
+This is an urgent notification regarding shipment SHP-0477 currently operated by ONE.
+
+SHIPMENT DETAILS:
+-----------------
+Shipment ID: SHP-0477
+Carrier: ONE
+Route: Singapore → Hamburg, Germany
+Current Status: DELAYED
+
+DELAY INFORMATION:
+------------------
+Reason: Port Strike
+Delay Duration: 46 hours (1 days, 22 hours)
+
+Original ETA: December 22, 2025 at 12:46 PM
+Revised ETA: December 24, 2025 at 10:46 AM
+
+SITUATION EXPLANATION:
+----------------------
+Ongoing dockworkers strike at the destination port has caused severe delays in berthing and unloading operations. We are exploring alternative ports and working with labor unions.
+
+ACTIONS TAKEN:
+--------------
+1. Immediate notification sent to all stakeholders
+2. Alternative routing options being evaluated
+3. Real-time monitoring activated for this shipment
+4. Daily status updates scheduled until resolution
+5. Compensation assessment initiated per service level agreement
+
+NEXT STEPS:
+-----------
+- Our operations team is in constant communication with ONE
+- We will provide the next update within 24 hours or sooner if significant developments occur
+- For urgent queries, please contact our emergency hotline: +1-555-LOGISTICS
+
+We sincerely apologize for any inconvenience this delay may cause and appreciate your patience as we work to resolve this situation.
+
+Best regards,
+
+Operations Center
+Global Logistics Network
+24/7 Support: support@logistics.com
+Emergency Hotline: +1-555-0100
+
+---
+This is an automated notification from our Shipment Tracking System.
+Shipment Reference: SHP-0477
+Generated: 2025-12-17 18:53:00

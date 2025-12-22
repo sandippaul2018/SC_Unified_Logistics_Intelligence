@@ -1,0 +1,128 @@
+
+STANDARD OPERATING PROCEDURE: CREW MANAGEMENT AND ROTATION
+==========================================================
+
+Document ID: SOP-CREW-005
+Version: 2.5
+Effective Date: April 1, 2025
+Last Updated: November 30, 2025
+
+PURPOSE:
+Define procedures for crew rotation, visa processing, and managing crew-related delays
+to ensure regulatory compliance and operational continuity.
+
+SCOPE:
+All vessel crew members including officers, engineers, and deck crew.
+
+CREW ROTATION POLICY:
+
+Standard Rotation Schedules:
+- Officers: 3 months on, 3 months off
+- Engineers: 4 months on, 2 months off
+- Deck Crew: 6 months on, 2 months off
+- Maximum continuous service: 11 months (regulatory limit)
+
+Advanced Planning:
+- Crew rotation schedule published 90 days in advance
+- Replacement crew identified 60 days before rotation
+- Visa applications submitted 45 days before rotation
+- Travel arrangements booked 30 days before rotation
+- Overlap period: Minimum 48 hours for knowledge transfer
+
+VISA PROCESSING PROTOCOLS:
+
+High-Risk Visa Countries (Extended Processing):
+- USA: 30-45 days
+- Schengen Zone: 20-30 days
+- Australia: 25-35 days
+- UK: 20-25 days
+
+Action: Submit applications at maximum lead time, maintain backup crew roster
+
+Expedited Processing:
+- Use premium visa services for critical rotations
+- Maintain standing relationships with consulates
+- Pre-approved seafarer visas where program exists
+- Emergency visa hotline access
+
+DELAY MANAGEMENT:
+
+Crew Visa Delays:
+- Level 1 (5-7 days late): Extend current crew contract, overtime compensation
+- Level 2 (8-14 days late): Deploy backup crew from standby roster
+- Level 3 (>14 days late): Reroute vessel to country with easier crew access
+
+Medical Emergencies:
+- Medical evacuation within 12 hours to nearest suitable facility
+- Emergency replacement crew deployed within 24 hours
+- Maintain medical insurance for all crew globally
+- Telemedicine consultation available 24/7
+
+Crew Strike/Labor Disputes:
+- Immediate engagement with crew representatives
+- Escalate to maritime labor union liaisons
+- Engage alternative crew agency if unresolved within 48 hours
+- Legal counsel involvement for contract disputes
+
+CREW QUALIFICATION REQUIREMENTS:
+
+Mandatory Certifications:
+- STCW (Standards of Training, Certification and Watchkeeping)
+- Valid passport with 12+ months validity
+- Medical fitness certificate (renewed annually)
+- Security awareness training (ISPS Code)
+- Specialized training for cargo type (hazmat, refrigerated, etc.)
+
+Verification Procedures:
+- Document authentication before crew boarding
+- Annual background checks for all crew
+- Random drug and alcohol testing per company policy
+- Performance evaluations by vessel captain
+
+OPERATIONAL IMPACT MITIGATION:
+
+When Crew Change Delays Occur:
+- Notify customers of potential ETA impacts within 4 hours
+- Assess if voyage can continue safely with current crew
+- Determine if crew fatigue levels require port stop
+- Calculate overtime costs and adjust voyage economics
+
+Port Selection for Crew Changes:
+- Primary hubs: Singapore, Dubai, Rotterdam, Houston
+- 24/7 airport access and crew handling facilities
+- Visa-free or visa-on-arrival for most nationalities
+- Reliable crew boat and transportation services
+
+COMPENSATION AND WELFARE:
+
+Crew Welfare During Delays:
+- Internet access for crew communication with families
+- Extended shore leave opportunities where safe
+- Mental health support and counseling services
+- Recreational facilities and entertainment
+
+Delay Compensation:
+- Overtime pay at 1.5x standard rate for contract extensions
+- Bonus payment for exceptional flexibility
+- Priority crew rotation once replacement available
+- Family support services during extended deployments
+
+REGULATORY COMPLIANCE:
+
+Maritime Labor Convention (MLC):
+- Maximum working hours: 14 hours per day, 72 hours per week
+- Minimum rest hours: 10 hours per day, 77 hours per week
+- Document all working hour violations for safety review
+- Immediate correction of chronic compliance issues
+
+Flag State Requirements:
+- Vessel must maintain minimum safe manning certificate
+- Crew nationality restrictions per flag state rules
+- Language proficiency requirements for bridge communication
+- Regular inspections by flag state auditors
+
+EMERGENCY CONTACTS:
+Crew Management: crew@logistics.com
+Visa Services: visa_team@maritimecrew.com
+Medical Emergency: +1-555-0500 (24/7)
+Labor Relations: labor@logistics.com

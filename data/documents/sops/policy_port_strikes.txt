@@ -1,0 +1,79 @@
+
+STANDARD OPERATING PROCEDURE: PORT STRIKE CONTINGENCY
+=====================================================
+
+Document ID: SOP-LABOR-002
+Version: 2.1
+Effective Date: March 1, 2025
+Last Updated: November 20, 2025
+
+PURPOSE:
+Establish protocols for managing shipments during port labor disputes, strikes,
+and work stoppages to minimize customer impact and maintain supply chain continuity.
+
+SCOPE:
+Applies to all shipments destined for ports experiencing labor disputes or strikes.
+
+STRIKE RESPONSE LEVELS:
+
+LEVEL 1 - LABOR NEGOTIATION (Pre-Strike):
+- Monitor labor union negotiations daily
+- Identify alternative ports within 500-mile radius
+- Notify premium customers (Titanium tier) of potential delays
+- Prepare contingency routing plans
+- Increase communication frequency with port authorities
+
+LEVEL 2 - STRIKE DECLARED (Work Stoppage Active):
+- Immediately freeze new bookings to affected port
+- Reroute in-transit vessels to pre-identified alternative ports
+- Negotiate priority berthing at alternative facilities
+- Arrange ground transportation for cargo rerouting
+- Update all customers within 4 hours of strike confirmation
+
+LEVEL 3 - EXTENDED STRIKE (Beyond 7 Days):
+- Activate emergency logistics network
+- Charter additional vessels if economically justified
+- Negotiate premium fees for alternative port access
+- Consider air freight for time-critical shipments
+- Daily executive briefings on strike resolution progress
+
+ALTERNATIVE PORT PROTOCOLS:
+
+Primary Alternatives (Europe):
+- If Rotterdam strike: Divert to Hamburg or Antwerp
+- If Hamburg strike: Divert to Bremerhaven or Rotterdam
+- Fuel cost differential absorbed up to 15% for premium customers
+
+Primary Alternatives (Asia):
+- If Singapore strike: Divert to Port Klang or Bangkok
+- If Shanghai strike: Divert to Ningbo or Qingdao
+
+CUSTOMER COMMUNICATION:
+
+Titanium Consumer Goods (Premium Tier):
+- Immediate phone call notification
+- Proactive rerouting without customer approval required
+- Daily status updates via dedicated account manager
+- Waive rerouting fees up to $5,000 per shipment
+
+Standard Customers:
+- Email notification within 8 hours
+- Customer approval required for rerouting
+- Standard communication schedule (every 48 hours)
+
+FINANCIAL PROTOCOLS:
+- Track all incremental costs related to strike rerouting
+- Document justification for expense recovery
+- Premium customers: 50% cost sharing on reasonable rerouting expenses
+- Standard customers: 100% cost recovery per contract terms
+
+RESOLUTION AND RECOVERY:
+- Upon strike resolution, prioritize backlog clearing
+- Titanium customers receive priority berthing
+- Post-strike analysis within 72 hours
+- Update contingency plans based on lessons learned
+
+CONTACTS:
+Port Relations: port_relations@logistics.com
+Customer Care: support@logistics.com
+Emergency Hotline: +1-555-0200 (24/7)
