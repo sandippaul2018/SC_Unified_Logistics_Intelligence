@@ -718,6 +718,89 @@ def generate_risks():
 
 
 # ===================================================================
+# SECTION 6: GENERATE RATES DATA
+# ===================================================================
+
+def generate_rates():
+    """
+    Generate rate management data for major logistics lanes.
+    
+    Returns:
+        DataFrame with pricing information for different routes, modes, and carriers.
+    """
+    rates = []
+    
+    # Define carriers
+    carriers = [
+        "Titanium Logistics",
+        "Global Freight",
+        "Evergreen",
+        "Maersk Line",
+        "DHL Express"
+    ]
+    
+    # Base rates per kg for each transport mode (USD)
+    base_rates = {
+        "Sea": {"min": 0.30, "max": 0.70},
+        "Air": {"min": 3.50, "max": 5.50},
+        "Road": {"min": 0.80, "max": 1.50}
+    }
+    
+    # Average transit times by mode (days)
+    transit_times = {
+        "Sea": {"intercontinental": (25, 35), "regional": (5, 10)},
+        "Air": {"intercontinental": (2, 4), "regional": (1, 2)},
+        "Road": {"intercontinental": None, "regional": (2, 5)}  # Road only for regional
+    }
+    
+    # Generate rates for all major routes
+    for route_name, route_data in MAJOR_ROUTES.items():
+        origin = route_data["source"]
+        destination = route_data["destination"]
+        route_type = "intercontinental" if route_name in INTERCONTINENTAL_ROUTES else "regional"
+        
+        # Determine which transport modes are available for this route
+        available_modes = []
+        if route_type == "intercontinental":
+            available_modes = ["Sea", "Air"]
+        else:  # regional
+            available_modes = ["Sea", "Air", "Road"]
+        
+        # Generate rates for each available mode
+        for mode in available_modes:
+            # Select 2-3 carriers per mode/route combination
+            num_carriers = np.random.randint(2, 4)
+            selected_carriers = np.random.choice(carriers, size=num_carriers, replace=False)
+            
+            for carrier in selected_carriers:
+                # Generate base rate with some variation
+                rate_range = base_rates[mode]
+                base_rate = np.random.uniform(rate_range["min"], rate_range["max"])
+                base_rate = round(base_rate, 2)
+                
+                # Calculate transit time
+                if mode == "Road" and route_type == "intercontinental":
+                    continue  # Skip road for intercontinental
+                
+                transit_range = transit_times[mode][route_type]
+                if transit_range:
+                    transit_days = np.random.randint(transit_range[0], transit_range[1] + 1)
+                else:
+                    continue
+                
+                rates.append({
+                    "Origin": origin,
+                    "Destination": destination,
+                    "Mode": mode,
+                    "Carrier": carrier,
+                    "Base_Rate_Per_Kg": base_rate,
+                    "Transit_Time_Days": transit_days
+                })
+    
+    return pd.DataFrame(rates)
+
+
+# ===================================================================
 # MAIN EXECUTION
 # ===================================================================
 
@@ -809,7 +892,36 @@ def main():
     print(f"   ✅ Created: {risks_path}")
     print(f"   📊 Active risks: {len(risks_df)}")
     
-    # Step 4: Risk Analysis
+    # Step 4: Generate Rates
+    print("\n💰 Generating rate management data...")
+    rates_df = generate_rates()
+    rates_path = os.path.join(OUTPUT_DIR, "rates.csv")
+    rates_df.to_csv(rates_path, index=False)
+    print(f"   ✅ Created: {rates_path}")
+    print(f"   📊 Total rate entries: {len(rates_df)}")
+    
+    # Rate statistics by mode
+    print(f"\n   💵 RATE MANAGEMENT SUMMARY:")
+    for mode in ["Sea", "Air", "Road"]:
+        mode_rates = rates_df[rates_df['Mode'] == mode]
+        if len(mode_rates) > 0:
+            avg_rate = mode_rates['Base_Rate_Per_Kg'].mean()
+            min_rate = mode_rates['Base_Rate_Per_Kg'].min()
+            max_rate = mode_rates['Base_Rate_Per_Kg'].max()
+            avg_transit = mode_rates['Transit_Time_Days'].mean()
+            print(f"      {mode}:")
+            print(f"         Rate Range: ${min_rate:.2f} - ${max_rate:.2f} per kg")
+            print(f"         Average Rate: ${avg_rate:.2f} per kg")
+            print(f"         Average Transit: {avg_transit:.1f} days")
+            print(f"         Entries: {len(mode_rates)}")
+    
+    # Carrier statistics
+    carrier_counts = rates_df['Carrier'].value_counts()
+    print(f"\n      Carriers Participating:")
+    for carrier, count in carrier_counts.items():
+        print(f"         {carrier}: {count} rate entries")
+    
+    # Step 5: Risk Analysis
     print("\n🚨 RISK ZONE ANALYSIS:")
     for _, risk in risks_df.iterrows():
         affected = shipments_df[shipments_df['Risk_Zone'] == risk['RiskID']]
@@ -858,12 +970,13 @@ def main():
     
     # Summary
     print("\n" + "=" * 80)
-    print("✨ TIME-BASED + GREEN LOGISTICS DATA GENERATION COMPLETE!")
+    print("✨ TIME-BASED + GREEN LOGISTICS + RATE MANAGEMENT DATA GENERATION COMPLETE!")
     print("=" * 80)
     print(f"\n📁 Files created in: {OUTPUT_DIR}/")
     print("   1. shipments.csv ({:,} rows, {} columns)".format(len(shipments_df), len(shipments_df.columns)))
     print("   2. orders.csv ({:,} rows)".format(len(orders_df)))
     print("   3. risks.csv ({} rows)".format(len(risks_df)))
+    print("   4. rates.csv ({:,} rows)".format(len(rates_df)))
     
     print("\n📈 Statistics Summary:")
     print(f"   • Total shipments: {len(shipments_df)}")
