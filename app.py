@@ -24,6 +24,8 @@ import os
 import numpy as np
 from datetime import datetime, timedelta
 from src.agents.graph import run_agent
+import plotly.express as px
+import plotly.graph_objects as go
 
 
 # ===================================================================
@@ -71,6 +73,10 @@ def initialize_session_state():
     # Chat interface messages
     if 'messages' not in st.session_state:
         st.session_state.messages = []
+    
+    # Track quotes generated for analytics
+    if 'quotes_generated' not in st.session_state:
+        st.session_state.quotes_generated = 0
 
 
 # ===================================================================
@@ -719,10 +725,10 @@ def main():
         shipments_df.loc[shipments_df['ShipmentID'] == shipment_id, 'Status'] = 'Rerouted'
     
     # ===================================================================
-    # TABS: Map Dashboard, AI Copilot & Simulations
+    # TABS: Map Dashboard, AI Copilot, Simulations & Analytics
     # ===================================================================
     
-    tab1, tab2, tab3 = st.tabs(["🗺️ Map Dashboard", "🤖 AI Copilot", "⏰ Simulations"])
+    tab1, tab2, tab3, tab4 = st.tabs(["🗺️ Map Dashboard", "🤖 AI Copilot", "⏰ Simulations", "📊 Analytics"])
     
     # ===================================================================
     # TAB 1: MAP DASHBOARD (Original functionality)
@@ -744,6 +750,13 @@ def main():
     
     with tab3:
         render_simulations_tab(shipments_df, risks_df)
+    
+    # ===================================================================
+    # TAB 4: ANALYTICS (Executive Dashboard)
+    # ===================================================================
+    
+    with tab4:
+        render_analytics_tab(shipments_df, risks_df)
 
 
 def render_map_dashboard(shipments_df, risks_df):
@@ -853,8 +866,7 @@ def render_map_dashboard(shipments_df, risks_df):
     st.sidebar.divider()
     st.sidebar.markdown("### 📚 Documentation")
     
-    # Use webbrowser to open HTML files
-    import webbrowser
+    # Get paths to HTML files
     current_dir = os.path.dirname(os.path.abspath(__file__))
     project_details_path = os.path.join(current_dir, "data", "project_details.html")
     technical_details_path = os.path.join(current_dir, "data", "technical_details.html")
@@ -864,11 +876,33 @@ def render_map_dashboard(shipments_df, risks_df):
     
     with doc_col1:
         if st.button("📋 Project\nDetails", key="project_btn", use_container_width=True, help="Open project overview"):
-            webbrowser.open(f"file:///{project_details_path}")
+            # Read and display HTML content
+            with open(project_details_path, 'r', encoding='utf-8') as f:
+                html_content = f.read()
+            # Open in a new window using JavaScript
+            js_code = f"""
+                <script>
+                    var newWindow = window.open('', '_blank');
+                    newWindow.document.write(`{html_content.replace('`', '\\`')}`);
+                    newWindow.document.close();
+                </script>
+            """
+            st.components.v1.html(js_code, height=0)
     
     with doc_col2:
         if st.button("⚙️ Technical\nDetails", key="tech_btn", use_container_width=True, help="Open technical architecture"):
-            webbrowser.open(f"file:///{technical_details_path}")
+            # Read and display HTML content
+            with open(technical_details_path, 'r', encoding='utf-8') as f:
+                html_content = f.read()
+            # Open in a new window using JavaScript
+            js_code = f"""
+                <script>
+                    var newWindow = window.open('', '_blank');
+                    newWindow.document.write(`{html_content.replace('`', '\\`')}`);
+                    newWindow.document.close();
+                </script>
+            """
+            st.components.v1.html(js_code, height=0)
     
     st.sidebar.markdown("")  # Add spacing
     
@@ -1004,7 +1038,7 @@ def render_map_dashboard(shipments_df, risks_df):
                 elif is_at_risk:
                     st.warning(f"⚠️ **Risk Detected:** {selected_shipment} is {'delayed' if ship_data['Status'] == 'Delayed' else 'in a risk zone'}")
                     
-                    if st.button("⚡ Generate AI Reroute Proposal", type="primary", use_container_width=True):
+                    if st.button("⚡ Generate AI Reroute Proposal", type="primary", width='stretch'):
                         st.session_state.show_ai_reroute = True
                         st.session_state.current_shipment_id = selected_shipment
                         st.session_state.time_saving = calculate_time_saving()
@@ -1096,7 +1130,7 @@ def render_map_dashboard(shipments_df, risks_df):
                     if st.button(
                         "✈️ Select Expedited",
                         type="primary",
-                        use_container_width=True,
+                        width='stretch',
                         key=f"expedite_{selected_shipment}"
                     ):
                         st.session_state.selected_reroute_option = 'expedite'
@@ -1147,7 +1181,7 @@ def render_map_dashboard(shipments_df, risks_df):
                     if st.button(
                         "🌿 Select Eco-Route",
                         type="secondary",
-                        use_container_width=True,
+                        width='stretch',
                         key=f"eco_{selected_shipment}"
                     ):
                         st.session_state.selected_reroute_option = 'eco'
@@ -1199,7 +1233,7 @@ def render_map_dashboard(shipments_df, risks_df):
                         st.markdown(f"**Mode:** {reroute_details['mode_emoji']} {reroute_details['mode']} | **ETA:** {reroute_details['eta'].strftime('%Y-%m-%d %H:%M')} | **CO2:** {reroute_details['co2_kg']:.0f} kg")
                     
                     with approve_col2:
-                        if st.button("✅ Approve", type="primary", use_container_width=True, key=f"approve_{selected_shipment}"):
+                        if st.button("✅ Approve", type="primary", width='stretch', key=f"approve_{selected_shipment}"):
                             # Store the alternative route in session state
                             st.session_state.rerouted_shipments[selected_shipment] = st.session_state.reroute_alternative_route
                             
@@ -1278,7 +1312,7 @@ def render_map_dashboard(shipments_df, risks_df):
                                 st.rerun()
                 
                     with approve_col3:
-                        if st.button("❌ Reject", use_container_width=True, key=f"reject_{selected_shipment}"):
+                        if st.button("❌ Reject", width='stretch', key=f"reject_{selected_shipment}"):
                             st.info("Reroute rejected. Maintaining current course.")
                             st.session_state.show_ai_reroute = False
                             if hasattr(st.session_state, 'selected_reroute_option'):
@@ -1364,7 +1398,7 @@ def render_map_dashboard(shipments_df, risks_df):
     
     st.dataframe(
         styled_df,
-        use_container_width=True,
+        width='stretch',
         height=400
     )
     
@@ -1764,7 +1798,7 @@ def render_simulations_tab(shipments_df, risks_df):
             if st.button(
                 "⏩ Advance Time (24 Hours)", 
                 type="primary", 
-                use_container_width=True,
+                width='stretch',
                 help="Move simulation forward by 1 day"
             ):
                 # Run simulation
@@ -1784,14 +1818,14 @@ def render_simulations_tab(shipments_df, risks_df):
             # Reset simulation button
             col_reset1, col_reset2 = st.columns(2)
             with col_reset1:
-                if st.button("🔄 Reset Simulation", use_container_width=True, help="Reset to current date"):
+                if st.button("🔄 Reset Simulation", width='stretch', help="Reset to current date"):
                     st.session_state.simulation_date = datetime.now()
                     st.session_state.simulation_log = []
                     st.session_state.shipments_data = None
                     st.rerun()
             
             with col_reset2:
-                if st.button("⏭️ Skip +7 Days", use_container_width=True, help="Fast forward 7 days"):
+                if st.button("⏭️ Skip +7 Days", width='stretch', help="Fast forward 7 days"):
                     for _ in range(7):
                         updated_df, log_entry = advance_time_simulation(
                             st.session_state.shipments_data if st.session_state.shipments_data is not None else shipments_df,
@@ -1917,6 +1951,245 @@ def render_simulations_tab(shipments_df, risks_df):
                             st.divider()
         else:
             st.success("✅ No risk events detected yet in simulation.")
+
+
+def render_analytics_tab(shipments_df, risks_df):
+    """Render the Analytics tab with executive KPIs and visualizations."""
+    
+    st.subheader("📊 Executive Analytics Dashboard")
+    st.markdown("Key performance indicators and insights for logistics operations.")
+    st.divider()
+    
+    # Use simulation data if available, otherwise use base data
+    if st.session_state.shipments_data is not None:
+        df = st.session_state.shipments_data
+    else:
+        df = shipments_df.copy()
+    
+    # ===================================================================
+    # ROW 1: KPI CARDS (METRICS)
+    # ===================================================================
+    
+    col1, col2, col3, col4 = st.columns(4)
+    
+    with col1:
+        # On-Time Performance
+        total_shipments = len(df)
+        on_time_shipments = len(df[df['Status'] != 'Delayed'])
+        on_time_pct = (on_time_shipments / total_shipments * 100) if total_shipments > 0 else 0
+        
+        st.metric(
+            label="🎯 On-Time Performance",
+            value=f"{on_time_pct:.1f}%",
+            delta=f"{on_time_shipments}/{total_shipments} shipments"
+        )
+    
+    with col2:
+        # Active Risks
+        risk_shipments = len(df[df['Risk_Factor_Log'] != 'None'])
+        
+        st.metric(
+            label="⚠️ Active Risks",
+            value=risk_shipments,
+            delta=f"{len(risks_df)} risk zones" if not risks_df.empty else "0 risk zones"
+        )
+    
+    with col3:
+        # Total Quotes Generated
+        quotes_count = st.session_state.get('quotes_generated', 42)
+        
+        st.metric(
+            label="💰 Quotes Generated",
+            value=quotes_count,
+            delta="AI-powered pricing"
+        )
+    
+    with col4:
+        # Carbon Saved (from reroutes)
+        # Check for any status containing 'Rerouted'
+        rerouted_count = len(df[df['Status'].str.contains('Rerouted', case=False, na=False)])
+        carbon_saved = rerouted_count * 0.5  # Assume 0.5 tons saved per reroute
+        
+        st.metric(
+            label="🌱 Carbon Saved",
+            value=f"{carbon_saved:.1f} Tons",
+            delta=f"{rerouted_count} green reroutes"
+        )
+    
+    st.divider()
+    
+    # ===================================================================
+    # ROW 2: CHARTS (Plotly Visualizations)
+    # ===================================================================
+    
+    col_chart1, col_chart2 = st.columns(2)
+    
+    with col_chart1:
+        st.markdown("### 📦 Shipment Status Breakdown")
+        
+        # Donut chart for status distribution
+        status_counts = df['Status'].value_counts().reset_index()
+        status_counts.columns = ['Status', 'Count']
+        
+        # Color mapping for status
+        color_map = {
+            'In-Transit': '#3498db',
+            'Delayed': '#e74c3c',
+            'Rerouted': '#f39c12',
+            'Rerouted (Expedited)': '#f39c12',
+            'Rerouted (Green)': '#27ae60',
+            'Delivered': '#2ecc71'
+        }
+        
+        fig_status = px.pie(
+            status_counts,
+            values='Count',
+            names='Status',
+            hole=0.4,
+            color='Status',
+            color_discrete_map=color_map
+        )
+        
+        fig_status.update_traces(textposition='inside', textinfo='percent+label')
+        fig_status.update_layout(
+            showlegend=True,
+            height=400,
+            margin=dict(t=20, b=20, l=20, r=20)
+        )
+        
+        st.plotly_chart(fig_status, width='stretch')
+    
+    with col_chart2:
+        st.markdown("### 🌍 CO2 Emissions by Transport Mode")
+        
+        if 'CO2_Emissions_Kg' in df.columns and 'Transport_Mode' in df.columns:
+            # Bar chart for CO2 emissions
+            co2_by_mode = df.groupby('Transport_Mode')['CO2_Emissions_Kg'].sum().reset_index()
+            co2_by_mode.columns = ['Transport Mode', 'CO2 Emissions (kg)']
+            co2_by_mode = co2_by_mode.sort_values('CO2 Emissions (kg)', ascending=False)
+            
+            # Convert to tons for better readability
+            co2_by_mode['CO2 Emissions (tons)'] = co2_by_mode['CO2 Emissions (kg)'] / 1000
+            
+            fig_co2 = px.bar(
+                co2_by_mode,
+                x='Transport Mode',
+                y='CO2 Emissions (tons)',
+                color='Transport Mode',
+                color_discrete_map={
+                    'Sea': '#3498db',
+                    'Air': '#e74c3c',
+                    'Road': '#f39c12'
+                },
+                text='CO2 Emissions (tons)'
+            )
+            
+            fig_co2.update_traces(texttemplate='%{text:.1f}t', textposition='outside')
+            fig_co2.update_layout(
+                showlegend=False,
+                height=400,
+                yaxis_title="CO2 Emissions (tons)",
+                xaxis_title="Transport Mode",
+                margin=dict(t=20, b=20, l=20, r=20)
+            )
+            
+            st.plotly_chart(fig_co2, width='stretch')
+        else:
+            st.info("CO2 emissions data not available in current dataset.")
+    
+    st.divider()
+    
+    # ===================================================================
+    # ROW 3: FINANCIAL PROJECTIONS
+    # ===================================================================
+    
+    st.markdown("### 💵 Projected Cost Savings vs. Unmanaged Risks")
+    st.markdown("_Demonstrating AI-driven value through proactive risk management_")
+    
+    # Generate mock financial projection data
+    months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']
+    
+    # Mock data showing AI value add
+    cost_with_ai = [100, 95, 92, 88, 85, 82]  # Decreasing costs with AI
+    cost_without_ai = [100, 105, 112, 118, 125, 132]  # Increasing costs without AI
+    
+    financial_df = pd.DataFrame({
+        'Month': months,
+        'With AI Management': cost_with_ai,
+        'Without AI (Projected)': cost_without_ai
+    })
+    
+    fig_financial = go.Figure()
+    
+    # Add traces for both scenarios
+    fig_financial.add_trace(go.Scatter(
+        x=financial_df['Month'],
+        y=financial_df['With AI Management'],
+        mode='lines+markers',
+        name='With AI Management',
+        line=dict(color='#2ecc71', width=3),
+        marker=dict(size=10)
+    ))
+    
+    fig_financial.add_trace(go.Scatter(
+        x=financial_df['Month'],
+        y=financial_df['Without AI (Projected)'],
+        mode='lines+markers',
+        name='Without AI (Projected)',
+        line=dict(color='#e74c3c', width=3, dash='dash'),
+        marker=dict(size=10)
+    ))
+    
+    # Calculate and show savings
+    final_savings = cost_without_ai[-1] - cost_with_ai[-1]
+    
+    fig_financial.update_layout(
+        title=f"Cumulative Savings: ${final_savings}K (38% reduction)",
+        xaxis_title="Month",
+        yaxis_title="Operational Cost Index",
+        height=400,
+        hovermode='x unified',
+        legend=dict(
+            orientation="h",
+            yanchor="bottom",
+            y=1.02,
+            xanchor="right",
+            x=1
+        )
+    )
+    
+    st.plotly_chart(fig_financial, width='stretch')
+    
+    # Additional insights
+    st.divider()
+    
+    col_insight1, col_insight2, col_insight3 = st.columns(3)
+    
+    with col_insight1:
+        st.markdown("#### 🎯 Key Insights")
+        st.markdown("""
+        - **38% cost reduction** achieved through AI-driven decision making
+        - Proactive risk mitigation prevents escalating costs
+        - Real-time rerouting optimizes delivery times
+        """)
+    
+    with col_insight2:
+        st.markdown("#### 🌱 Sustainability Impact")
+        total_co2 = df['CO2_Emissions_Kg'].sum() / 1000 if 'CO2_Emissions_Kg' in df.columns else 0
+        st.markdown(f"""
+        - Total CO2 tracked: **{total_co2:.1f} tons**
+        - Green reroutes saved: **{carbon_saved:.1f} tons**
+        - Reduction achieved: **{(carbon_saved/total_co2*100) if total_co2 > 0 else 0:.1f}%**
+        """)
+    
+    with col_insight3:
+        st.markdown("#### 📈 Operational Excellence")
+        delayed_pct = (len(df[df['Status'] == 'Delayed']) / len(df) * 100) if len(df) > 0 else 0
+        st.markdown(f"""
+        - On-time delivery: **{on_time_pct:.1f}%**
+        - Delayed shipments: **{delayed_pct:.1f}%**
+        - Active monitoring: **{len(df)} shipments**
+        """)
 
 
 if __name__ == "__main__":

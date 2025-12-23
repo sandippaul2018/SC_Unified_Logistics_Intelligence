@@ -1,17 +1,17 @@
 OrderID,CustomerName,ShipmentID,Product,Value_USD,Order_Date
 ORD-00001,Titanium Consumer Goods,SHP-TCG-001,Battery Systems - Lithium (500 units),946298,2025-11-30
 ORD-00002,Titanium Consumer Goods,SHP-TCG-001,Industrial IoT Sensors (10k units),1058250,2025-12-02
-ORD-00003,Titanium Consumer Goods,SHP-TCG-002,Battery Systems - Lithium (500 units),509162,2025-12-05
-ORD-00004,Titanium Consumer Goods,SHP-TCG-002,Display Panels - OLED (2k units),993130,2025-12-14
-ORD-00005,Titanium Consumer Goods,SHP-TCG-002,Display Panels - OLED (2k units),573311,2025-12-15
+ORD-00003,Titanium Consumer Goods,SHP-TCG-002,Battery Systems - Lithium (500 units),509162,2025-12-06
+ORD-00004,Titanium Consumer Goods,SHP-TCG-002,Display Panels - OLED (2k units),993130,2025-12-15
+ORD-00005,Titanium Consumer Goods,SHP-TCG-002,Display Panels - OLED (2k units),573311,2025-12-16
 ORD-00006,Titanium Consumer Goods,SHP-TCG-003,Premium Electronic Devices (Bulk),1056030,2025-11-27
 ORD-00007,Titanium Consumer Goods,SHP-TCG-003,Consumer Electronics - High End,848828,2025-12-01
 ORD-00008,Titanium Consumer Goods,SHP-TCG-003,Battery Systems - Lithium (500 units),716463,2025-11-30
 ORD-00009,Titanium Consumer Goods,SHP-TCG-004,Industrial IoT Sensors (10k units),1076999,2025-12-02
 ORD-00010,Titanium Consumer Goods,SHP-TCG-004,Consumer Electronics - High End,1176505,2025-12-06
 ORD-00011,Titanium Consumer Goods,SHP-TCG-004,Wireless Audio Equipment (5k units),852413,2025-12-04
-ORD-00012,Titanium Consumer Goods,SHP-TCG-005,Consumer Electronics - High End,463972,2025-12-07
-ORD-00013,Titanium Consumer Goods,SHP-TCG-005,Industrial IoT Sensors (10k units),682140,2025-11-29
+ORD-00012,Titanium Consumer Goods,SHP-TCG-005,Consumer Electronics - High End,463972,2025-12-08
+ORD-00013,Titanium Consumer Goods,SHP-TCG-005,Industrial IoT Sensors (10k units),682140,2025-11-30
 ORD-00014,Titanium Consumer Goods,SHP-TCG-006,Battery Systems - Lithium (500 units),960219,2025-12-06
 ORD-00015,Titanium Consumer Goods,SHP-TCG-006,Battery Systems - Lithium (500 units),523099,2025-12-09
 ORD-00016,Titanium Consumer Goods,SHP-TCG-006,Wireless Audio Equipment (5k units),508944,2025-12-08
@@ -49,12 +49,12 @@ ORD-00047,Titanium Consumer Goods,SHP-TCG-019,Battery Systems - Lithium (500 uni
 ORD-00048,Titanium Consumer Goods,SHP-TCG-019,Wireless Audio Equipment (5k units),782865,2025-12-07
 ORD-00049,Titanium Consumer Goods,SHP-TCG-020,Smart Home Appliances (Commercial),581429,2025-11-29
 ORD-00050,Titanium Consumer Goods,SHP-TCG-020,Display Panels - OLED (2k units),886675,2025-11-30
-ORD-00051,Titanium Consumer Goods,SHP-TCG-021,Smart Home Appliances (Commercial),988574,2025-12-06
-ORD-00052,Titanium Consumer Goods,SHP-TCG-021,Wireless Audio Equipment (5k units),885833,2025-12-14
-ORD-00053,Titanium Consumer Goods,SHP-TCG-021,Wireless Audio Equipment (5k units),423386,2025-12-14
-ORD-00054,Titanium Consumer Goods,SHP-TCG-022,Battery Systems - Lithium (500 units),690446,2025-11-22
-ORD-00055,Titanium Consumer Goods,SHP-TCG-022,Wireless Audio Equipment (5k units),869450,2025-11-24
-ORD-00056,Titanium Consumer Goods,SHP-TCG-022,Wireless Audio Equipment (5k units),601202,2025-11-29
+ORD-00051,Titanium Consumer Goods,SHP-TCG-021,Smart Home Appliances (Commercial),988574,2025-12-07
+ORD-00052,Titanium Consumer Goods,SHP-TCG-021,Wireless Audio Equipment (5k units),885833,2025-12-15
+ORD-00053,Titanium Consumer Goods,SHP-TCG-021,Wireless Audio Equipment (5k units),423386,2025-12-15
+ORD-00054,Titanium Consumer Goods,SHP-TCG-022,Battery Systems - Lithium (500 units),690446,2025-11-23
+ORD-00055,Titanium Consumer Goods,SHP-TCG-022,Wireless Audio Equipment (5k units),869450,2025-11-25
+ORD-00056,Titanium Consumer Goods,SHP-TCG-022,Wireless Audio Equipment (5k units),601202,2025-11-30
 ORD-00057,Titanium Consumer Goods,SHP-TCG-023,Smart Home Appliances (Commercial),514589,2025-11-27
 ORD-00058,Titanium Consumer Goods,SHP-TCG-023,Industrial IoT Sensors (10k units),593839,2025-12-07
 ORD-00059,Titanium Consumer Goods,SHP-TCG-023,Smart Home Appliances (Commercial),906453,2025-12-06
@@ -64,7 +64,7 @@ ORD-00062,Titanium Consumer Goods,SHP-TCG-025,Battery Systems - Lithium (500 uni
 ORD-00063,Titanium Consumer Goods,SHP-TCG-025,Consumer Electronics - High End,1099746,2025-12-06
 ORD-00064,"Rodriguez, Figueroa and Sanchez",SHP-0026,Consumer Electronics,126393,2025-12-14
 ORD-00065,Doyle Ltd,SHP-0026,Machinery Parts,431426,2025-12-06
-ORD-00066,"Mcclain, Miller and Henderson",SHP-0027,Automotive Parts,552313,2025-11-28
+ORD-00066,"Mcclain, Miller and Henderson",SHP-0027,Automotive Parts,552313,2025-11-29
 ORD-00067,Davis and Sons,SHP-0028,Sporting Goods,526915,2025-12-13
 ORD-00068,"Guzman, Hoffman and Baldwin",SHP-0028,Food & Beverages,495590,2025-12-04
 ORD-00069,"Gardner, Robinson and Lawrence",SHP-0029,Consumer Electronics,98798,2025-11-30
@@ -103,7 +103,7 @@ ORD-00101,"Baker, Mason and White",SHP-0050,Food & Beverages,438376,2025-11-26
 ORD-00102,Harrell LLC,SHP-0051,Consumer Electronics,61085,2025-12-08
 ORD-00103,"Romero, Gonzalez and Brooks",SHP-0052,Medical Devices,554006,2025-12-04
 ORD-00104,Ryan PLC,SHP-0052,Food & Beverages,370912,2025-12-08
-ORD-00105,George Group,SHP-0053,Furniture & Fixtures,542493,2025-12-05
+ORD-00105,George Group,SHP-0053,Furniture & Fixtures,542493,2025-12-06
 ORD-00106,Rodriguez LLC,SHP-0054,Automotive Parts,458395,2025-11-27
 ORD-00107,Allen-Allen,SHP-0055,Automotive Parts,448554,2025-12-06
 ORD-00108,"Arroyo, Miller and Tucker",SHP-0056,Automotive Parts,62101,2025-11-30
@@ -127,12 +127,12 @@ ORD-00125,Powell LLC,SHP-0068,Electronics Components,442736,2025-12-04
 ORD-00126,Wright and Sons,SHP-0068,Furniture & Fixtures,526440,2025-12-04
 ORD-00127,"West, Henderson and Ramirez",SHP-0069,Furniture & Fixtures,202257,2025-12-08
 ORD-00128,Baxter Inc,SHP-0069,Industrial Equipment,325599,2025-12-15
-ORD-00129,Morton-Chase,SHP-0070,Textile Materials,346363,2025-12-07
-ORD-00130,Williams PLC,SHP-0070,Electronics Components,146841,2025-11-30
+ORD-00129,Morton-Chase,SHP-0070,Textile Materials,346363,2025-12-08
+ORD-00130,Williams PLC,SHP-0070,Electronics Components,146841,2025-12-01
 ORD-00131,Novak and Sons,SHP-0071,Food & Beverages,116694,2025-12-04
 ORD-00132,Russell Group,SHP-0071,Electronics Components,131407,2025-12-08
-ORD-00133,Hancock Inc,SHP-0072,Chemical Products,585667,2025-12-04
-ORD-00134,Gray Group,SHP-0072,Sporting Goods,266500,2025-12-12
+ORD-00133,Hancock Inc,SHP-0072,Chemical Products,585667,2025-12-05
+ORD-00134,Gray Group,SHP-0072,Sporting Goods,266500,2025-12-13
 ORD-00135,House-Glover,SHP-0073,Machinery Parts,66683,2025-11-30
 ORD-00136,Henderson-Bernard,SHP-0073,Industrial Equipment,440834,2025-11-30
 ORD-00137,"Stanley, Tucker and Lee",SHP-0074,Food & Beverages,323624,2025-12-06
@@ -140,7 +140,7 @@ ORD-00138,Novak PLC,SHP-0075,Automotive Parts,494310,2025-11-29
 ORD-00139,"Daniels, Adkins and Brown",SHP-0075,Pharmaceutical Supplies,587242,2025-11-27
 ORD-00140,"Woods, Calhoun and Schmidt",SHP-0076,Chemical Products,588988,2025-12-03
 ORD-00141,Yu Inc,SHP-0076,Electronics Components,461058,2025-12-03
-ORD-00142,Jones Inc,SHP-0077,Machinery Parts,556169,2025-11-30
+ORD-00142,Jones Inc,SHP-0077,Machinery Parts,556169,2025-12-01
 ORD-00143,"Hensley, Powell and David",SHP-0078,Industrial Equipment,418227,2025-11-25
 ORD-00144,"Sanchez, Wheeler and Harvey",SHP-0078,Food & Beverages,472136,2025-11-24
 ORD-00145,Sandoval-Cunningham,SHP-0079,Sporting Goods,503573,2025-11-24
@@ -167,8 +167,8 @@ ORD-00165,"Patterson, Smith and Jones",SHP-0094,Consumer Electronics,267723,2025
 ORD-00166,"Mckee, Gardner and Davenport",SHP-0095,Food & Beverages,260097,2025-11-29
 ORD-00167,"Tran, Jordan and Williams",SHP-0096,Electronics Components,227478,2025-12-01
 ORD-00168,Nolan-Flynn,SHP-0096,Automotive Parts,519709,2025-11-30
-ORD-00169,Nolan and Sons,SHP-0097,Automotive Parts,262204,2025-12-01
-ORD-00170,"Wright, Garcia and Deleon",SHP-0097,Consumer Electronics,470980,2025-12-05
+ORD-00169,Nolan and Sons,SHP-0097,Automotive Parts,262204,2025-12-02
+ORD-00170,"Wright, Garcia and Deleon",SHP-0097,Consumer Electronics,470980,2025-12-06
 ORD-00171,Dickson-Brady,SHP-0098,Electronics Components,385239,2025-12-11
 ORD-00172,Hancock and Sons,SHP-0099,Pharmaceutical Supplies,505278,2025-12-08
 ORD-00173,Johnson-Doyle,SHP-0100,Pharmaceutical Supplies,409593,2025-12-05
@@ -186,7 +186,7 @@ ORD-00184,White-Estes,SHP-0107,Consumer Electronics,492676,2025-11-30
 ORD-00185,Johnson-Carlson,SHP-0108,Food & Beverages,498535,2025-12-12
 ORD-00186,Chandler-Edwards,SHP-0109,Industrial Equipment,43233,2025-12-05
 ORD-00187,"Joyce, Wilson and Lam",SHP-0110,Consumer Electronics,362597,2025-12-01
-ORD-00188,Scott Ltd,SHP-0111,Machinery Parts,400608,2025-12-09
+ORD-00188,Scott Ltd,SHP-0111,Machinery Parts,400608,2025-12-10
 ORD-00189,Smith-Frost,SHP-0112,Textile Materials,515514,2025-12-04
 ORD-00190,"Mcdaniel, Bentley and Mclaughlin",SHP-0112,Electronics Components,315810,2025-12-10
 ORD-00191,Diaz Inc,SHP-0113,Chemical Products,457858,2025-12-07
@@ -199,7 +199,7 @@ ORD-00197,"Carroll, Sullivan and Bass",SHP-0117,Furniture & Fixtures,413152,2025
 ORD-00198,Mitchell-Jordan,SHP-0118,Pharmaceutical Supplies,256572,2025-12-11
 ORD-00199,"Lawson, Morris and Ramos",SHP-0119,Furniture & Fixtures,256256,2025-12-09
 ORD-00200,"Lewis, Kennedy and Santana",SHP-0119,Pharmaceutical Supplies,592422,2025-12-06
-ORD-00201,"Jackson, Miller and Robertson",SHP-0120,Textile Materials,510441,2025-12-01
+ORD-00201,"Jackson, Miller and Robertson",SHP-0120,Textile Materials,510441,2025-12-02
 ORD-00202,"Harvey, Davis and Crane",SHP-0121,Textile Materials,382103,2025-12-03
 ORD-00203,Chambers and Sons,SHP-0122,Sporting Goods,297136,2025-12-03
 ORD-00204,Hernandez Inc,SHP-0122,Automotive Parts,455767,2025-12-12
@@ -239,14 +239,14 @@ ORD-00237,Lewis-Murphy,SHP-0143,Industrial Equipment,443532,2025-12-13
 ORD-00238,Ramirez-Bean,SHP-0143,Machinery Parts,548895,2025-12-16
 ORD-00239,King-Miller,SHP-0144,Electronics Components,32866,2025-12-01
 ORD-00240,Curry Inc,SHP-0145,Sporting Goods,310539,2025-12-03
-ORD-00241,Walker-Jones,SHP-0146,Medical Devices,296150,2025-12-07
+ORD-00241,Walker-Jones,SHP-0146,Medical Devices,296150,2025-12-08
 ORD-00242,"Williams, Johnson and Wright",SHP-0147,Sporting Goods,519415,2025-12-01
 ORD-00243,Howell and Sons,SHP-0147,Industrial Equipment,518029,2025-12-07
 ORD-00244,Wells Inc,SHP-0148,Food & Beverages,323561,2025-12-05
 ORD-00245,"Gould, Marshall and Scott",SHP-0148,Chemical Products,488222,2025-12-08
 ORD-00246,Jackson-Lawson,SHP-0149,Food & Beverages,162659,2025-11-29
-ORD-00247,"Higgins, Strickland and Martin",SHP-0150,Medical Devices,209689,2025-12-09
-ORD-00248,Rodriguez-Johnson,SHP-0150,Furniture & Fixtures,313028,2025-11-30
+ORD-00247,"Higgins, Strickland and Martin",SHP-0150,Medical Devices,209689,2025-12-10
+ORD-00248,Rodriguez-Johnson,SHP-0150,Furniture & Fixtures,313028,2025-12-01
 ORD-00249,Johnston-Odonnell,SHP-0151,Electronics Components,132421,2025-12-12
 ORD-00250,Sanders-Espinoza,SHP-0151,Textile Materials,77111,2025-12-04
 ORD-00251,Vargas Ltd,SHP-0152,Electronics Components,264000,2025-12-11
@@ -373,22 +373,22 @@ ORD-00371,Armstrong-Andrews,SHP-0231,Industrial Equipment,521215,2025-12-02
 ORD-00372,"Phillips, Spence and Barrett",SHP-0232,Industrial Equipment,378627,2025-12-09
 ORD-00373,Smith-Grimes,SHP-0233,Sporting Goods,117592,2025-12-16
 ORD-00374,"Beltran, Lozano and Mcgee",SHP-0233,Furniture & Fixtures,51067,2025-12-08
-ORD-00375,Parsons-Hall,SHP-0234,Machinery Parts,269455,2025-12-07
+ORD-00375,Parsons-Hall,SHP-0234,Machinery Parts,269455,2025-12-08
 ORD-00376,Robinson-Lee,SHP-0235,Automotive Parts,116803,2025-11-27
 ORD-00377,Byrd-Le,SHP-0236,Medical Devices,509809,2025-12-16
-ORD-00378,"Becker, Taylor and Davis",SHP-0237,Textile Materials,242603,2025-12-11
+ORD-00378,"Becker, Taylor and Davis",SHP-0237,Textile Materials,242603,2025-12-12
 ORD-00379,"Lucas, Parker and Alexander",SHP-0238,Chemical Products,174282,2025-12-16
 ORD-00380,"Diaz, Anderson and Browning",SHP-0238,Machinery Parts,561740,2025-12-03
 ORD-00381,Burgess-Thompson,SHP-0239,Medical Devices,586371,2025-11-26
 ORD-00382,Buchanan LLC,SHP-0240,Food & Beverages,177735,2025-12-05
 ORD-00383,"Shaw, Nelson and Martin",SHP-0241,Furniture & Fixtures,311197,2025-12-04
 ORD-00384,Coffey-Phillips,SHP-0241,Consumer Electronics,381889,2025-12-10
-ORD-00385,Brock-Mcdonald,SHP-0242,Automotive Parts,166319,2025-12-04
-ORD-00386,Taylor and Sons,SHP-0243,Medical Devices,256453,2025-12-03
-ORD-00387,"Ramsey, Whitney and Coffey",SHP-0244,Industrial Equipment,542035,2025-12-01
-ORD-00388,"Diaz, Gibbs and Smith",SHP-0244,Pharmaceutical Supplies,168261,2025-11-30
-ORD-00389,"Martinez, Richardson and Curry",SHP-0245,Pharmaceutical Supplies,83687,2025-12-08
-ORD-00390,Richards-Carson,SHP-0245,Electronics Components,581852,2025-12-13
+ORD-00385,Brock-Mcdonald,SHP-0242,Automotive Parts,166319,2025-12-05
+ORD-00386,Taylor and Sons,SHP-0243,Medical Devices,256453,2025-12-04
+ORD-00387,"Ramsey, Whitney and Coffey",SHP-0244,Industrial Equipment,542035,2025-12-02
+ORD-00388,"Diaz, Gibbs and Smith",SHP-0244,Pharmaceutical Supplies,168261,2025-12-01
+ORD-00389,"Martinez, Richardson and Curry",SHP-0245,Pharmaceutical Supplies,83687,2025-12-09
+ORD-00390,Richards-Carson,SHP-0245,Electronics Components,581852,2025-12-14
 ORD-00391,Rodriguez-Hall,SHP-0246,Pharmaceutical Supplies,561985,2025-12-08
 ORD-00392,Harvey PLC,SHP-0246,Textile Materials,563903,2025-12-03
 ORD-00393,Herman-Walker,SHP-0247,Consumer Electronics,412706,2025-12-04
@@ -397,7 +397,7 @@ ORD-00395,"Turner, Ortiz and Taylor",SHP-0248,Industrial Equipment,270011,2025-1
 ORD-00396,Torres Group,SHP-0249,Food & Beverages,246621,2025-12-02
 ORD-00397,Davis PLC,SHP-0249,Medical Devices,587665,2025-12-12
 ORD-00398,Price LLC,SHP-0250,Sporting Goods,577670,2025-11-28
-ORD-00399,"Avery, Horton and Fernandez",SHP-0251,Sporting Goods,264318,2025-12-01
+ORD-00399,"Avery, Horton and Fernandez",SHP-0251,Sporting Goods,264318,2025-12-02
 ORD-00400,"Newton, Moore and Perry",SHP-0252,Electronics Components,402818,2025-11-29
 ORD-00401,Bass PLC,SHP-0253,Industrial Equipment,277997,2025-12-10
 ORD-00402,Crosby-Ramirez,SHP-0254,Chemical Products,533692,2025-12-06
@@ -437,8 +437,8 @@ ORD-00435,Davis Inc,SHP-0275,Sporting Goods,376030,2025-12-06
 ORD-00436,Reynolds Ltd,SHP-0276,Food & Beverages,443962,2025-12-06
 ORD-00437,"Watson, Anderson and Brown",SHP-0277,Pharmaceutical Supplies,365513,2025-12-07
 ORD-00438,"Hoffman, Santiago and Jenkins",SHP-0278,Medical Devices,456583,2025-11-28
-ORD-00439,"Pugh, Henderson and Moon",SHP-0279,Machinery Parts,197477,2025-12-06
-ORD-00440,Schmitt PLC,SHP-0279,Pharmaceutical Supplies,570277,2025-12-11
+ORD-00439,"Pugh, Henderson and Moon",SHP-0279,Machinery Parts,197477,2025-12-07
+ORD-00440,Schmitt PLC,SHP-0279,Pharmaceutical Supplies,570277,2025-12-12
 ORD-00441,Bell-Lane,SHP-0280,Sporting Goods,372022,2025-11-29
 ORD-00442,Moore Group,SHP-0281,Furniture & Fixtures,399430,2025-12-04
 ORD-00443,Boone LLC,SHP-0282,Medical Devices,388766,2025-12-08
@@ -451,10 +451,10 @@ ORD-00449,Kane PLC,SHP-0286,Chemical Products,162018,2025-12-10
 ORD-00450,"Morales, Thomas and Schultz",SHP-0287,Furniture & Fixtures,125790,2025-12-11
 ORD-00451,Davis PLC,SHP-0288,Industrial Equipment,202275,2025-12-07
 ORD-00452,Bennett Group,SHP-0288,Industrial Equipment,291439,2025-12-10
-ORD-00453,Moore-Collins,SHP-0289,Machinery Parts,348953,2025-11-30
+ORD-00453,Moore-Collins,SHP-0289,Machinery Parts,348953,2025-12-01
 ORD-00454,Frank-Bradley,SHP-0290,Industrial Equipment,466048,2025-12-10
-ORD-00455,Ware and Sons,SHP-0291,Electronics Components,309720,2025-12-01
-ORD-00456,Webster Inc,SHP-0291,Furniture & Fixtures,113384,2025-12-04
+ORD-00455,Ware and Sons,SHP-0291,Electronics Components,309720,2025-12-02
+ORD-00456,Webster Inc,SHP-0291,Furniture & Fixtures,113384,2025-12-05
 ORD-00457,"Miller, Ramos and Coleman",SHP-0292,Automotive Parts,436245,2025-12-02
 ORD-00458,"Ramos, Nelson and Fischer",SHP-0293,Pharmaceutical Supplies,524080,2025-11-29
 ORD-00459,Reed Inc,SHP-0293,Consumer Electronics,391659,2025-12-09
@@ -466,8 +466,8 @@ ORD-00464,Wilson-Jimenez,SHP-0297,Chemical Products,173314,2025-12-06
 ORD-00465,Thompson-James,SHP-0298,Automotive Parts,285821,2025-12-08
 ORD-00466,"Hall, Hansen and Barnett",SHP-0298,Automotive Parts,490188,2025-12-14
 ORD-00467,Jones-Hensley,SHP-0299,Sporting Goods,240448,2025-12-10
-ORD-00468,Graham Group,SHP-0300,Furniture & Fixtures,242456,2025-12-09
-ORD-00469,Atkins PLC,SHP-0301,Industrial Equipment,168442,2025-12-14
+ORD-00468,Graham Group,SHP-0300,Furniture & Fixtures,242456,2025-12-10
+ORD-00469,Atkins PLC,SHP-0301,Industrial Equipment,168442,2025-12-15
 ORD-00470,Berry-Mckinney,SHP-0302,Medical Devices,101947,2025-12-04
 ORD-00471,Roberts-Sullivan,SHP-0303,Pharmaceutical Supplies,125761,2025-12-02
 ORD-00472,Jackson-Meza,SHP-0304,Consumer Electronics,583214,2025-12-08
@@ -483,7 +483,7 @@ ORD-00481,Thomas and Sons,SHP-0309,Food & Beverages,456888,2025-12-12
 ORD-00482,Morrison Ltd,SHP-0310,Consumer Electronics,580428,2025-12-11
 ORD-00483,Thompson Ltd,SHP-0311,Sporting Goods,457709,2025-12-10
 ORD-00484,Marshall-Elliott,SHP-0312,Automotive Parts,427172,2025-12-01
-ORD-00485,"Cole, Glass and Cunningham",SHP-0313,Industrial Equipment,441906,2025-11-29
+ORD-00485,"Cole, Glass and Cunningham",SHP-0313,Industrial Equipment,441906,2025-11-30
 ORD-00486,"Downs, Morris and Maddox",SHP-0314,Sporting Goods,472065,2025-12-06
 ORD-00487,Hernandez-Jones,SHP-0314,Industrial Equipment,133844,2025-12-08
 ORD-00488,Welch-Hogan,SHP-0315,Electronics Components,128234,2025-12-03
@@ -500,8 +500,8 @@ ORD-00498,"Kim, Gonzales and Mills",SHP-0321,Furniture & Fixtures,369386,2025-12
 ORD-00499,Cox LLC,SHP-0321,Sporting Goods,107606,2025-12-07
 ORD-00500,Ortiz-Morgan,SHP-0322,Food & Beverages,187550,2025-12-05
 ORD-00501,"Williams, Mccoy and Cook",SHP-0322,Textile Materials,485433,2025-11-26
-ORD-00502,Davis-Gregory,SHP-0323,Textile Materials,566069,2025-12-04
-ORD-00503,King-York,SHP-0323,Industrial Equipment,127628,2025-12-13
+ORD-00502,Davis-Gregory,SHP-0323,Textile Materials,566069,2025-12-05
+ORD-00503,King-York,SHP-0323,Industrial Equipment,127628,2025-12-14
 ORD-00504,"Marks, Cook and Aguilar",SHP-0324,Textile Materials,511799,2025-12-07
 ORD-00505,Rangel LLC,SHP-0325,Furniture & Fixtures,300675,2025-11-28
 ORD-00506,"Hale, Myers and Larson",SHP-0325,Pharmaceutical Supplies,72674,2025-12-08
@@ -514,8 +514,8 @@ ORD-00512,Lee-Cooke,SHP-0329,Machinery Parts,74439,2025-12-12
 ORD-00513,Jones Inc,SHP-0330,Consumer Electronics,121563,2025-12-12
 ORD-00514,"Wise, Conley and Stephenson",SHP-0330,Furniture & Fixtures,473599,2025-11-29
 ORD-00515,Stanley PLC,SHP-0331,Chemical Products,197896,2025-12-16
-ORD-00516,Harper and Sons,SHP-0332,Medical Devices,449515,2025-12-01
-ORD-00517,White Ltd,SHP-0332,Machinery Parts,284371,2025-12-02
+ORD-00516,Harper and Sons,SHP-0332,Medical Devices,449515,2025-12-02
+ORD-00517,White Ltd,SHP-0332,Machinery Parts,284371,2025-12-03
 ORD-00518,"Lamb, Martin and Kim",SHP-0333,Food & Beverages,44506,2025-12-02
 ORD-00519,Diaz-Ball,SHP-0333,Consumer Electronics,56026,2025-11-29
 ORD-00520,Bishop-Goodwin,SHP-0334,Automotive Parts,344557,2025-12-01
@@ -545,9 +545,9 @@ ORD-00543,Barnes PLC,SHP-0349,Textile Materials,49023,2025-12-06
 ORD-00544,Brown-Copeland,SHP-0350,Food & Beverages,438213,2025-11-30
 ORD-00545,Carlson-Smith,SHP-0351,Textile Materials,50923,2025-12-05
 ORD-00546,"Andrews, Higgins and Carter",SHP-0351,Chemical Products,224795,2025-12-11
-ORD-00547,Mendez and Sons,SHP-0352,Food & Beverages,81413,2025-12-12
-ORD-00548,"Butler, Beck and Miller",SHP-0353,Furniture & Fixtures,285719,2025-12-06
-ORD-00549,Jones-Fox,SHP-0353,Machinery Parts,302448,2025-12-05
+ORD-00547,Mendez and Sons,SHP-0352,Food & Beverages,81413,2025-12-13
+ORD-00548,"Butler, Beck and Miller",SHP-0353,Furniture & Fixtures,285719,2025-12-07
+ORD-00549,Jones-Fox,SHP-0353,Machinery Parts,302448,2025-12-06
 ORD-00550,"Hartman, Romero and Smith",SHP-0354,Food & Beverages,440226,2025-11-30
 ORD-00551,Williams-Hughes,SHP-0354,Sporting Goods,210074,2025-11-30
 ORD-00552,King-Smith,SHP-0355,Sporting Goods,33729,2025-11-29
@@ -561,26 +561,26 @@ ORD-00559,Carter Inc,SHP-0360,Machinery Parts,463950,2025-12-13
 ORD-00560,Blackwell LLC,SHP-0361,Furniture & Fixtures,32159,2025-12-05
 ORD-00561,Robertson-Hays,SHP-0362,Electronics Components,568966,2025-12-05
 ORD-00562,"Kennedy, Johnson and Lucas",SHP-0362,Consumer Electronics,435237,2025-12-04
-ORD-00563,Kelly-Norman,SHP-0363,Medical Devices,184536,2025-12-12
+ORD-00563,Kelly-Norman,SHP-0363,Medical Devices,184536,2025-12-13
 ORD-00564,"Rivera, Martinez and Richardson",SHP-0364,Machinery Parts,531233,2025-12-07
-ORD-00565,Paul-Kline,SHP-0365,Industrial Equipment,270970,2025-12-08
+ORD-00565,Paul-Kline,SHP-0365,Industrial Equipment,270970,2025-12-09
 ORD-00566,Morgan-Lopez,SHP-0366,Industrial Equipment,30901,2025-11-26
 ORD-00567,"Jimenez, Glass and Stone",SHP-0366,Sporting Goods,506813,2025-12-07
 ORD-00568,Acosta Inc,SHP-0367,Chemical Products,428838,2025-12-04
 ORD-00569,Morrison-Short,SHP-0367,Textile Materials,506384,2025-12-01
-ORD-00570,"Carter, Garcia and Murphy",SHP-0368,Textile Materials,281839,2025-12-06
+ORD-00570,"Carter, Garcia and Murphy",SHP-0368,Textile Materials,281839,2025-12-07
 ORD-00571,Parker-Morrison,SHP-0369,Pharmaceutical Supplies,593543,2025-11-26
 ORD-00572,Jackson-Wallace,SHP-0369,Textile Materials,417773,2025-12-08
 ORD-00573,Williams-Berg,SHP-0370,Pharmaceutical Supplies,474844,2025-12-04
 ORD-00574,Mendez-Graham,SHP-0371,Medical Devices,516525,2025-12-04
-ORD-00575,"Whitney, Gould and Jones",SHP-0372,Automotive Parts,173704,2025-12-12
-ORD-00576,"Sullivan, Palmer and Brady",SHP-0372,Textile Materials,224454,2025-12-11
+ORD-00575,"Whitney, Gould and Jones",SHP-0372,Automotive Parts,173704,2025-12-13
+ORD-00576,"Sullivan, Palmer and Brady",SHP-0372,Textile Materials,224454,2025-12-12
 ORD-00577,Cisneros and Sons,SHP-0373,Machinery Parts,476991,2025-12-10
 ORD-00578,"Gregory, Kim and Martinez",SHP-0373,Textile Materials,581752,2025-12-15
 ORD-00579,Osborne LLC,SHP-0374,Furniture & Fixtures,550082,2025-12-16
 ORD-00580,Reyes-Bradley,SHP-0375,Automotive Parts,113791,2025-12-02
-ORD-00581,"Hernandez, Cole and Watson",SHP-0376,Chemical Products,162534,2025-12-03
-ORD-00582,Hines-Berry,SHP-0376,Automotive Parts,267612,2025-11-29
+ORD-00581,"Hernandez, Cole and Watson",SHP-0376,Chemical Products,162534,2025-12-04
+ORD-00582,Hines-Berry,SHP-0376,Automotive Parts,267612,2025-11-30
 ORD-00583,"Richardson, Edwards and Ramirez",SHP-0377,Consumer Electronics,167263,2025-12-02
 ORD-00584,Johnson and Sons,SHP-0378,Food & Beverages,77645,2025-12-01
 ORD-00585,Holmes-Mcintyre,SHP-0378,Pharmaceutical Supplies,546369,2025-11-28
@@ -600,8 +600,8 @@ ORD-00598,Salazar Inc,SHP-0388,Medical Devices,54648,2025-12-05
 ORD-00599,Parker Ltd,SHP-0389,Food & Beverages,450993,2025-12-09
 ORD-00600,"Mendoza, Jenkins and Ortiz",SHP-0390,Chemical Products,276331,2025-12-06
 ORD-00601,"Jones, Compton and Day",SHP-0390,Food & Beverages,220271,2025-12-06
-ORD-00602,Owens-Holmes,SHP-0391,Consumer Electronics,278004,2025-12-09
-ORD-00603,Humphrey PLC,SHP-0391,Machinery Parts,161870,2025-12-14
+ORD-00602,Owens-Holmes,SHP-0391,Consumer Electronics,278004,2025-12-10
+ORD-00603,Humphrey PLC,SHP-0391,Machinery Parts,161870,2025-12-15
 ORD-00604,"Matthews, Saunders and Anderson",SHP-0392,Pharmaceutical Supplies,32795,2025-12-05
 ORD-00605,"Bartlett, Brown and Martinez",SHP-0392,Electronics Components,395036,2025-12-10
 ORD-00606,Torres and Sons,SHP-0393,Machinery Parts,295228,2025-12-06
@@ -611,21 +611,21 @@ ORD-00609,"Huber, Hill and Weber",SHP-0396,Textile Materials,193402,2025-12-05
 ORD-00610,"Ferguson, Shaw and Jackson",SHP-0397,Pharmaceutical Supplies,449007,2025-12-06
 ORD-00611,"Moore, Hopkins and Le",SHP-0397,Textile Materials,404485,2025-11-30
 ORD-00612,"Morgan, Bradshaw and Williams",SHP-0398,Medical Devices,539394,2025-11-29
-ORD-00613,Miller Ltd,SHP-0399,Chemical Products,98968,2025-12-12
+ORD-00613,Miller Ltd,SHP-0399,Chemical Products,98968,2025-12-13
 ORD-00614,"Baker, Clark and Armstrong",SHP-0400,Machinery Parts,31515,2025-12-10
 ORD-00615,"Fowler, Jimenez and Burton",SHP-0401,Textile Materials,437821,2025-12-06
 ORD-00616,May-Turner,SHP-0401,Textile Materials,585474,2025-12-06
-ORD-00617,Ballard Ltd,SHP-0402,Machinery Parts,415134,2025-12-11
+ORD-00617,Ballard Ltd,SHP-0402,Machinery Parts,415134,2025-12-12
 ORD-00618,Evans-Jones,SHP-0403,Chemical Products,50039,2025-12-15
 ORD-00619,Moore Group,SHP-0404,Medical Devices,521087,2025-12-13
 ORD-00620,Marshall-Peterson,SHP-0405,Textile Materials,31577,2025-12-17
-ORD-00621,Edwards Ltd,SHP-0406,Food & Beverages,258506,2025-12-07
+ORD-00621,Edwards Ltd,SHP-0406,Food & Beverages,258506,2025-12-08
 ORD-00622,Gross-Valencia,SHP-0407,Automotive Parts,102227,2025-12-04
 ORD-00623,Anderson-Wood,SHP-0407,Industrial Equipment,440513,2025-12-06
 ORD-00624,"Rodriguez, Allen and Martinez",SHP-0408,Industrial Equipment,180653,2025-12-02
 ORD-00625,Wright-Davis,SHP-0409,Food & Beverages,420992,2025-11-30
 ORD-00626,Dougherty-Lin,SHP-0410,Chemical Products,368250,2025-12-02
-ORD-00627,Wright-Grimes,SHP-0411,Textile Materials,254737,2025-12-01
+ORD-00627,Wright-Grimes,SHP-0411,Textile Materials,254737,2025-12-02
 ORD-00628,Li PLC,SHP-0412,Textile Materials,567674,2025-12-11
 ORD-00629,"Edwards, Hines and Jimenez",SHP-0413,Textile Materials,145375,2025-12-10
 ORD-00630,"Owens, Koch and Jimenez",SHP-0414,Industrial Equipment,146582,2025-12-02
@@ -638,8 +638,8 @@ ORD-00636,Luna-Gallagher,SHP-0419,Food & Beverages,104694,2025-12-06
 ORD-00637,Williams-Williams,SHP-0419,Food & Beverages,312152,2025-12-07
 ORD-00638,"Lee, Tran and Jones",SHP-0420,Sporting Goods,592473,2025-12-07
 ORD-00639,"Cole, Pierce and Bryan",SHP-0420,Electronics Components,576792,2025-12-01
-ORD-00640,"Becker, Wilson and Hester",SHP-0421,Electronics Components,434911,2025-12-05
-ORD-00641,Brooks-Hatfield,SHP-0421,Textile Materials,150494,2025-11-26
+ORD-00640,"Becker, Wilson and Hester",SHP-0421,Electronics Components,434911,2025-12-06
+ORD-00641,Brooks-Hatfield,SHP-0421,Textile Materials,150494,2025-11-27
 ORD-00642,"Mcmillan, Fischer and Gonzalez",SHP-0422,Textile Materials,201277,2025-12-03
 ORD-00643,"Morales, Williams and Williams",SHP-0423,Electronics Components,213163,2025-12-10
 ORD-00644,"Cook, Wells and Bryant",SHP-0423,Pharmaceutical Supplies,208838,2025-12-16
@@ -650,7 +650,7 @@ ORD-00648,"Patel, Erickson and Evans",SHP-0426,Machinery Parts,522503,2025-12-10
 ORD-00649,Richardson Ltd,SHP-0426,Pharmaceutical Supplies,321568,2025-12-05
 ORD-00650,Whitney PLC,SHP-0427,Electronics Components,71505,2025-12-01
 ORD-00651,Robles-Swanson,SHP-0427,Medical Devices,448680,2025-12-02
-ORD-00652,"Soto, Carlson and Baker",SHP-0428,Automotive Parts,166668,2025-12-08
+ORD-00652,"Soto, Carlson and Baker",SHP-0428,Automotive Parts,166668,2025-12-09
 ORD-00653,"Patton, Parsons and Lane",SHP-0429,Machinery Parts,345783,2025-12-03
 ORD-00654,"Williams, Castillo and Warren",SHP-0430,Industrial Equipment,585393,2025-12-12
 ORD-00655,"Harvey, Randall and Hernandez",SHP-0431,Consumer Electronics,289021,2025-12-06
@@ -668,7 +668,7 @@ ORD-00666,"Becker, Lara and Baker",SHP-0438,Automotive Parts,513178,2025-12-03
 ORD-00667,Lee-Wright,SHP-0439,Industrial Equipment,585839,2025-12-03
 ORD-00668,"Evans, David and Hendrix",SHP-0440,Industrial Equipment,416486,2025-12-04
 ORD-00669,Bush-Vaughn,SHP-0440,Industrial Equipment,581238,2025-12-16
-ORD-00670,Stewart-Bailey,SHP-0441,Electronics Components,30215,2025-12-08
+ORD-00670,Stewart-Bailey,SHP-0441,Electronics Components,30215,2025-12-09
 ORD-00671,"Hill, Martinez and Rhodes",SHP-0442,Pharmaceutical Supplies,53834,2025-12-04
 ORD-00672,Huang-Foster,SHP-0443,Sporting Goods,302544,2025-12-05
 ORD-00673,Blevins-Ballard,SHP-0444,Furniture & Fixtures,63896,2025-12-11
@@ -703,8 +703,8 @@ ORD-00701,Morales Inc,SHP-0462,Chemical Products,316610,2025-11-28
 ORD-00702,Holden Group,SHP-0462,Medical Devices,56081,2025-12-04
 ORD-00703,Boyle-Smith,SHP-0463,Automotive Parts,94384,2025-12-13
 ORD-00704,Young-Molina,SHP-0463,Consumer Electronics,65525,2025-12-12
-ORD-00705,Turner-Sharp,SHP-0464,Electronics Components,570850,2025-12-13
-ORD-00706,Green LLC,SHP-0464,Sporting Goods,405572,2025-12-09
+ORD-00705,Turner-Sharp,SHP-0464,Electronics Components,570850,2025-12-14
+ORD-00706,Green LLC,SHP-0464,Sporting Goods,405572,2025-12-10
 ORD-00707,"Young, Contreras and Marshall",SHP-0465,Medical Devices,586922,2025-11-29
 ORD-00708,Sullivan PLC,SHP-0466,Industrial Equipment,224215,2025-12-08
 ORD-00709,"Carrillo, Vaughn and Fowler",SHP-0467,Medical Devices,134127,2025-11-21
@@ -721,8 +721,8 @@ ORD-00719,Wilson-Harris,SHP-0473,Industrial Equipment,280606,2025-12-05
 ORD-00720,"Burns, Nolan and Griffin",SHP-0474,Furniture & Fixtures,219637,2025-12-08
 ORD-00721,Chavez PLC,SHP-0475,Automotive Parts,243893,2025-12-03
 ORD-00722,Bryant-Brown,SHP-0475,Electronics Components,100934,2025-12-09
-ORD-00723,Chambers-Parker,SHP-0476,Furniture & Fixtures,386742,2025-11-30
-ORD-00724,Foster Inc,SHP-0476,Medical Devices,168009,2025-12-14
+ORD-00723,Chambers-Parker,SHP-0476,Furniture & Fixtures,386742,2025-12-01
+ORD-00724,Foster Inc,SHP-0476,Medical Devices,168009,2025-12-15
 ORD-00725,"Robinson, Jones and Henderson",SHP-0477,Pharmaceutical Supplies,579567,2025-11-29
 ORD-00726,"Brown, Mcknight and Michael",SHP-0478,Machinery Parts,398444,2025-12-10
 ORD-00727,Andersen Group,SHP-0479,Food & Beverages,240809,2025-12-09
@@ -734,9 +734,9 @@ ORD-00732,Miller-Brandt,SHP-0482,Furniture & Fixtures,151118,2025-12-10
 ORD-00733,"Anderson, Dalton and Wilson",SHP-0482,Sporting Goods,79768,2025-12-11
 ORD-00734,"Long, Anderson and Irwin",SHP-0483,Pharmaceutical Supplies,196405,2025-12-09
 ORD-00735,Avila LLC,SHP-0484,Furniture & Fixtures,327542,2025-12-07
-ORD-00736,Nunez-Stephens,SHP-0485,Automotive Parts,415693,2025-12-01
-ORD-00737,"Gray, Hall and Murray",SHP-0485,Consumer Electronics,216493,2025-11-23
-ORD-00738,Hill Ltd,SHP-0486,Electronics Components,247070,2025-12-04
+ORD-00736,Nunez-Stephens,SHP-0485,Automotive Parts,415693,2025-12-02
+ORD-00737,"Gray, Hall and Murray",SHP-0485,Consumer Electronics,216493,2025-11-24
+ORD-00738,Hill Ltd,SHP-0486,Electronics Components,247070,2025-12-05
 ORD-00739,Johnson Ltd,SHP-0487,Textile Materials,439291,2025-11-29
 ORD-00740,Mendez-Mayer,SHP-0488,Machinery Parts,173933,2025-12-03
 ORD-00741,Allen Inc,SHP-0489,Medical Devices,222319,2025-12-03

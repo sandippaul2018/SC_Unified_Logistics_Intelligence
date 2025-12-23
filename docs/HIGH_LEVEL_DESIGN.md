@@ -30,12 +30,15 @@ The Unified Logistics Intelligence Platform is an AI-powered supply chain contro
 
 ### Key Features
 - **Real-time Shipment Tracking** - Interactive map with 500+ shipments
-- **Multi-Agent AI System** - Intelligent query routing with LangGraph orchestration
-- **AI-Powered Copilot** - Natural language query interface with specialized agents
-- **Risk Detection & Alerts** - Automated risk zone monitoring
-- **Intelligent Rerouting** - AI-recommended alternative routes
-- **Document Intelligence** - Semantic search over emails and SOPs
-- **Time-based Simulation** - Dynamic shipment movement and ETA calculation
+- **Multi-Agent AI System** - LangGraph orchestration with 4 specialized agents
+- **AI-Powered Copilot** - Natural language query interface with tool integration
+- **Risk Detection & Alerts** - Automated risk zone monitoring with smart defaults
+- **Intelligent Rerouting** - AI-recommended alternative routes with green logistics
+- **Document Intelligence** - Semantic search over emails and SOPs (RAG)
+- **Time-based Simulation** - Digital twin with chaos monkey and ETA recalculation
+- **Executive Analytics** - KPI dashboard with Plotly visualizations
+- **Green Logistics** - CO2 emissions tracking by transport mode (Air/Sea/Road)
+- **Quote Generation** - Multi-carrier pricing with sales agent
 
 ### Target Users
 - Logistics Operations Managers
@@ -52,11 +55,15 @@ The Unified Logistics Intelligence Platform is an AI-powered supply chain contro
 ```
 ┌─────────────────────────────────────────────────────────────────┐
 │                        USER INTERFACE                            │
-│                     (Streamlit Web App)                          │
+│                     (Streamlit Web App - 4 Tabs)                 │
 │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐          │
-│  │ Map Dashboard│  │ AI Copilot   │  │ Data Tables  │          │
-│  │   (Folium)   │  │  (Chat UI)   │  │  (Pandas)    │          │
+│  │ Map Dashboard│  │ AI Copilot   │  │ Simulations  │          │
+│  │   (Folium)   │  │ (LangGraph)  │  │(Digital Twin)│          │
 │  └──────────────┘  └──────────────┘  └──────────────┘          │
+│  ┌──────────────┐                                               │
+│  │  Analytics   │                                               │
+│  │   (Plotly)   │                                               │
+│  └──────────────┘                                               │
 └─────────────────────────────────────────────────────────────────┘
                               │
                               ▼
@@ -65,10 +72,12 @@ The Unified Logistics Intelligence Platform is an AI-powered supply chain contro
 │                         (app.py)                                 │
 │  ┌──────────────────────────────────────────────────────────┐  │
 │  │  Business Logic & State Management                        │  │
-│  │  • Session State Management                               │  │
-│  │  • Data Loading & Caching                                 │  │
+│  │  • Session State Management (reroutes, simulation)        │  │
+│  │  • Data Loading & Caching (@st.cache_data/resource)      │  │
 │  │  • Route Calculation & Visualization                      │  │
-│  │  • Reroute Approval Workflow                              │  │
+│  │  • Reroute Approval Workflow (persistent)                 │  │
+│  │  • Green Logistics CO2 Tracking                           │  │
+│  │  • Time Simulation Engine                                 │  │
 │  └──────────────────────────────────────────────────────────┘  │
 └─────────────────────────────────────────────────────────────────┘
                               │
@@ -77,8 +86,14 @@ The Unified Logistics Intelligence Platform is an AI-powered supply chain contro
 │                      SERVICE LAYER                               │
 │                        (src/)                                    │
 │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐          │
-│  │  RAG Engine  │  │  Utilities   │  │   Agents     │          │
-│  │  (ChromaDB)  │  │ (Generators) │  │  (Future)    │          │
+│  │ Multi-Agent  │  │  RAG Engine  │  │  Utilities   │          │
+│  │ (LangGraph)  │  │  (ChromaDB)  │  │ (Generators) │          │
+│  │              │  │              │  │              │          │
+│  │• Supervisor  │  │• Ingest docs │  │• Data gen    │          │
+│  │• Tracker     │  │• Embed query │  │• Demo prep   │          │
+│  │• Knowledge   │  │• Search DB   │  │• Doc gen     │          │
+│  │• Sales       │  │• Return top-k│  │              │          │
+│  │• General     │  │              │  │              │          │
 │  └──────────────┘  └──────────────┘  └──────────────┘          │
 └─────────────────────────────────────────────────────────────────┘
                               │
@@ -91,7 +106,8 @@ The Unified Logistics Intelligence Platform is an AI-powered supply chain contro
 │  │              │  │              │  │              │          │
 │  │ • shipments  │  │ • emails/    │  │ • Embeddings │          │
 │  │ • orders     │  │ • sops/      │  │ • Metadata   │          │
-│  │ • risks      │  │              │  │              │          │
+│  │ • risks      │  │ • 20+ docs   │  │ • Persistent │          │
+│  │ • rates      │  │              │  │              │          │
 │  └──────────────┘  └──────────────┘  └──────────────┘          │
 └─────────────────────────────────────────────────────────────────┘
                               │
@@ -99,7 +115,7 @@ The Unified Logistics Intelligence Platform is an AI-powered supply chain contro
 ┌─────────────────────────────────────────────────────────────────┐
 │                    EMBEDDING MODELS                              │
 │              (Sentence Transformers - Local)                     │
-│                  all-MiniLM-L6-v2 (384D)                         │
+│         all-MiniLM-L6-v2 (384D, 22MB, 100% local)                │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -141,13 +157,16 @@ The Unified Logistics Intelligence Platform is an AI-powered supply chain contro
 
 | Layer | Technology | Purpose |
 |-------|------------|---------|
-| **Frontend** | Streamlit 1.29+ | Web UI framework |
-| **Mapping** | Folium + Streamlit-Folium | Interactive maps |
-| **Data Processing** | Pandas 2.1+ | Data manipulation |
-| **Vector DB** | ChromaDB 0.4+ | Semantic search |
-| **Embeddings** | Sentence Transformers | Local text embeddings |
-| **Geospatial** | Haversine calculations | Distance computation |
-| **Visualization** | Matplotlib/Plotly (future) | Charts & graphs |
+| **Frontend** | Streamlit 1.40+ | 4-tab web UI framework |
+| **Multi-Agent** | LangGraph 0.2.60 | StateGraph agent orchestration |
+| **Agent Tools** | LangChain Core 0.3.28 | @tool decorator & integrations |
+| **Mapping** | Folium 0.19+ | Interactive maps with risk zones |
+| **Visualization** | Plotly 5.24+ | Interactive analytics charts |
+| **Data Processing** | Pandas 2.2+ | Data manipulation & CSV |
+| **Vector DB** | ChromaDB 0.6+ | Semantic search & RAG |
+| **Embeddings** | Sentence Transformers 3.3+ | Local text embeddings (384D) |
+| **Deep Learning** | PyTorch 2.5+ | Neural network backend |
+| **Geospatial** | Haversine calculations | Distance & progress computation |
 
 ### Development Stack
 
@@ -176,14 +195,18 @@ torch>=2.0.0
 transformers>=4.35.0
 
 # Multi-Agent System
-langchain>=0.1.0
-langchain-core>=0.1.0
-langchain-community>=0.0.10
-langgraph>=0.0.20
-huggingface-hub>=0.19.0
+langchain>=0.3.24
+langchain-core>=0.3.28
+langchain-community>=0.3.12
+langgraph>=0.2.60
+typing-extensions>=4.12.0
 
 # Mapping
-folium>=0.14.0
+folium>=0.19.0
+streamlit-folium>=0.22.0
+
+# Visualization
+plotly>=5.24.0
 
 # Data Generation
 faker>=20.0.0
@@ -231,13 +254,111 @@ load_risks() -> DataFrame
 get_rag_engine() -> LocalRAG
   - Singleton RAG engine instance
 
-# UI Rendering
+# UI Rendering (4 Tabs)
 render_map_dashboard(shipments_df, risks_df)
+  - Interactive map with smart defaults
+  - AI reroute recommendations
+  - Green logistics sustainability metrics
+  
 render_ai_copilot(shipments_df, risks_df)
-render_data_table(shipments_df)
+  - Multi-agent LangGraph integration
+  - Conversation history (newest first)
+  - Tool execution and response formatting
+  
+render_simulations_tab(shipments_df, risks_df)
+  - Time advancement (24 hour increments)
+  - Chaos monkey delay injection
+  - Event logging and visualization
+  
+render_analytics_tab(shipments_df, risks_df)
+  - KPI cards (on-time %, risks, quotes, carbon)
+  - Plotly interactive charts
+  - Status breakdown & trend analysis
 ```
 
-### 2. RAG Engine (src/rag/engine.py)
+### 2. Multi-Agent System (src/agents/graph.py)
+
+**Responsibilities:**
+- Orchestrate specialized agents using LangGraph StateGraph
+- Route queries based on keyword detection
+- Execute tools and format responses
+- Maintain conversation state
+
+**Architecture:**
+
+```
+LangGraph StateGraph
+│
+├── supervisor_node(state) -> str
+│   ├── Analyze user query (keywords)
+│   ├── Route to: tracker | knowledge_base | sales | general_chat
+│   └── Return next node name
+│
+├── tracker_node(state) -> state
+│   ├── Extract shipment ID from query
+│   ├── Call lookup_shipment_status() tool
+│   └── Format structured response
+│
+├── knowledge_base_node(state) -> state
+│   ├── Extract policy question
+│   ├── Call consult_policy_documents() tool (RAG)
+│   └── Return with source citations
+│
+├── sales_node(state) -> state
+│   ├── Extract origin/destination/weight
+│   ├── Call calculate_quote() tool
+│   └── Return multi-carrier pricing
+│
+└── general_chat_node(state) -> state
+    ├── Provide help and capabilities
+    └── Return fallback responses
+```
+
+**LangChain Tools (@tool decorated):**
+
+```python
+from langchain_core.tools import tool
+
+@tool
+def lookup_shipment_status(shipment_id: str) -> str:
+    """Query CSV for shipment tracking data"""
+    # Returns: status, location, ETA, carrier, CO2, risk
+    
+@tool
+def consult_policy_documents(question: str) -> str:
+    """Query RAG engine for policy information"""
+    # Returns: policy excerpts with source citations
+    
+@tool
+def calculate_quote(origin: str, destination: str, weight_kg: float) -> str:
+    """Generate shipping quote from rates database"""
+    # Returns: multi-carrier pricing with transit times
+```
+
+**State Definition:**
+
+```python
+class AgentState(TypedDict):
+    messages: Sequence[BaseMessage]
+    # Contains user queries and agent responses
+```
+
+**Entry Point:**
+
+```python
+def run_agent(user_query: str) -> str:
+    """
+    Main orchestration function called from app.py.
+    
+    Flow:
+    1. Create graph with supervisor and agent nodes
+    2. Add conditional routing based on supervisor decision
+    3. Execute graph with user query
+    4. Return final agent response
+    """
+```
+
+### 3. RAG Engine (src/rag/engine.py)
 
 **Responsibilities:**
 - Document ingestion and vectorization
@@ -278,7 +399,7 @@ LocalRAG Class
 }
 ```
 
-### 3. Data Generator (src/utils/data_generator.py)
+### 4. Data Generator (src/utils/data_generator.py)
 
 **Responsibilities:**
 - Generate realistic shipment data

@@ -17,7 +17,7 @@ project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 if project_root not in sys.path:
     sys.path.insert(0, project_root)
 
-from src.agents.tools import lookup_shipment_status, consult_policy_documents, AVAILABLE_TOOLS
+from src.agents.tools import lookup_shipment_status, consult_policy_documents, calculate_quote, AVAILABLE_TOOLS
 
 
 def test_tool_registration():
@@ -40,8 +40,15 @@ def test_tool_registration():
     assert len(consult_policy_documents.description) > 0, "Tool 2 description is empty"
     print("✓ consult_policy_documents properly registered")
     
+    # Check tool 3
+    assert hasattr(calculate_quote, 'name'), "Tool 3 missing 'name' attribute"
+    assert calculate_quote.name == "calculate_quote", "Tool 3 has wrong name"
+    assert hasattr(calculate_quote, 'description'), "Tool 3 missing 'description'"
+    assert len(calculate_quote.description) > 0, "Tool 3 description is empty"
+    print("✓ calculate_quote properly registered")
+    
     # Check AVAILABLE_TOOLS list
-    assert len(AVAILABLE_TOOLS) == 2, f"Expected 2 tools, found {len(AVAILABLE_TOOLS)}"
+    assert len(AVAILABLE_TOOLS) == 3, f"Expected 3 tools, found {len(AVAILABLE_TOOLS)}"
     print(f"✓ AVAILABLE_TOOLS contains {len(AVAILABLE_TOOLS)} tools")
     
     print("\n✅ PASSED: All tools properly registered with LangChain")

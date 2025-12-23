@@ -297,10 +297,224 @@ Please run the document ingestion process first:
         return error_msg
 
 
+@tool
+def calculate_quote(query: str) -> str:
+    """
+    Generate a price quote for shipping based on route, mode, and weight.
+    
+    Use this tool when a customer needs a shipping quote or wants to know pricing.
+    The tool will calculate the quote with a 15% margin added to the base rate.
+    
+    Args:
+        query: A natural language query containing origin, destination, mode, and weight.
+               Example: "Quote Shanghai to LA Air 500kg"
+               Example: "How much to ship 1000kg from Mumbai to London by Sea?"
+    
+    Returns:
+        A formatted quote string with price, carrier, and transit time.
+        
+    Example:
+        >>> calculate_quote("Quote Shanghai to LA Air 500kg")
+        "Generated Quote: $2,866.25 USD
+        
+        Carrier: DHL Express
+        Transit Time: 3 days
+        Base Rate: $5.27/kg
+        Weight: 500 kg
+        
+        Route: Shanghai, China to Los Angeles, USA
+        Mode: Air"
+    """
+    try:
+        import re
+        
+        # Define the path to rates CSV
+        csv_path = os.path.join("data", "synthetic", "rates.csv")
+        
+        # Check if file exists
+        if not os.path.exists(csv_path):
+            logger.error(f"Rates CSV not found at: {csv_path}")
+            return "Error: Rates database not found. Please ensure rates data has been generated."
+        
+        # Load rates data
+        logger.info(f"Loading rates data from: {csv_path}")
+        df = pd.read_csv(csv_path)
+        
+        # Extract query components using regex and keyword matching
+        query_lower = query.lower()
+        
+        # Extract weight (look for patterns like "500kg", "1000 kg", "250 kilograms")
+        weight_match = re.search(r'(\d+(?:\.\d+)?)\s*(?:kg|kilograms?|kgs?)', query_lower)
+        if not weight_match:
+            return """❌ **Invalid Query**
+
+I couldn't find the weight in your query. Please include the weight in kg.
+
+**Examples:**
+• "Quote Shanghai to LA Air 500kg"
+• "How much for 1000kg from Mumbai to London by Sea?"
+• "Price for 250kg Road shipment Bangkok to Singapore"
+
+Please try again with the weight specified."""
+        
+        weight = float(weight_match.group(1))
+        logger.info(f"Extracted weight: {weight} kg")
+        
+        # Extract transport mode
+        mode = None
+        if "air" in query_lower:
+            mode = "Air"
+        elif "sea" in query_lower or "ocean" in query_lower:
+            mode = "Sea"
+        elif "road" in query_lower or "truck" in query_lower:
+            mode = "Road"
+        
+        if not mode:
+            return """❌ **Missing Transport Mode**
+
+Please specify the transport mode in your query.
+
+**Available modes:**
+• **Air** - Fastest, 1-4 days
+• **Sea** - Most economical, 5-35 days
+• **Road** - Regional only, 2-5 days
+
+**Examples:**
+• "Quote Shanghai to LA **Air** 500kg"
+• "Price for **Sea** freight 1000kg Mumbai to London"
+• "**Road** shipment 250kg Bangkok to Singapore"
+
+Please try again with a transport mode."""
+        
+        logger.info(f"Extracted mode: {mode}")
+        
+        # Extract origin and destination (simplified city matching)
+        # Look for common cities in the query
+        cities = []
+        city_patterns = [
+            "shanghai", "los angeles", "la", "mumbai", "london", 
+            "new york", "rotterdam", "singapore", "hamburg",
+            "bangkok", "kuala lumpur", "ho chi minh", "manila",
+            "jakarta"
+        ]
+        
+        for city in city_patterns:
+            if city in query_lower:
+                cities.append(city)
+        
+        # Try to match route by checking if cities appear in rates data
+        matched_routes = df.copy()
+        
+        # Filter by mode
+        matched_routes = matched_routes[matched_routes['Mode'] == mode]
+        
+        if matched_routes.empty:
+            return f"""❌ **No Rates Found**
+
+No {mode} rates available in our system.
+
+**Available transport modes:**
+"""+ "\n".join([f"• {m}" for m in df['Mode'].unique()]) + """
+
+Please try with a different transport mode."""
+        
+        # Try to match origin/destination from extracted cities
+        if len(cities) >= 2:
+            # Try to find a route that contains these cities
+            for _, route in matched_routes.iterrows():
+                origin_match = any(city in route['Origin'].lower() for city in cities)
+                dest_match = any(city in route['Destination'].lower() for city in cities)
+                if origin_match and dest_match:
+                    # Found a matching route
+                    base_rate = route['Base_Rate_Per_Kg']
+                    carrier = route['Carrier']
+                    transit = route['Transit_Time_Days']
+                    origin = route['Origin']
+                    destination = route['Destination']
+                    
+                    # Calculate quote with 15% margin
+                    price = weight * base_rate * 1.15
+                    
+                    logger.info(f"Generated quote: ${price:.2f} for {weight}kg {mode} from {origin} to {destination}")
+                    
+                    return f"""✅ **Generated Quote**
+
+💰 **Total Price: ${price:,.2f} USD**
+
+📋 **Quote Details:**
+• **Carrier:** {carrier}
+• **Transit Time:** {transit} days
+• **Base Rate:** ${base_rate:.2f}/kg
+• **Weight:** {weight:,.0f} kg
+• **Margin:** 15% included
+
+🌍 **Route Information:**
+• **Origin:** {origin}
+• **Destination:** {destination}
+• **Transport Mode:** {mode}
+
+---
+*Quote valid for 7 days. Final price subject to fuel surcharges and additional services.*"""
+        
+        # If no specific route matched, return the best rate for that mode
+        best_rate = matched_routes.nsmallest(1, 'Base_Rate_Per_Kg').iloc[0]
+        base_rate = best_rate['Base_Rate_Per_Kg']
+        carrier = best_rate['Carrier']
+        transit = best_rate['Transit_Time_Days']
+        origin = best_rate['Origin']
+        destination = best_rate['Destination']
+        
+        # Calculate quote with 15% margin
+        price = weight * base_rate * 1.15
+        
+        logger.info(f"Generated quote (best rate): ${price:.2f} for {weight}kg {mode}")
+        
+        return f"""✅ **Sample Quote Generated**
+
+💰 **Estimated Price: ${price:,.2f} USD**
+
+📋 **Quote Details:**
+• **Carrier:** {carrier}
+• **Transit Time:** {transit} days
+• **Base Rate:** ${base_rate:.2f}/kg
+• **Weight:** {weight:,.0f} kg
+• **Margin:** 15% included
+
+🌍 **Sample Route ({mode}):**
+• **Origin:** {origin}
+• **Destination:** {destination}
+• **Transport Mode:** {mode}
+
+⚠️ *Note: I couldn't identify your exact route from the query. This is a sample quote for a {mode} shipment. For accurate pricing, please specify both origin and destination cities.*
+
+**Example:** "Quote from Mumbai to London by {mode} {int(weight)}kg"
+
+---
+*Quote valid for 7 days. Final price subject to fuel surcharges and additional services.*"""
+        
+    except Exception as e:
+        error_msg = f"Error calculating quote: {str(e)}"
+        logger.error(error_msg)
+        return f"""❌ **Quote Calculation Error**
+
+I encountered an error while calculating your quote: {str(e)}
+
+Please ensure your query includes:
+• Origin city
+• Destination city
+• Transport mode (Air/Sea/Road)
+• Weight in kg
+
+**Example:** "Quote Shanghai to LA Air 500kg"
+
+Please try again or contact support for assistance."""
+
+
 # Tool metadata for agent registration
 AVAILABLE_TOOLS = [
     lookup_shipment_status,
-    consult_policy_documents
+    consult_policy_documents,
+    calculate_quote
 ]
 
 
@@ -315,6 +529,11 @@ TOOL_DESCRIPTIONS = {
         Use this when you need to reference company policies, SOPs, or historical communications.
         Input: A natural language question
         Output: Relevant excerpts from documents with source attribution.
+    """,
+    "calculate_quote": """
+        Use this when a customer needs a shipping price quote.
+        Input: Natural language query with origin, destination, mode, and weight
+        Output: Price quote with carrier, transit time, and route details.
     """
 }
 

@@ -257,38 +257,56 @@
                 <div class="feature-grid">
                     <div class="feature-card">
                         <h4>🗺️ Real-Time Shipment Tracking</h4>
-                        <p>Interactive global map displaying 500+ active shipments with live position updates, progress indicators, and route visualization.</p>
+                        <p>Interactive global map displaying 500+ active shipments with live position updates, progress indicators, and route visualization. Smart default view shows only risky shipments for focused attention.</p>
                         <p><strong>Technology:</strong> Folium mapping library with Haversine distance calculations for precise geolocation.</p>
                     </div>
                     
                     <div class="feature-card">
                         <h4>⚠️ Intelligent Risk Detection</h4>
-                        <p>Automated monitoring of risk zones (hurricanes, port strikes, customs issues) with real-time alerts for affected shipments.</p>
-                        <p><strong>Technology:</strong> Geospatial proximity algorithms with dynamic risk zone radius calculations.</p>
+                        <p>Automated monitoring of risk zones (hurricanes, port strikes, customs issues) with real-time alerts for affected shipments. Dynamic risk zone radius calculations.</p>
+                        <p><strong>Technology:</strong> Geospatial proximity algorithms with intelligent filtering and color-coded alerts.</p>
                     </div>
                     
                     <div class="feature-card">
-                        <h4>🤖 AI-Powered Copilot</h4>
-                        <p>Natural language interface for querying shipment status, policies, and operational procedures using conversational AI.</p>
-                        <p><strong>Technology:</strong> RAG (Retrieval Augmented Generation) with local embedding models for semantic search.</p>
+                        <h4>🤖 Multi-Agent AI System</h4>
+                        <p>LangGraph-powered orchestration with 4 specialized agents: Tracker Agent (shipment status), Knowledge Base Agent (policy/RAG queries), Sales Agent (quotes/pricing), and General Chat Agent (help/capabilities).</p>
+                        <p><strong>Technology:</strong> LangGraph StateGraph with keyword-based routing and LangChain tools integration.</p>
                     </div>
                     
                     <div class="feature-card">
-                        <h4>🔄 Smart Reroute Recommendations</h4>
-                        <p>AI suggests alternative routes for at-risk shipments, showing potential time savings and cost impact analysis.</p>
-                        <p><strong>Technology:</strong> Route optimization algorithms with ETA recalculation and approval workflow.</p>
+                        <h4>🔄 AI Reroute Recommendations</h4>
+                        <p>Intelligent rerouting for delayed shipments with time savings analysis, alternative route suggestions, and persistent approval workflow. Green logistics integration for CO2 impact assessment.</p>
+                        <p><strong>Technology:</strong> Route optimization with ETA recalculation, session state persistence, and sustainability metrics.</p>
                     </div>
                     
                     <div class="feature-card">
-                        <h4>📊 Advanced Analytics Dashboard</h4>
-                        <p>Comprehensive data tables with filtering, sorting, CSV export, and calculated metrics (delay hours, risk factors).</p>
-                        <p><strong>Technology:</strong> Pandas DataFrames with Streamlit's interactive widgets for data manipulation.</p>
+                        <h4>⏰ Time-Based Simulation Engine</h4>
+                        <p>Digital Twin time control for advancing shipment progression, testing risk scenarios, and Chaos Monkey random delay injection. Simulate days/weeks of operations instantly.</p>
+                        <p><strong>Technology:</strong> Dynamic datetime manipulation with progress calculation and event logging.</p>
                     </div>
                     
                     <div class="feature-card">
-                        <h4>📧 Document Intelligence</h4>
-                        <p>Semantic search across emails, SOPs, and compliance documents with intelligent excerpt extraction.</p>
-                        <p><strong>Technology:</strong> ChromaDB vector database with 384-dimensional embeddings for document retrieval.</p>
+                        <h4>📊 Executive Analytics Dashboard</h4>
+                        <p>Comprehensive analytics with KPI cards (on-time performance, active risks, quotes generated, carbon saved), interactive Plotly charts (status breakdown, risk trends, transport mode distribution), and export capabilities.</p>
+                        <p><strong>Technology:</strong> Plotly interactive visualizations with Pandas data aggregation and filtering.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h4>🌱 Green Logistics & Sustainability</h4>
+                        <p>CO2 emissions tracking by transport mode (Air/Sea/Road), weight-based carbon calculations, sustainability dashboard with mode comparison, and green reroute recommendations.</p>
+                        <p><strong>Technology:</strong> Emission factor calculations (Air: 0.50, Road: 0.06, Sea: 0.01 kg per ton-km).</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h4>📧 Document Intelligence (RAG)</h4>
+                        <p>Semantic search across 20+ emails and SOPs with intelligent excerpt extraction, ChromaDB vector storage, and context-aware responses using Sentence Transformers.</p>
+                        <p><strong>Technology:</strong> ChromaDB vector database with all-MiniLM-L6-v2 embeddings (384 dimensions).</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h4>💰 Quote Generation & Sales Agent</h4>
+                        <p>Automated shipping quote generation from rates.csv with origin/destination/mode intelligence, multi-carrier comparison, and AI-powered sales responses.</p>
+                        <p><strong>Technology:</strong> CSV-based pricing engine with natural language query understanding.</p>
                     </div>
                 </div>
             </div>
@@ -299,45 +317,51 @@
                 
                 <h3>Where is the Agent? 🤖</h3>
                 <p>
-                    <strong>Yes! The platform now includes a production-ready Multi-Agent System!</strong>
+                    <strong>Yes! The platform includes a production-ready Multi-Agent System powered by LangGraph!</strong>
                 </p>
                 <p>
-                    Built with <strong>LangGraph</strong> and <strong>LangChain</strong>, our intelligent agent orchestration provides:
+                    Built with <strong>LangGraph StateGraph</strong> and <strong>LangChain Tools</strong>, our intelligent agent orchestration provides:
                 </p>
                 <ul style="margin-left: 40px; margin-bottom: 20px;">
-                    <li><strong>Supervisor Router:</strong> Keyword-based intelligent routing to specialized agents</li>
-                    <li><strong>Tracker Agent:</strong> Handles shipment status queries ("Where is SHP-0034?")</li>
-                    <li><strong>Knowledge Base Agent:</strong> Answers policy and procedure questions using RAG</li>
-                    <li><strong>General Chat Agent:</strong> Provides help and system capabilities</li>
+                    <li><strong>Supervisor Router:</strong> Keyword-based intelligent routing without LLM overhead (fast & reliable)</li>
+                    <li><strong>Tracker Agent:</strong> Handles shipment status queries ("Where is SHP-0034?", "Track SHP-TCG-003")</li>
+                    <li><strong>Knowledge Base Agent:</strong> Answers policy and procedure questions using RAG engine</li>
+                    <li><strong>Sales Agent:</strong> Generates shipping quotes from rates.csv with multi-carrier comparison</li>
+                    <li><strong>General Chat Agent:</strong> Provides help, system capabilities, and fallback responses</li>
                 </ul>
                 <p>
                     The multi-agent architecture uses a <strong>StateGraph</strong> pattern where:
                     <ul style="margin-left: 40px;">
-                        <li>User queries are analyzed by the supervisor</li>
+                        <li>User queries are analyzed by the supervisor node</li>
                         <li>Requests are routed to the most appropriate specialized agent</li>
                         <li>Each agent has access to specific tools (@tool decorator from LangChain)</li>
                         <li>Responses are formatted with context-aware intelligence</li>
+                        <li>State is maintained across conversation turns</li>
                     </ul>
                 </p>
                 <p>
-                    <strong>Key Tools:</strong>
+                    <strong>Key LangChain Tools (@tool decorated):</strong>
                 </p>
                 <ul style="margin-left: 40px;">
-                    <li><code>lookup_shipment_status</code>: Queries CSV data for real-time shipment information</li>
-                    <li><code>consult_policy_documents</code>: Performs semantic search using RAG engine</li>
+                    <li><code>lookup_shipment_status(shipment_id)</code>: Queries CSV data for real-time shipment tracking</li>
+                    <li><code>consult_policy_documents(question)</code>: Performs semantic search using RAG engine</li>
+                    <li><code>calculate_quote(origin, destination, weight_kg)</code>: Generates shipping quotes from rates database</li>
                 </ul>
                 <div class="component-box">
-                    <h4>AI Copilot Agent</h4>
-                    <p><strong>Location:</strong> <span class="highlight">app.py</span> (render_ai_copilot function)</p>
-                    <p><strong>Purpose:</strong> Orchestrates user queries, decides whether to use RAG search or direct CSV lookup, and formats intelligent responses.</p>
-                    <p><strong>Key Files:</strong></p>
+                    <h4>Multi-Agent Orchestration System</h4>
+                    <p><strong>Location:</strong> <span class="highlight">src/agents/graph.py</span> (509 lines)</p>
+                    <p><strong>Entry Point:</strong> <code>run_agent(user_query: str)</code> - Main orchestration function</p>
+                    <p><strong>Architecture:</strong> LangGraph StateGraph with conditional routing</p>
+                    <p><strong>Key Components:</strong></p>
                     <ul>
-                        <li><code>app.py</code> - Lines 1150-1350: Main agent logic</li>
-                        <li><code>extract_shipment_id()</code> - Extracts shipment IDs from queries</li>
-                        <li><code>get_shipment_details()</code> - Retrieves structured data from CSV</li>
-                        <li><code>format_shipment_response()</code> - Generates formatted responses</li>
+                        <li><code>supervisor_node()</code> - Keyword-based router (lines 98-144)</li>
+                        <li><code>tracker_node()</code> - Shipment tracking agent (lines 150-180)</li>
+                        <li><code>knowledge_base_node()</code> - RAG-powered Q&A agent (lines 185-215)</li>
+                        <li><code>sales_node()</code> - Quote generation agent (lines 220-280)</li>
+                        <li><code>general_chat_node()</code> - Fallback help agent (lines 285-310)</li>
                     </ul>
-                    <p><strong>Future Expansion:</strong> <code>src/agents/</code> directory reserved for multi-agent systems (supervisor, sales, visibility agents).</p>
+                    <p><strong>Tools Location:</strong> <span class="highlight">src/agents/tools.py</span> (325 lines)</p>
+                    <p><strong>Integration:</strong> <span class="highlight">app.py</span> render_ai_copilot() function (line 1689)</p>
                 </div>
                 
                 <h3>Where is the ML Model? 🧠</h3>
@@ -358,21 +382,33 @@
                 <h3>Where is the Brain? 🧠</h3>
                 <div class="component-box">
                     <h4>Central Intelligence Engine</h4>
-                    <p><strong>Location:</strong> <span class="highlight">app.py</span> + <span class="highlight">src/rag/engine.py</span></p>
-                    <p><strong>Components:</strong></p>
+                    <p><strong>Primary Location:</strong> <span class="highlight">src/agents/graph.py</span> + <span class="highlight">src/rag/engine.py</span> + <span class="highlight">app.py</span></p>
+                    <p><strong>Intelligence Components:</strong></p>
                     <ul>
-                        <li><strong>Decision Engine (app.py):</strong> Lines 1220-1280 - Dual-path query routing (RAG vs CSV)</li>
-                        <li><strong>RAG Brain (engine.py):</strong> Semantic understanding and document retrieval</li>
-                        <li><strong>Business Logic (app.py):</strong> Risk detection, route optimization, ETA calculations</li>
+                        <li><strong>Multi-Agent Orchestration (graph.py):</strong> LangGraph StateGraph routing with supervisor intelligence</li>
+                        <li><strong>RAG Brain (engine.py):</strong> Semantic understanding, document retrieval, and context injection</li>
+                        <li><strong>Business Logic (app.py):</strong> Risk detection, route optimization, ETA calculations, reroute approval</li>
+                        <li><strong>Simulation Engine (app.py):</strong> Time-based digital twin with progress calculation and event tracking</li>
+                        <li><strong>Analytics Engine (app.py):</strong> KPI calculation, trend analysis, and executive dashboards</li>
                     </ul>
                     <p><strong>Intelligence Flow:</strong></p>
                     <ol>
-                        <li>User query received → Intent analysis</li>
-                        <li>Extract entities (shipment IDs, keywords)</li>
-                        <li>Parallel search: RAG + CSV lookup</li>
+                        <li>User query received → LangGraph supervisor analyzes intent</li>
+                        <li>Route to specialized agent (Tracker/Knowledge/Sales/General)</li>
+                        <li>Agent executes tool (@tool decorated functions)</li>
+                        <li>RAG performs semantic search if policy/document query</li>
+                        <li>CSV lookup for real-time shipment data</li>
                         <li>Relevance filtering and ranking</li>
-                        <li>Response generation with context</li>
+                        <li>Response generation with context and formatting</li>
                     </ol>
+                    <p><strong>Key Algorithms:</strong></p>
+                    <ul>
+                        <li>Haversine distance calculation for geolocation</li>
+                        <li>Cosine similarity for semantic search</li>
+                        <li>Progress percentage calculation from lat/long</li>
+                        <li>ETA recalculation with delay factors</li>
+                        <li>Risk zone proximity detection (radius-based)</li>
+                    </ul>
                 </div>
                 
                 <h3>Where is NLP? 📝</h3>
@@ -544,24 +580,89 @@
             <div class="section">
                 <h2><span class="icon">🎨</span>Technical Highlights</h2>
                 
+                <h3>4-Tab Application Architecture</h3>
+                <div class="component-box">
+                    <h4>🗺️ Tab 1: Map Dashboard</h4>
+                    <p>Interactive shipment tracking with Folium maps, risk zone visualization, AI reroute recommendations, and sustainability metrics.</p>
+                    <ul>
+                        <li><strong>Smart Default:</strong> Shows only risky shipments for focused attention</li>
+                        <li><strong>Shipment Selector:</strong> Individual shipment drill-down with route visualization</li>
+                        <li><strong>Green Dashboard:</strong> CO2 emissions by transport mode with comparison charts</li>
+                        <li><strong>AI Reroute Button:</strong> Intelligent alternative route suggestions with time savings</li>
+                        <li><strong>Data Grid:</strong> Comprehensive shipment table with export capabilities</li>
+                    </ul>
+                </div>
+                
+                <div class="component-box">
+                    <h4>🤖 Tab 2: AI Copilot</h4>
+                    <p>Multi-agent conversational interface powered by LangGraph with 4 specialized agents.</p>
+                    <ul>
+                        <li><strong>Natural Language Queries:</strong> Ask about shipments, policies, quotes in plain English</li>
+                        <li><strong>Conversation History:</strong> Newest-first display with Q&A pairing</li>
+                        <li><strong>Agent Routing:</strong> Automatic detection of query type and routing to specialized agent</li>
+                        <li><strong>RAG Integration:</strong> Semantic search over 20+ documents</li>
+                        <li><strong>Tool Execution:</strong> @tool decorated functions for shipment lookup, policy search, quote generation</li>
+                    </ul>
+                </div>
+                
+                <div class="component-box">
+                    <h4>⏰ Tab 3: Simulations (Digital Twin)</h4>
+                    <p>Time-based simulation engine for testing scenarios and operational planning.</p>
+                    <ul>
+                        <li><strong>Time Advancement:</strong> Simulate 24 hours instantly with progress updates</li>
+                        <li><strong>Chaos Monkey:</strong> Random delay injection to test resilience</li>
+                        <li><strong>ETA Recalculation:</strong> Dynamic updates based on simulated time</li>
+                        <li><strong>Event Logging:</strong> Track simulation events with timestamps</li>
+                        <li><strong>Progress Visualization:</strong> Watch shipments move towards destinations</li>
+                    </ul>
+                </div>
+                
+                <div class="component-box">
+                    <h4>📊 Tab 4: Analytics</h4>
+                    <p>Executive dashboard with KPIs, interactive charts, and business intelligence.</p>
+                    <ul>
+                        <li><strong>KPI Cards:</strong> On-time performance, active risks, quotes generated, carbon saved</li>
+                        <li><strong>Status Breakdown:</strong> Donut chart showing In-Transit/Delayed/Rerouted/Delivered</li>
+                        <li><strong>Risk Trends:</strong> Bar chart of active risk zones with shipment counts</li>
+                        <li><strong>Transport Distribution:</strong> Horizontal bar chart by mode (Air/Sea/Road)</li>
+                        <li><strong>Interactive Plotly:</strong> Hover tooltips, zoom, and data export</li>
+                    </ul>
+                </div>
+                
                 <h3>Technology Stack</h3>
                 <div class="tech-stack">
                     <span class="tech-badge">Python 3.12</span>
-                    <span class="tech-badge">Streamlit</span>
-                    <span class="tech-badge">ChromaDB</span>
+                    <span class="tech-badge">Streamlit 1.40</span>
+                    <span class="tech-badge">LangGraph 0.2.60</span>
+                    <span class="tech-badge">LangChain Core</span>
+                    <span class="tech-badge">ChromaDB 0.6</span>
                     <span class="tech-badge">Sentence Transformers</span>
-                    <span class="tech-badge">Folium</span>
-                    <span class="tech-badge">Pandas</span>
-                    <span class="tech-badge">NumPy</span>
+                    <span class="tech-badge">Folium 0.19</span>
+                    <span class="tech-badge">Plotly 5.24</span>
+                    <span class="tech-badge">Pandas 2.2</span>
+                    <span class="tech-badge">NumPy 2.2</span>
                 </div>
                 
                 <h3>Architecture Principles</h3>
                 <ul style="margin-left: 20px; line-height: 2;">
-                    <li>✅ <strong>Modular Design:</strong> Separation of concerns across layers</li>
-                    <li>✅ <strong>Scalable:</strong> Designed for horizontal scaling</li>
-                    <li>✅ <strong>Open Source:</strong> 100% free technologies, no vendor lock-in</li>
+                    <li>✅ <strong>Modular Design:</strong> Separation of concerns with clear layer boundaries</li>
+                    <li>✅ <strong>Scalable:</strong> Designed for horizontal scaling with stateless components</li>
+                    <li>✅ <strong>Open Source:</strong> 100% free technologies, no vendor lock-in or API costs</li>
                     <li>✅ <strong>Privacy-First:</strong> All processing done locally, no data leaves your infrastructure</li>
-                    <li>✅ <strong>Production-Ready:</strong> Comprehensive error handling and logging</li>
+                    <li>✅ <strong>Production-Ready:</strong> Comprehensive error handling, logging, and state management</li>
+                    <li>✅ <strong>Multi-Agent:</strong> Specialized agents for different query types with tool integration</li>
+                    <li>✅ <strong>Green Logistics:</strong> Built-in sustainability metrics and CO2 tracking</li>
+                    <li>✅ <strong>Digital Twin:</strong> Time-based simulation for scenario planning</li>
+                </ul>
+                
+                <h3>Data Volume & Performance</h3>
+                <ul style="margin-left: 20px; line-height: 2;">
+                    <li>📦 <strong>500 Active Shipments:</strong> Real-time tracking across global routes</li>
+                    <li>📧 <strong>20+ Documents:</strong> Indexed in RAG system (15 emails + 5 SOPs)</li>
+                    <li>🌍 <strong>8 Major Routes:</strong> Shanghai-LA, Mumbai-London, NY-Paris, etc.</li>
+                    <li>⚠️ <strong>3+ Risk Zones:</strong> Dynamic risk monitoring (hurricanes, strikes, customs)</li>
+                    <li>💰 <strong>64 Rate Combinations:</strong> Multi-carrier pricing database</li>
+                    <li>🔍 <strong>384 Embedding Dimensions:</strong> High-quality semantic search</li>
                 </ul>
             </div>
         </div>

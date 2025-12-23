@@ -13,10 +13,11 @@ Architecture:
 - Supervisor: Keyword-based routing (fast, no LLM required)
 - Tracker Node: Shipment status lookups
 - Knowledge Base Node: Policy/procedure consultation
+- Sales Node: Quote generation and pricing
 - General Chat Node: Fallback for general queries
 
 State Flow:
-User Input -> Supervisor (Router) -> [Tracker | Knowledge_Base | General_Chat] -> Response
+User Input -> Supervisor (Router) -> [Tracker | Knowledge_Base | Sales | General_Chat] -> Response
 """
 
 import re
@@ -29,13 +30,13 @@ from langchain_core.messages import BaseMessage, HumanMessage, AIMessage
 
 # Import our custom tools (handle both module and script execution)
 try:
-    from src.agents.tools import lookup_shipment_status, consult_policy_documents
+    from src.agents.tools import lookup_shipment_status, consult_policy_documents, calculate_quote
 except ImportError:
     # Fallback for when running as standalone script
     project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
     if project_root not in sys.path:
         sys.path.insert(0, project_root)
-    from src.agents.tools import lookup_shipment_status, consult_policy_documents
+    from src.agents.tools import lookup_shipment_status, consult_policy_documents, calculate_quote
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -92,6 +93,7 @@ def supervisor_node(state: AgentState) -> str:
     Uses keyword-based routing for fast, reliable local execution without LLM.
     
     Routing Logic:
+    - Contains "quote", "price", "cost" -> "sales"
     - Contains "SHP-" or "shipment" or "where" -> "tracker"
     - Contains "policy", "rules", "customs", "why" -> "knowledge_base"
     - Otherwise -> "general_chat"
@@ -111,6 +113,13 @@ def supervisor_node(state: AgentState) -> str:
     # Routing keywords
     tracker_keywords = ["shp-", "shipment", "where", "status", "track", "location"]
     knowledge_keywords = ["policy", "rules", "customs", "why", "procedure", "sop", "hurricane", "strike"]
+    sales_keywords = ["quote", "price", "cost", "how much", "pricing", "rate", "buy"]
+    
+    # Check for sales/quote queries (highest priority for commercial queries)
+    for keyword in sales_keywords:
+        if keyword in last_message:
+            logger.info(f"[SUPERVISOR] -> Routing to SALES (matched: '{keyword}')")
+            return "sales"
     
     # Check for shipment tracking queries
     for keyword in tracker_keywords:
@@ -234,7 +243,13 @@ I can help you with:
    - Get location, ETA, transport mode, and CO2 emissions
    - View risk alerts for delayed shipments
 
-📋 **Policy & Procedures**
+� **Quote Generation**
+   - Get instant shipping quotes (e.g., "Quote Shanghai to LA Air 500kg")
+   - Compare rates for different transport modes
+   - View carrier options and transit times
+   - Pricing includes 15% margin
+
+�📋 **Policy & Procedures**
    - Ask about company policies (e.g., "What's the hurricane policy?")
    - Get information on customs procedures
    - Learn about port strike contingencies
@@ -248,6 +263,39 @@ I can help you with:
 What would you like to know?"""
     
     logger.info("[GENERAL_CHAT] Provided help menu")
+    
+    # Add AI response to messages
+    return {
+        "messages": messages + [AIMessage(content=response)]
+    }
+
+
+def sales_agent_node(state: AgentState) -> AgentState:
+    """
+    Sales agent node - handles pricing quotes and rate inquiries.
+    
+    Processes customer requests for shipping quotes by extracting
+    route details and calculating pricing with margin.
+    
+    Args:
+        state: Current agent state
+        
+    Returns:
+        Updated state with quote response
+    """
+    messages = state["messages"]
+    user_query = messages[-1].content if messages else ""
+    
+    logger.info("[SALES] Processing quote request...")
+    
+    try:
+        # Invoke the calculate_quote tool
+        result = calculate_quote.invoke({"query": user_query})
+        response = f"**Sales Quote:**\n\n{result}"
+        logger.info("[SALES] Successfully generated quote")
+    except Exception as e:
+        response = f"I encountered an error generating your quote: {str(e)}"
+        logger.error(f"[SALES] Error: {str(e)}")
     
     # Add AI response to messages
     return {
@@ -297,8 +345,9 @@ def create_agent_graph():
     workflow.add_node("tracker", tracker_node)
     workflow.add_node("knowledge_base", knowledge_base_node)
     workflow.add_node("general_chat", general_chat_node)
+    workflow.add_node("sales", sales_agent_node)
     
-    logger.info("✓ Added 3 agent nodes: tracker, knowledge_base, general_chat")
+    logger.info("✓ Added 4 agent nodes: tracker, knowledge_base, general_chat, sales")
     
     # Set entry point with conditional routing
     workflow.set_conditional_entry_point(
@@ -306,7 +355,8 @@ def create_agent_graph():
         {
             "tracker": "tracker",
             "knowledge_base": "knowledge_base",
-            "general_chat": "general_chat"
+            "general_chat": "general_chat",
+            "sales": "sales"
         }
     )
     
@@ -316,6 +366,7 @@ def create_agent_graph():
     workflow.add_edge("tracker", END)
     workflow.add_edge("knowledge_base", END)
     workflow.add_edge("general_chat", END)
+    workflow.add_edge("sales", END)
     
     logger.info("✓ Added terminal edges")
     

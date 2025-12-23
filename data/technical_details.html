@@ -379,62 +379,74 @@
                         <tr>
                             <td><strong>Web Framework</strong></td>
                             <td>Streamlit</td>
-                            <td>1.52.1</td>
-                            <td>Interactive web application</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Vector Database</strong></td>
-                            <td>ChromaDB</td>
-                            <td>1.3.7</td>
-                            <td>Persistent vector storage</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Embedding Model</strong></td>
-                            <td>Sentence Transformers</td>
-                            <td>5.2.0</td>
-                            <td>Text → Vector conversion</td>
+                            <td>1.40.0</td>
+                            <td>Interactive web application with 4 tabs</td>
                         </tr>
                         <tr>
                             <td><strong>Multi-Agent Framework</strong></td>
                             <td>LangGraph</td>
-                            <td>1.0.5</td>
-                            <td>Agent orchestration & routing</td>
+                            <td>0.2.60</td>
+                            <td>StateGraph agent orchestration & routing</td>
                         </tr>
                         <tr>
                             <td><strong>Agent Tools</strong></td>
                             <td>LangChain</td>
-                            <td>1.2.0</td>
-                            <td>Tool definitions & integrations</td>
+                            <td>0.3.24</td>
+                            <td>@tool decorator & tool definitions</td>
                         </tr>
                         <tr>
                             <td><strong>LangChain Core</strong></td>
                             <td>langchain-core</td>
-                            <td>1.2.4</td>
-                            <td>Base abstractions & interfaces</td>
+                            <td>0.3.28</td>
+                            <td>Base abstractions & message types</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Vector Database</strong></td>
+                            <td>ChromaDB</td>
+                            <td>0.6.0</td>
+                            <td>Persistent vector storage for RAG</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Embedding Model</strong></td>
+                            <td>Sentence Transformers</td>
+                            <td>3.3.1</td>
+                            <td>Text → Vector conversion (384D)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Deep Learning</strong></td>
+                            <td>PyTorch</td>
+                            <td>2.5.1</td>
+                            <td>Neural network backend</td>
                         </tr>
                         <tr>
                             <td><strong>Mapping</strong></td>
                             <td>Folium</td>
-                            <td>0.20.0</td>
-                            <td>Interactive maps</td>
+                            <td>0.19.2</td>
+                            <td>Interactive maps with risk zones</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Visualization</strong></td>
+                            <td>Plotly</td>
+                            <td>5.24.1</td>
+                            <td>Interactive charts (Analytics tab)</td>
                         </tr>
                         <tr>
                             <td><strong>Data Processing</strong></td>
                             <td>Pandas</td>
-                            <td>2.3.3</td>
-                            <td>DataFrame operations</td>
+                            <td>2.2.3</td>
+                            <td>DataFrame operations & CSV handling</td>
                         </tr>
                         <tr>
                             <td><strong>Numerical Computing</strong></td>
                             <td>NumPy</td>
-                            <td>2.3.5</td>
-                            <td>Array operations</td>
+                            <td>2.2.1</td>
+                            <td>Array operations & calculations</td>
                         </tr>
                         <tr>
                             <td><strong>Geospatial</strong></td>
                             <td>Haversine</td>
                             <td>Custom</td>
-                            <td>Distance calculations</td>
+                            <td>Distance & progress calculations</td>
                         </tr>
                     </tbody>
                 </table>
@@ -455,6 +467,14 @@
                 <div class="metric-box">
                     <span class="value">100%</span>
                     <span class="label">Local Processing</span>
+                </div>
+                <div class="metric-box">
+                    <span class="value">4</span>
+                    <span class="label">Specialized Agents</span>
+                </div>
+                <div class="metric-box">
+                    <span class="value">3</span>
+                    <span class="label">LangChain Tools</span>
                 </div>
             </div>
             
@@ -647,51 +667,142 @@ Index: Automatic (ChromaDB handles internally)</div>
             
             <!-- AI & RAG System -->
             <div class="section">
-                <h2>🤖 AI & RAG System</h2>
+                <h2>🤖 AI & Multi-Agent System</h2>
                 
-                <h3>RAG Pipeline Architecture</h3>
+                <h3>LangGraph Multi-Agent Architecture</h3>
                 <div class="arch-diagram">┌────────────────────────────────────────────────────────────────┐
 │                    USER QUERY                                   │
-│            "What's the status of SHP-0293?"                     │
+│       "Where is SHP-0034?", "Quote for Shanghai to LA?"        │
 └────────────────────────────────────────────────────────────────┘
                             │
                             ▼
 ┌────────────────────────────────────────────────────────────────┐
-│              QUERY ANALYSIS & ROUTING                           │
-│  • Extract shipment ID (regex)                                  │
-│  • Determine query type (status, policy, general)               │
-│  • Route to appropriate handler                                 │
+│            LANGGRAPH SUPERVISOR (graph.py)                      │
+│  Keyword-based routing - NO LLM overhead                        │
+│  • tracker_keywords: ["shp-", "shipment", "where", "status"]   │
+│  • knowledge_keywords: ["policy", "rules", "customs", "why"]   │
+│  • sales_keywords: ["quote", "price", "cost", "rate"]          │
+│  • Route to appropriate agent node                             │
 └────────────────────────────────────────────────────────────────┘
                             │
-                   ┌────────┴────────┐
-                   │                 │
-                   ▼                 ▼
-┌─────────────────────────┐   ┌─────────────────────────┐
-│    RAG SEARCH PATH      │   │   CSV LOOKUP PATH       │
-│                         │   │                         │
-│ 1. Embed query (384D)   │   │ 1. Filter by ShipmentID │
-│ 2. Search ChromaDB      │   │ 2. Extract details      │
-│ 3. Get top-3 results    │   │ 3. Calculate metrics    │
-│ 4. Extract excerpts     │   │ 4. Format structured    │
-│                         │   │    response             │
-└─────────────────────────┘   └─────────────────────────┘
-                   │                 │
-                   └────────┬────────┘
+         ┌──────────────────┼──────────────────┬────────────────┐
+         │                  │                  │                │
+         ▼                  ▼                  ▼                ▼
+┌─────────────────┐ ┌─────────────────┐ ┌───────────────┐ ┌────────────┐
+│ TRACKER AGENT   │ │KNOWLEDGE AGENT  │ │  SALES AGENT  │ │GENERAL CHAT│
+│                 │ │                 │ │               │ │            │
+│ Tool:           │ │ Tool:           │ │ Tool:         │ │ No tools   │
+│ lookup_shipment │ │ consult_policy  │ │ calculate     │ │ Help text  │
+│ _status()       │ │ _documents()    │ │ _quote()      │ │            │
+│                 │ │                 │ │               │ │            │
+│ Queries CSV     │ │ Queries RAG     │ │ Queries rates │ │ Fallback   │
+│ Returns status, │ │ Returns policy  │ │ Returns quote │ │ responses  │
+│ location, ETA   │ │ excerpts        │ │ with carriers │ │            │
+└─────────────────┘ └─────────────────┘ └───────────────┘ └────────────┘
+         │                  │                  │                │
+         └──────────────────┼──────────────────┴────────────────┘
                             │
                             ▼
 ┌────────────────────────────────────────────────────────────────┐
-│              RESPONSE GENERATION                                │
-│  • Combine RAG results + CSV data                               │
-│  • Apply relevance filtering                                    │
-│  • Format markdown response                                     │
-│  • Include source citations                                     │
+│              STATE GRAPH RESPONSE AGGREGATION                   │
+│  • Format agent response                                        │
+│  • Add context and metadata                                     │
+│  • Return to conversation history                               │
 └────────────────────────────────────────────────────────────────┘
                             │
                             ▼
 ┌────────────────────────────────────────────────────────────────┐
-│                  DISPLAY TO USER                                │
-│  With customer details, status, timeline, risk analysis         │
+│             DISPLAY IN AI COPILOT TAB                           │
+│  Newest-first conversation with Q&A pairing                     │
 └────────────────────────────────────────────────────────────────┘</div>
+                
+                <h3>LangChain Tools (@tool decorated functions)</h3>
+                <div class="code-block">from langchain_core.tools import tool
+
+@tool
+def lookup_shipment_status(shipment_id: str) -> str:
+    """Look up real-time shipment tracking information.
+    
+    Args:
+        shipment_id: Unique shipment identifier (e.g. SHP-0001)
+    
+    Returns:
+        Formatted shipment status with location, ETA, carrier, etc.
+    """
+    # Query CSV data
+    # Return structured response
+    
+@tool
+def consult_policy_documents(question: str) -> str:
+    """Consult policy documents using RAG engine.
+    
+    Args:
+        question: Natural language policy question
+    
+    Returns:
+        Policy information with source citations
+    """
+    # Query ChromaDB RAG engine
+    # Return top-3 results with excerpts
+    
+@tool
+def calculate_quote(origin: str, destination: str, weight_kg: float) -> str:
+    """Generate shipping quote from rates database.
+    
+    Args:
+        origin: Origin city/country
+        destination: Destination city/country
+        weight_kg: Shipment weight in kilograms
+    
+    Returns:
+        Quote with carrier options and pricing
+    """
+    # Query rates.csv
+    # Calculate pricing for all matching routes
+    # Return formatted quote with multiple carriers</div>
+                
+                <h3>RAG Engine (Retrieval Augmented Generation)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Component</th>
+                            <th>Technology</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Vector Database</strong></td>
+                            <td>ChromaDB 0.6</td>
+                            <td>Persistent storage at data/chroma_db/</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Embedding Model</strong></td>
+                            <td>all-MiniLM-L6-v2</td>
+                            <td>384-dimensional sentence transformers</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Documents Indexed</strong></td>
+                            <td>20+ files</td>
+                            <td>15 emails + 5 SOPs</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Similarity Search</strong></td>
+                            <td>Cosine distance</td>
+                            <td>Top-k retrieval (k=3 default)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Query Time</strong></td>
+                            <td>~40ms</td>
+                            <td>On consumer CPU</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Integration</strong></td>
+                            <td>LangChain tool</td>
+                            <td>consult_policy_documents()</td>
+                        </tr>
+                    </tbody>
+                </table>
                 
                 <h3>Embedding Model Details</h3>
                 <table>
