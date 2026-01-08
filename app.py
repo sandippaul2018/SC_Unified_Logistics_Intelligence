@@ -127,6 +127,212 @@ def load_risks():
         return pd.DataFrame()
 
 
+# ===================================================================
+# DATA REFRESH & VALIDITY FUNCTIONS
+# ===================================================================
+
+def check_data_validity(shipments_df):
+    """
+    Check if the data is outdated based on ETA dates.
+    
+    Args:
+        shipments_df: Shipments dataframe
+    
+    Returns:
+        bool: True if data needs refresh, False otherwise
+    """
+    if shipments_df.empty:
+        return False
+    
+    # Check if any ETA_Current dates are in the past (more than 7 days old)
+    current_date = datetime.now()
+    
+    # Convert ETA_Current to datetime if not already
+    eta_dates = pd.to_datetime(shipments_df['ETA_Current'], errors='coerce')
+    
+    # Check if most shipments have past ETAs
+    past_etas = eta_dates < (current_date - timedelta(days=7))
+    
+    # If more than 30% of shipments have past ETAs, data needs refresh
+    if past_etas.sum() / len(shipments_df) > 0.3:
+        return True
+    
+    return False
+
+
+def refresh_all_data():
+    """
+    Refresh shipments, orders, and risks data to current dates.
+    This updates the CSV files and reloads the data.
+    
+    Returns:
+        tuple: (shipments_df, orders_df, risks_df, refresh_summary)
+    """
+    current_date = datetime.now()
+    refresh_summary = {
+        'timestamp': current_date,
+        'shipments_updated': 0,
+        'orders_updated': 0,
+        'risks_updated': 0,
+        'new_shipments_added': 0
+    }
+    
+    # ===== REFRESH SHIPMENTS =====
+    shipments_path = "data/synthetic/shipments.csv"
+    if os.path.exists(shipments_path):
+        shipments_df = pd.read_csv(shipments_path, dtype={'Risk_Factor_Log': str})
+        shipments_df['Risk_Factor_Log'] = shipments_df['Risk_Factor_Log'].fillna("None")
+        
+        # Convert date columns
+        date_columns = ['Start_Date', 'ETA_Original', 'ETA_Current']
+        for col in date_columns:
+            if col in shipments_df.columns:
+                shipments_df[col] = pd.to_datetime(shipments_df[col], errors='coerce')
+        
+        # Calculate the time delta needed to bring oldest shipment to ~14 days ago
+        oldest_start = shipments_df['Start_Date'].min()
+        time_shift = current_date - timedelta(days=14) - oldest_start
+        
+        # Update all date columns by the time shift
+        for col in date_columns:
+            if col in shipments_df.columns:
+                shipments_df[col] = shipments_df[col] + time_shift
+        
+        # Update shipment progress and status based on current date
+        for idx in shipments_df.index:
+            start_date = shipments_df.at[idx, 'Start_Date']
+            eta_original = shipments_df.at[idx, 'ETA_Original']
+            eta_current = shipments_df.at[idx, 'ETA_Current']
+            
+            # Calculate expected progress based on time elapsed
+            total_duration = (eta_original - start_date).total_seconds()
+            elapsed_time = (current_date - start_date).total_seconds()
+            
+            if total_duration > 0:
+                expected_progress = min(100, max(0, (elapsed_time / total_duration) * 100))
+                
+                # Add some variance to progress
+                actual_progress = expected_progress + np.random.uniform(-10, 10)
+                actual_progress = min(100, max(0, actual_progress))
+                
+                shipments_df.at[idx, 'Progress_Pct'] = round(actual_progress, 0)
+                
+                # Update status based on progress and ETA
+                if actual_progress >= 100 or current_date >= eta_current:
+                    if shipments_df.at[idx, 'Status'] not in ['Delayed', 'Rerouted']:
+                        shipments_df.at[idx, 'Status'] = 'Delivered'
+                elif shipments_df.at[idx, 'Status'] not in ['Delayed', 'Rerouted']:
+                    shipments_df.at[idx, 'Status'] = 'In-Transit'
+                
+                # Update current location based on progress
+                progress_ratio = actual_progress / 100.0
+                source_lat = shipments_df.at[idx, 'Source_Lat']
+                source_long = shipments_df.at[idx, 'Source_Long']
+                dest_lat = shipments_df.at[idx, 'Dest_Lat']
+                dest_long = shipments_df.at[idx, 'Dest_Long']
+                
+                shipments_df.at[idx, 'Current_Lat'] = source_lat + (dest_lat - source_lat) * progress_ratio
+                shipments_df.at[idx, 'Current_Long'] = source_long + (dest_long - source_long) * progress_ratio
+        
+        # Save updated shipments
+        shipments_df.to_csv(shipments_path, index=False)
+        refresh_summary['shipments_updated'] = len(shipments_df)
+    else:
+        shipments_df = pd.DataFrame()
+    
+    # ===== REFRESH ORDERS =====
+    orders_path = "data/synthetic/orders.csv"
+    if os.path.exists(orders_path):
+        orders_df = pd.read_csv(orders_path)
+        
+        if 'Order_Date' in orders_df.columns:
+            orders_df['Order_Date'] = pd.to_datetime(orders_df['Order_Date'], errors='coerce')
+            
+            # Calculate time shift for orders (should match shipments)
+            oldest_order = orders_df['Order_Date'].min()
+            time_shift_orders = current_date - timedelta(days=21) - oldest_order
+            
+            orders_df['Order_Date'] = orders_df['Order_Date'] + time_shift_orders
+            
+            # Save updated orders
+            orders_df.to_csv(orders_path, index=False)
+            refresh_summary['orders_updated'] = len(orders_df)
+    else:
+        orders_df = pd.DataFrame()
+    
+    # ===== ADD NEW IN-TRANSIT SHIPMENTS (to maintain volume) =====
+    # Count delivered shipments
+    delivered_count = len(shipments_df[shipments_df['Status'] == 'Delivered'])
+    
+    # If more than 20% are delivered, add new shipments
+    if delivered_count > len(shipments_df) * 0.2 and len(shipments_df) > 0:
+        new_shipments_count = min(50, int(delivered_count * 0.5))
+        
+        # Sample from existing shipments to create new ones
+        sample_shipments = shipments_df.sample(n=min(new_shipments_count, len(shipments_df)), replace=True)
+        
+        new_shipments = []
+        for idx, row in sample_shipments.iterrows():
+            new_ship = row.copy()
+            
+            # Generate new ShipmentID
+            max_id = shipments_df['ShipmentID'].str.extract(r'(\d+)$')[0].astype(int).max()
+            new_ship['ShipmentID'] = f"SHP-{max_id + len(new_shipments) + 1:04d}"
+            
+            # Set as new in-transit shipment
+            new_ship['Status'] = 'In-Transit'
+            new_ship['Progress_Pct'] = np.random.randint(5, 30)
+            new_ship['Risk_Zone'] = np.nan
+            new_ship['Risk_Factor_Log'] = 'None'
+            
+            # Set dates to be recent
+            start_date = current_date - timedelta(days=np.random.randint(1, 7))
+            new_ship['Start_Date'] = start_date
+            
+            # Calculate ETA based on transport mode
+            if new_ship['Transport_Mode'] == 'Air':
+                eta_days = np.random.randint(1, 5)
+            elif new_ship['Transport_Mode'] == 'Sea':
+                eta_days = np.random.randint(10, 20)
+            else:  # Road
+                eta_days = np.random.randint(1, 3)
+            
+            new_ship['ETA_Original'] = start_date + timedelta(days=eta_days)
+            new_ship['ETA_Current'] = new_ship['ETA_Original']
+            
+            # Update current location based on progress
+            progress_ratio = new_ship['Progress_Pct'] / 100.0
+            new_ship['Current_Lat'] = new_ship['Source_Lat'] + (new_ship['Dest_Lat'] - new_ship['Source_Lat']) * progress_ratio
+            new_ship['Current_Long'] = new_ship['Source_Long'] + (new_ship['Dest_Long'] - new_ship['Source_Long']) * progress_ratio
+            
+            new_shipments.append(new_ship)
+        
+        if new_shipments:
+            new_shipments_df = pd.DataFrame(new_shipments)
+            shipments_df = pd.concat([shipments_df, new_shipments_df], ignore_index=True)
+            shipments_df.to_csv(shipments_path, index=False)
+            refresh_summary['new_shipments_added'] = len(new_shipments)
+    
+    # Reload shipments with proper formatting
+    shipments_df = pd.read_csv(shipments_path, dtype={'Risk_Factor_Log': str})
+    shipments_df['Risk_Factor_Log'] = shipments_df['Risk_Factor_Log'].fillna("None")
+    shipments_df['Risk_Factor_Log'] = shipments_df['Risk_Factor_Log'].astype(str)
+    
+    for col in ['Start_Date', 'ETA_Original', 'ETA_Current']:
+        if col in shipments_df.columns:
+            shipments_df[col] = pd.to_datetime(shipments_df[col], errors='coerce')
+    
+    # Merge with orders to get customer names
+    if os.path.exists(orders_path):
+        orders_df = pd.read_csv(orders_path)
+        shipment_customers = orders_df.groupby('ShipmentID')['CustomerName'].first().reset_index()
+        shipments_df = shipments_df.merge(shipment_customers, on='ShipmentID', how='left')
+    
+    risks_df = load_risks()
+    
+    return shipments_df, orders_df, risks_df, refresh_summary
+
+
 # RAG engine is now handled by the multi-agent system (src.agents.graph)
 # No need for separate initialization - run_agent handles everything
 
@@ -470,6 +676,22 @@ def create_smart_map(shipments_df, risks_df, selected_shipment_id):
                     tooltip=f"✅ {ship['ShipmentID']} - SAFE",
                     icon=folium.Icon(color='green', icon='check-circle', prefix='fa')
                 ).add_to(m)
+                
+                # Add source marker
+                Marker(
+                    location=[ship['Source_Lat'], ship['Source_Long']],
+                    popup=folium.Popup(f"<b>📍 Origin:</b> {ship['Source']}<br><b>Shipment:</b> {ship['ShipmentID']}", max_width=200),
+                    tooltip=f"📍 {ship['Source']}",
+                    icon=folium.Icon(color='lightgreen', icon='play-circle', prefix='fa')
+                ).add_to(m)
+                
+                # Add destination marker
+                Marker(
+                    location=[ship['Dest_Lat'], ship['Dest_Long']],
+                    popup=folium.Popup(f"<b>🎯 Destination:</b> {ship['Destination']}<br><b>Shipment:</b> {ship['ShipmentID']}", max_width=200),
+                    tooltip=f"🎯 {ship['Destination']}",
+                    icon=folium.Icon(color='purple', icon='flag-checkered', prefix='fa')
+                ).add_to(m)
             else:
                 # Draw red polyline: Source -> Current -> Destination (original delayed route)
                 route_coords = [
@@ -507,6 +729,22 @@ def create_smart_map(shipments_df, risks_df, selected_shipment_id):
                     ),
                     tooltip=f"🚨 {ship['ShipmentID']}",
                     icon=folium.Icon(color='red', icon='exclamation-triangle', prefix='fa')
+                ).add_to(m)
+                
+                # Add source marker
+                Marker(
+                    location=[ship['Source_Lat'], ship['Source_Long']],
+                    popup=folium.Popup(f"<b>📍 Origin:</b> {ship['Source']}<br><b>Shipment:</b> {ship['ShipmentID']}", max_width=200),
+                    tooltip=f"📍 {ship['Source']}",
+                    icon=folium.Icon(color='lightgreen', icon='play-circle', prefix='fa')
+                ).add_to(m)
+                
+                # Add destination marker
+                Marker(
+                    location=[ship['Dest_Lat'], ship['Dest_Long']],
+                    popup=folium.Popup(f"<b>🎯 Destination:</b> {ship['Destination']}<br><b>Shipment:</b> {ship['ShipmentID']}", max_width=200),
+                    tooltip=f"🎯 {ship['Destination']}",
+                    icon=folium.Icon(color='purple', icon='flag-checkered', prefix='fa')
                 ).add_to(m)
     
     # SCENARIO B: Show specific selected shipment
@@ -720,6 +958,21 @@ def main():
         st.code("python src/utils/data_generator.py")
         return
     
+    # ===================================================================
+    # DATA VALIDITY CHECK - Show banner if data is outdated
+    # ===================================================================
+    
+    # Check data validity only once per session
+    if 'data_validity_checked' not in st.session_state:
+        st.session_state.data_validity_checked = True
+        needs_refresh = check_data_validity(shipments_df)
+        
+        if needs_refresh:
+            st.warning("""
+            ⚠️ **Data Update Available**: Your shipment data appears outdated. 
+            Many shipments have past ETAs. Click the **🔄 Refresh Data** button in the Map Dashboard tab to update all data to current dates.
+            """)
+    
     # Apply rerouted status to dataframe (in-memory update for this session)
     for shipment_id in st.session_state.rerouted_shipments:
         shipments_df.loc[shipments_df['ShipmentID'] == shipment_id, 'Status'] = 'Rerouted'
@@ -875,7 +1128,7 @@ def render_map_dashboard(shipments_df, risks_df):
     doc_col1, doc_col2 = st.sidebar.columns(2)
     
     with doc_col1:
-        if st.button("📋 Project\nDetails", key="project_btn", use_container_width=True, help="Open project overview"):
+        if st.button("📋 Project\nDetails", key="project_btn", width="stretch", help="Open project overview"):
             # Read and display HTML content
             with open(project_details_path, 'r', encoding='utf-8') as f:
                 html_content = f.read()
@@ -890,7 +1143,7 @@ def render_map_dashboard(shipments_df, risks_df):
             st.components.v1.html(js_code, height=0)
     
     with doc_col2:
-        if st.button("⚙️ Technical\nDetails", key="tech_btn", use_container_width=True, help="Open technical architecture"):
+        if st.button("⚙️ Technical\nDetails", key="tech_btn", width="stretch", help="Open technical architecture"):
             # Read and display HTML content
             with open(technical_details_path, 'r', encoding='utf-8') as f:
                 html_content = f.read()
@@ -915,12 +1168,26 @@ def render_map_dashboard(shipments_df, risks_df):
     # Build selector options
     selector_options = ["Show Only Risks (Default)"] + filtered_df['ShipmentID'].tolist()
     
+    # Check if shipment was selected from grid
+    if 'selected_shipment_from_grid' in st.session_state and st.session_state.selected_shipment_from_grid:
+        # Find index of selected shipment
+        if st.session_state.selected_shipment_from_grid in selector_options:
+            default_index = selector_options.index(st.session_state.selected_shipment_from_grid)
+            st.session_state.selected_shipment_from_grid = None  # Reset after use
+        else:
+            default_index = 0
+    else:
+        default_index = 0
+    
     selected_shipment = st.selectbox(
         "Select view mode:",
         options=selector_options,
-        index=0,
+        index=default_index,
         help="Choose 'Show Only Risks' to see all delayed shipments, or select a specific shipment ID"
     )
+    
+    # Store current selection in session state
+    st.session_state.current_selected_shipment = selected_shipment
     
     st.divider()
     
@@ -1006,12 +1273,28 @@ def render_map_dashboard(shipments_df, risks_df):
     
     # Create and display map
     control_map = create_smart_map(filtered_df, risks_df, selected_shipment)
-    st_folium(
+    
+    # Capture map clicks to enable shipment selection
+    map_data = st_folium(
         control_map,
         width=None,
         height=550,
-        returned_objects=[]
+        returned_objects=["last_object_clicked"]
     )
+    
+    # Handle map clicks - select shipment if marker was clicked
+    if map_data and map_data.get("last_object_clicked"):
+        clicked_tooltip = map_data["last_object_clicked"].get("tooltip", "")
+        # Extract shipment ID from tooltip (format: "🚨 SHP-XXX" or "✅ SHP-XXX - SAFE")
+        import re
+        match = re.search(r'SHP-[A-Z0-9\-]+', str(clicked_tooltip))
+        if match:
+            clicked_shipment_id = match.group(0)
+            # Only change if it's a different shipment and it exists in filtered data
+            if clicked_shipment_id != selected_shipment and clicked_shipment_id in filtered_df['ShipmentID'].values:
+                st.session_state.selected_shipment_from_grid = clicked_shipment_id
+                st.session_state.show_ai_reroute = True  # Show AI recommendations
+                st.rerun()
     
     st.divider()
     
@@ -1027,7 +1310,14 @@ def render_map_dashboard(shipments_df, risks_df):
         is_at_risk = ship_data['Status'] == 'Delayed' or pd.notna(ship_data['Risk_Zone'])
         
         if is_at_risk:
-            st.subheader("🤖 AI Recommendation Engine")
+            # Highlight section when accessed from grid
+            if st.session_state.get('show_ai_reroute', False):
+                st.markdown("---")
+                st.markdown("### 🎯 **AI Recommendation Engine** (Activated from Grid)")
+                st.markdown("*This shipment requires attention. Review AI-powered reroute options below.*")
+                st.session_state.show_ai_reroute = False  # Reset flag
+            else:
+                st.subheader("🤖 AI Recommendation Engine")
             
             col1, col2 = st.columns([2, 1])
             
@@ -1394,13 +1684,168 @@ def render_map_dashboard(shipments_df, risks_df):
         else:
             return [''] * len(row)
     
-    styled_df = filtered_df[display_columns].style.apply(highlight_status, axis=1)
+    # Add interactive navigation column
+    st.markdown("**📋 Shipment Grid** (Click 'View on Map' to navigate to specific shipment)")
     
-    st.dataframe(
-        styled_df,
-        width='stretch',
-        height=400
-    )
+    # Add view toggle
+    view_col1, view_col2 = st.columns([3, 1])
+    with view_col2:
+        view_mode = st.radio("View Mode:", ["Table", "Detailed"], horizontal=True, label_visibility="collapsed")
+    
+    if view_mode == "Table":
+        # Show compact table view
+        display_cols = ['ShipmentID', 'CustomerName', 'Status', 'Carrier', 
+                       'Source', 'Destination', 'Transport_Mode', 
+                       'Weight_Kg', 'CO2_Emissions_Kg']
+        
+        # Apply color coding based on status
+        def color_status(val):
+            if val == 'Delayed':
+                return 'background-color: #ffcccc'
+            elif val == 'Delivered':
+                return 'background-color: #ccffcc'
+            elif val == 'Rerouted':
+                return 'background-color: #ccffff'
+            return ''
+        
+        styled_df = filtered_df[display_cols].style.applymap(
+            color_status, subset=['Status']
+        )
+        st.dataframe(styled_df, use_container_width=True, height=400)
+        
+        # Quick Actions section - Show RISK shipments with pagination
+        st.subheader("⚡ Quick Actions - Risk Shipments")
+        
+        # Filter for risk shipments (Status = 'Delayed' or Risk_Factor_Log != 'None')
+        risk_df = filtered_df[
+            (filtered_df['Status'] == 'Delayed') | 
+            ((filtered_df['Risk_Factor_Log'] != 'None') & (filtered_df['Risk_Factor_Log'] != 'nan'))
+        ]
+        
+        if len(risk_df) > 0:
+            st.markdown(f"*Showing {len(risk_df)} risk shipment(s) based on current filters*")
+            
+            # Pagination for Quick Actions - ONE ROW of 5 items
+            items_per_page = 5
+            total_pages = (len(risk_df) - 1) // items_per_page + 1
+            
+            # Initialize Quick Actions page in session state
+            if 'quick_actions_page' not in st.session_state:
+                st.session_state.quick_actions_page = 1
+            
+            # Pagination controls
+            col1, col2, col3 = st.columns([1, 2, 1])
+            with col1:
+                if st.button("◀ Previous", key="qa_prev", disabled=(st.session_state.quick_actions_page == 1)):
+                    st.session_state.quick_actions_page -= 1
+                    st.rerun()
+            with col2:
+                st.markdown(f"<center>Page {st.session_state.quick_actions_page} of {total_pages}</center>", unsafe_allow_html=True)
+            with col3:
+                if st.button("Next ▶", key="qa_next", disabled=(st.session_state.quick_actions_page == total_pages)):
+                    st.session_state.quick_actions_page += 1
+                    st.rerun()
+            
+            # Calculate start and end indices for current page
+            start_idx = (st.session_state.quick_actions_page - 1) * items_per_page
+            end_idx = min(start_idx + items_per_page, len(risk_df))
+            page_risk_df = risk_df.iloc[start_idx:end_idx]
+            
+            # Display risk shipments in ONE ROW of 5
+            action_cols = st.columns(5)
+            for idx, (i, row) in enumerate(page_risk_df.iterrows()):
+                with action_cols[idx]:
+                    if st.button(f"{row['ShipmentID']}\n{row['Status']}", 
+                               key=f"action_{row['ShipmentID']}_{start_idx + idx}",
+                               type="primary" if row['Status'] == 'Delayed' else "secondary",
+                               use_container_width=True,
+                               help=f"Risk: {row['Risk_Factor_Log']}"):
+                        st.session_state['selected_shipment_from_grid'] = row['ShipmentID']
+                        st.session_state['show_ai_reroute'] = True
+                        st.rerun()
+        else:
+            st.info("✅ No risk shipments found based on current filters.")
+    else:
+        # Display detailed expander view with PAGINATION
+        st.markdown(f"**Total Shipments:** {len(filtered_df)}")
+        
+        # Pagination settings
+        items_per_page = 20
+        total_pages = (len(filtered_df) - 1) // items_per_page + 1
+        
+        # Initialize page number in session state
+        if 'shipment_grid_page' not in st.session_state:
+            st.session_state.shipment_grid_page = 1
+        
+        # Pagination controls
+        page_col1, page_col2, page_col3 = st.columns([1, 2, 1])
+        
+        with page_col1:
+            if st.button("⬅️ Previous", disabled=(st.session_state.shipment_grid_page <= 1)):
+                st.session_state.shipment_grid_page -= 1
+                st.rerun()
+        
+        with page_col2:
+            st.markdown(f"<div style='text-align: center; padding: 5px;'><b>Page {st.session_state.shipment_grid_page} of {total_pages}</b></div>", unsafe_allow_html=True)
+        
+        with page_col3:
+            if st.button("Next ➡️", disabled=(st.session_state.shipment_grid_page >= total_pages)):
+                st.session_state.shipment_grid_page += 1
+                st.rerun()
+        
+        st.divider()
+        
+        # Calculate start and end indices for current page
+        start_idx = (st.session_state.shipment_grid_page - 1) * items_per_page
+        end_idx = min(start_idx + items_per_page, len(filtered_df))
+        
+        # Display shipments for current page
+        page_df = filtered_df.iloc[start_idx:end_idx]
+        
+        for idx, row in page_df.iterrows():
+            with st.expander(f"{row['ShipmentID']} - {row['Status']} ({row['Source']} → {row['Destination']})", expanded=False):
+                col1, col2, col3 = st.columns([2, 2, 1])
+                
+                with col1:
+                    st.write(f"**Carrier:** {row['Carrier']}")
+                    st.write(f"**Progress:** {row['Progress_Pct']}%")
+                    st.write(f"**Transport:** {row.get('Transport_Mode', 'N/A')}")
+                
+                with col2:
+                    st.write(f"**ETA Original:** {row['ETA_Original']}")
+                    st.write(f"**ETA Current:** {row['ETA_Current']}")
+                    if row['Status'] == 'Delayed':
+                        st.write(f"**⚠️ Risk:** {row.get('Risk_Factor_Log', 'N/A')}")
+                
+                with col3:
+                    if st.button("🗺️ View on Map", key=f"view_map_{row['ShipmentID']}", width="stretch"):
+                        st.session_state.selected_shipment_from_grid = row['ShipmentID']
+                        # Scroll to top by setting flag
+                        st.rerun()
+                    
+                    # Show AI Reroute button for delayed shipments
+                    if row['Status'] == 'Delayed' and row['ShipmentID'] not in st.session_state.rerouted_shipments:
+                        if st.button("🤖 AI Reroute", key=f"ai_reroute_{row['ShipmentID']}", width="stretch", type="primary"):
+                            st.session_state.selected_shipment_from_grid = row['ShipmentID']
+                            st.session_state.show_ai_reroute = True
+                            st.rerun()
+        
+        # Bottom pagination controls
+        st.divider()
+        page_col1_b, page_col2_b, page_col3_b = st.columns([1, 2, 1])
+        
+        with page_col1_b:
+            if st.button("⬅️ Prev", key="prev_bottom", disabled=(st.session_state.shipment_grid_page <= 1)):
+                st.session_state.shipment_grid_page -= 1
+                st.rerun()
+        
+        with page_col2_b:
+            st.markdown(f"<div style='text-align: center; padding: 5px;'><b>Showing {start_idx + 1}-{end_idx} of {len(filtered_df)}</b></div>", unsafe_allow_html=True)
+        
+        with page_col3_b:
+            if st.button("Nxt ➡️", key="next_bottom", disabled=(st.session_state.shipment_grid_page >= total_pages)):
+                st.session_state.shipment_grid_page += 1
+                st.rerun()
     
     # ETA Delay Summary
     st.markdown("**⏰ ETA Delay Summary:**")
@@ -1426,17 +1871,45 @@ def render_map_dashboard(shipments_df, risks_df):
     
     st.divider()
     
-    # Download button
-    csv = filtered_df[display_columns].to_csv(index=False).encode('utf-8')
+    # Download and Refresh buttons in columns
+    col_download, col_refresh = st.columns([1, 1])
     
-    # Create filename with selected filters
-    status_str = '_'.join(selected_statuses) if selected_statuses else 'All'
-    st.download_button(
-        label="📥 Download as CSV",
-        data=csv,
-        file_name=f"logistics_data_{selected_customer}_{status_str}_{st.session_state.simulation_date.strftime('%Y%m%d')}.csv",
-        mime="text/csv"
-    )
+    with col_download:
+        csv = filtered_df[display_columns].to_csv(index=False).encode('utf-8')
+        
+        # Create filename with selected filters
+        status_str = '_'.join(selected_statuses) if selected_statuses else 'All'
+        st.download_button(
+            label="📥 Download as CSV",
+            data=csv,
+            file_name=f"logistics_data_{selected_customer}_{status_str}_{st.session_state.simulation_date.strftime('%Y%m%d')}.csv",
+            mime="text/csv"
+        )
+    
+    with col_refresh:
+        if st.button("🔄 Refresh Data", help="Update all data to current dates and add new shipments", width="stretch"):
+            with st.spinner("Refreshing data... This may take a few seconds."):
+                # Refresh all data
+                new_shipments_df, new_orders_df, new_risks_df, summary = refresh_all_data()
+                
+                # Update session state
+                st.session_state.shipments_data = new_shipments_df
+                
+                # Clear cache to reload fresh data
+                st.cache_data.clear()
+                
+                # Show success message
+                st.success(f"""
+                ✅ **Data Refreshed Successfully!**
+                
+                - 📦 Shipments updated: {summary['shipments_updated']}
+                - 📝 Orders updated: {summary['orders_updated']}
+                - 🆕 New shipments added: {summary['new_shipments_added']}
+                - 🕒 Timestamp: {summary['timestamp'].strftime('%Y-%m-%d %H:%M:%S')}
+                """)
+                
+                # Rerun to show updated data
+                st.rerun()
 
 
 def extract_shipment_id(query: str) -> str:

@@ -33,6 +33,7 @@ The Unified Logistics Intelligence Platform is an AI-powered supply chain contro
 - **Multi-Agent AI System** - LangGraph orchestration with 4 specialized agents
 - **AI-Powered Copilot** - Natural language query interface with tool integration
 - **Risk Detection & Alerts** - Automated risk zone monitoring with smart defaults
+- **Quick Actions Dashboard** - Paginated risk shipment viewer (5 per page) with filter-based display
 - **Intelligent Rerouting** - AI-recommended alternative routes with green logistics
 - **Document Intelligence** - Semantic search over emails and SOPs (RAG)
 - **Time-based Simulation** - Digital twin with chaos monkey and ETA recalculation
@@ -707,15 +708,44 @@ Circle(
 - "What should we do during a port strike?"
 - "Generate email for customs hold delay"
 
-#### 3. Data Table
+#### 3. Shipment Data Grid
 
 **Features:**
-- Sortable columns
+- Sortable table view with color-coded status
 - Customer filter
 - Status filter
+- Transport mode filter
+- **Quick Actions Dashboard**:
+  - Paginated display (5 risk shipments per page)
+  - Previous/Next navigation
+  - Filter-based: Shows only Delayed or Risk_Factor_Log shipments
+  - One-click navigation to map + AI recommendations
+  - Hover tooltips showing risk details
 - CSV download
+- Pagination (20 items per page for Detailed view)
 - Calculated metrics (delay hours)
 - Risk factor highlighting
+
+**Quick Actions Technical Details:**
+```python
+# Filter for risk shipments
+risk_df = filtered_df[
+    (filtered_df['Status'] == 'Delayed') | 
+    ((filtered_df['Risk_Factor_Log'] != 'None') & 
+     (filtered_df['Risk_Factor_Log'] != 'nan'))
+]
+
+# Pagination (5 per page, single row)
+items_per_page = 5
+total_pages = (len(risk_df) - 1) // items_per_page + 1
+
+# Session state tracking
+st.session_state.quick_actions_page = current_page
+
+# On button click -> Navigate to map + AI Reroute
+st.session_state['selected_shipment_from_grid'] = shipment_id
+st.session_state['show_ai_reroute'] = True
+```
 
 ---
 
