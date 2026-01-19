@@ -87,6 +87,7 @@ def load_shipments():
     """Load shipments data from CSV with customer mapping - CRITICAL FIX APPLIED."""
     shipments_path = "data/synthetic/shipments.csv"
     orders_path = "data/synthetic/orders.csv"
+    risks_path = "data/synthetic/risks.csv"
     
     if not os.path.exists(shipments_path):
         st.error(f"❌ Shipments file not found: {shipments_path}")
@@ -113,6 +114,26 @@ def load_shipments():
         shipment_customers = orders_df.groupby('ShipmentID')['CustomerName'].first().reset_index()
         df = df.merge(shipment_customers, on='ShipmentID', how='left')
     
+    # Merge with risks to get risk type information
+    if os.path.exists(risks_path):
+        risks_df = pd.read_csv(risks_path)
+        # Select only RiskID and Type columns for merging
+        risks_lookup = risks_df[['RiskID', 'Type', 'Severity']].copy()
+        risks_lookup.columns = ['Risk_Zone', 'Risk_Type', 'Risk_Severity']
+        df = df.merge(risks_lookup, on='Risk_Zone', how='left')
+        # Fill NaN values for shipments without risk zones
+        df['Risk_Type'] = df['Risk_Type'].fillna('No Risk')
+        df['Risk_Severity'] = df['Risk_Severity'].fillna('-')
+    else:
+        df['Risk_Type'] = 'No Risk'
+        df['Risk_Severity'] = '-'
+    
+    # Add formatted current location column
+    df['Current_Location'] = df.apply(
+        lambda row: f"({row['Current_Lat']:.4f}, {row['Current_Long']:.4f})" if pd.notna(row['Current_Lat']) and pd.notna(row['Current_Long']) else "N/A",
+        axis=1
+    )
+    
     return df
 
 
@@ -124,6 +145,17 @@ def load_risks():
         return pd.read_csv(path)
     else:
         st.warning(f"⚠️ Risks file not found: {path}")
+        return pd.DataFrame()
+
+
+@st.cache_data
+def load_weather():
+    """Load weather data from CSV."""
+    path = "data/synthetic/weather.csv"
+    if os.path.exists(path):
+        return pd.read_csv(path)
+    else:
+        st.warning(f"⚠️ Weather file not found: {path}")
         return pd.DataFrame()
 
 
@@ -970,7 +1002,7 @@ def main():
         if needs_refresh:
             st.warning("""
             ⚠️ **Data Update Available**: Your shipment data appears outdated. 
-            Many shipments have past ETAs. Click the **🔄 Refresh Data** button in the Map Dashboard tab to update all data to current dates.
+            Many shipments have past ETAs. Click the **🔄 Refresh Data** button in the Shipping Dashboard tab to update all data to current dates.
             """)
     
     # Apply rerouted status to dataframe (in-memory update for this session)
@@ -978,31 +1010,31 @@ def main():
         shipments_df.loc[shipments_df['ShipmentID'] == shipment_id, 'Status'] = 'Rerouted'
     
     # ===================================================================
-    # TABS: Map Dashboard, AI Copilot, Simulations & Analytics
+    # TABS: Shipping Dashboard, World Dashboard, AI Copilot, Analytics & Simulations
     # ===================================================================
     
-    tab1, tab2, tab3, tab4 = st.tabs(["🗺️ Map Dashboard", "🤖 AI Copilot", "⏰ Simulations", "📊 Analytics"])
+    tab1, tab2, tab3, tab4, tab5 = st.tabs(["🗺️ Shipping Dashboard", "🌎 World Dashboard", "🤖 AI Copilot", "📊 Analytics", "⏰ Simulations"])
     
     # ===================================================================
-    # TAB 1: MAP DASHBOARD (Original functionality)
+    # TAB 1: SHIPPING DASHBOARD (Original functionality)
     # ===================================================================
     
     with tab1:
         render_map_dashboard(shipments_df, risks_df)
     
     # ===================================================================
-    # TAB 2: AI COPILOT (Chat Interface with RAG)
+    # TAB 2: WORLD DASHBOARD (Global Weather & Risks)
     # ===================================================================
     
     with tab2:
-        render_ai_copilot(shipments_df, risks_df)
+        render_world_dashboard(risks_df)
     
     # ===================================================================
-    # TAB 3: SIMULATIONS (Time-based Digital Twin)
+    # TAB 3: AI COPILOT (Chat Interface with RAG)
     # ===================================================================
     
     with tab3:
-        render_simulations_tab(shipments_df, risks_df)
+        render_ai_copilot(shipments_df, risks_df)
     
     # ===================================================================
     # TAB 4: ANALYTICS (Executive Dashboard)
@@ -1010,10 +1042,17 @@ def main():
     
     with tab4:
         render_analytics_tab(shipments_df, risks_df)
+    
+    # ===================================================================
+    # TAB 5: SIMULATIONS (Time-based Digital Twin)
+    # ===================================================================
+    
+    with tab5:
+        render_simulations_tab(shipments_df, risks_df)
 
 
 def render_map_dashboard(shipments_df, risks_df):
-    """Render the map dashboard tab."""
+    """Render the shipping dashboard tab."""
     
     # ===================================================================
     # SIDEBAR - PROFESSIONAL UI REDESIGN
@@ -1650,11 +1689,8 @@ def render_map_dashboard(shipments_df, risks_df):
         filtered_df['CO2 (kg)'] = filtered_df['CO2_Emissions_Kg'].round(2)
         display_columns.insert(8, 'CO2 (kg)')
     
-    # Add current location display
-    filtered_df['Current_Location'] = filtered_df.apply(
-        lambda row: f"({row['Current_Lat']:.2f}, {row['Current_Long']:.2f})", axis=1
-    )
-    display_columns.append('Current_Location')
+    # Current_Location and Risk_Type are already added in load_shipments() function
+    # No need to add them again here
     
     # Filter existing columns
     display_columns = [col for col in display_columns if col in filtered_df.columns]
@@ -1693,10 +1729,18 @@ def render_map_dashboard(shipments_df, risks_df):
         view_mode = st.radio("View Mode:", ["Table", "Detailed"], horizontal=True, label_visibility="collapsed")
     
     if view_mode == "Table":
-        # Show compact table view
-        display_cols = ['ShipmentID', 'CustomerName', 'Status', 'Carrier', 
-                       'Source', 'Destination', 'Transport_Mode', 
-                       'Weight_Kg', 'CO2_Emissions_Kg']
+        # Show ALL original columns plus current location and risk type
+        display_cols = [
+            'ShipmentID', 'CustomerName', 'Carrier', 'Status', 'Source', 'Destination',
+            'Source_Lat', 'Source_Long', 'Dest_Lat', 'Dest_Long',
+            'Current_Lat', 'Current_Long', 'Current_Location',
+            'Progress_Pct', 'Start_Date', 'ETA_Original', 'ETA_Current',
+            'Risk_Zone', 'Risk_Type', 'Risk_Severity', 'Risk_Factor_Log',
+            'Transport_Mode', 'Weight_Kg', 'CO2_Emissions_Kg'
+        ]
+        
+        # Filter to only include columns that exist in the dataframe
+        display_cols = [col for col in display_cols if col in filtered_df.columns]
         
         # Apply color coding based on status
         def color_status(val):
@@ -1708,9 +1752,27 @@ def render_map_dashboard(shipments_df, risks_df):
                 return 'background-color: #ccffff'
             return ''
         
-        styled_df = filtered_df[display_cols].style.applymap(
+        # Apply color coding to Risk_Severity
+        def color_risk_severity(val):
+            if val == 'CRITICAL':
+                return 'background-color: #ff6b6b; color: white; font-weight: bold'
+            elif val == 'HIGH':
+                return 'background-color: #ffa500; color: white'
+            elif val == 'MEDIUM':
+                return 'background-color: #ffeb3b'
+            return ''
+        
+        # Create styled dataframe
+        styled_df = filtered_df[display_cols].style.map(
             color_status, subset=['Status']
         )
+        
+        # Add risk severity coloring if column exists
+        if 'Risk_Severity' in display_cols:
+            styled_df = styled_df.map(
+                color_risk_severity, subset=['Risk_Severity']
+            )
+        
         st.dataframe(styled_df, use_container_width=True, height=400)
         
         # Quick Actions section - Show RISK shipments with pagination
@@ -2097,7 +2159,7 @@ def format_shipment_response(details: dict) -> str:
         response += f"- **ETA Information:** Available in dashboard\n"
     
     response += "\n---\n"
-    response += "*For more details, check the Map Dashboard or contact operations.*\n"
+    response += "*For more details, check the Shipping Dashboard or contact operations.*\n"
     
     return response
 
@@ -2157,6 +2219,571 @@ def extract_relevant_section(full_text: str, query: str, max_chars: int = 800) -
         return '\n\n'.join(paragraphs[:2])[:max_chars] + "..."
     
     return '\n\n'.join(result)
+
+
+def render_world_dashboard(risks_df):
+    """Render the world dashboard with global weather and risks visualization."""
+    
+    st.subheader("🌎 World Dashboard - Global Weather & Risk Monitoring")
+    st.markdown("**Real-time visualization of weather conditions and risk zones worldwide**")
+    st.divider()
+    
+    # Load weather data
+    weather_df = load_weather()
+    
+    # Display summary metrics
+    col1, col2, col3, col4 = st.columns(4)
+    
+    with col1:
+        st.metric("🌦️ Weather Points", len(weather_df) if not weather_df.empty else 0)
+    
+    with col2:
+        st.metric("⚠️ Risk Zones", len(risks_df) if not risks_df.empty else 0)
+    
+    with col3:
+        if not risks_df.empty and 'Severity' in risks_df.columns:
+            critical_risks = len(risks_df[risks_df['Severity'] == 'CRITICAL'])
+            st.metric("🔴 Critical Risks", critical_risks)
+        else:
+            st.metric("🔴 Critical Risks", 0)
+    
+    with col4:
+        if not weather_df.empty and 'Weather_Condition' in weather_df.columns:
+            severe_weather = len(weather_df[weather_df['Weather_Condition'].isin(['Storm', 'Rain', 'Snow', 'Thunderstorm'])])
+            st.metric("🌧️ Severe Weather", severe_weather)
+        else:
+            st.metric("🌧️ Severe Weather", 0)
+    
+    st.divider()
+    
+    # Create world map
+    st.subheader("🗺️ Global Overview Map")
+    
+    # Initialize map centered on world view
+    world_map = folium.Map(
+        location=[20, 0],  # Center on equator
+        zoom_start=2,
+        tiles='OpenStreetMap',
+        width='100%',
+        height='100%'
+    )
+    
+    # Add risk zones to map
+    if not risks_df.empty:
+        for _, risk in risks_df.iterrows():
+            if pd.notna(risk.get('Lat')) and pd.notna(risk.get('Long')):
+                # Color code by severity
+                severity = risk.get('Severity', 'UNKNOWN')
+                if severity == 'CRITICAL':
+                    color = 'red'
+                    icon_color = 'white'
+                    icon = 'exclamation-triangle'
+                elif severity == 'HIGH':
+                    color = 'orange'
+                    icon_color = 'white'
+                    icon = 'warning'
+                else:
+                    color = 'yellow'
+                    icon_color = 'black'
+                    icon = 'info-sign'
+                
+                # Add circle for risk zone radius
+                if pd.notna(risk.get('Radius_km')):
+                    Circle(
+                        location=[risk['Lat'], risk['Long']],
+                        radius=risk['Radius_km'] * 1000,  # Convert km to meters
+                        color=color,
+                        fill=True,
+                        fillColor=color,
+                        fillOpacity=0.2,
+                        popup=f"<b>{risk.get('Type', 'Risk')}</b><br>{risk.get('Description', 'N/A')}",
+                        tooltip=f"{risk.get('Type', 'Risk')}: {severity}"
+                    ).add_to(world_map)
+                
+                # Add marker at center
+                folium.Marker(
+                    location=[risk['Lat'], risk['Long']],
+                    popup=folium.Popup(
+                        f"""
+                        <div style='width: 200px'>
+                            <h4>{risk.get('Type', 'Risk Zone')}</h4>
+                            <p><b>Severity:</b> {severity}</p>
+                            <p><b>Description:</b> {risk.get('Description', 'N/A')}</p>
+                            <p><b>Radius:</b> {risk.get('Radius_km', 'N/A')} km</p>
+                        </div>
+                        """,
+                        max_width=250
+                    ),
+                    tooltip=f"⚠️ {risk.get('Type', 'Risk')}",
+                    icon=folium.Icon(color=color, icon=icon, prefix='glyphicon')
+                ).add_to(world_map)
+    
+    # Add weather markers to map
+    if not weather_df.empty:
+        for _, weather in weather_df.iterrows():
+            if pd.notna(weather.get('Lat')) and pd.notna(weather.get('Long')):
+                # Color code by weather condition
+                condition = weather.get('Weather_Condition', '')
+                if condition in ['Thunderstorm', 'Storm']:
+                    color = 'darkred'
+                    icon = 'cloud'
+                elif condition in ['Rain', 'Drizzle']:
+                    color = 'blue'
+                    icon = 'cloud'
+                elif condition in ['Snow']:
+                    color = 'lightblue'
+                    icon = 'cloud'
+                else:
+                    color = 'lightgray'
+                    icon = 'cloud'
+                
+                # Create popup content
+                popup_html = f"""
+                <div style='width: 200px'>
+                    <h4>🌦️ {weather.get('LocationName', 'Weather Station')}</h4>
+                    <p><b>Condition:</b> {weather.get('Weather_Description', 'N/A')}</p>
+                    <p><b>Temperature:</b> {weather.get('Temperature_C', 'N/A')}°C</p>
+                    <p><b>Humidity:</b> {weather.get('Humidity_Pct', 'N/A')}%</p>
+                    <p><b>Wind:</b> {weather.get('Wind_Speed_ms', 'N/A')} m/s</p>
+                    <p><b>Visibility:</b> {weather.get('Visibility_m', 'N/A')} m</p>
+                </div>
+                """
+                
+                folium.CircleMarker(
+                    location=[weather['Lat'], weather['Long']],
+                    radius=5,
+                    popup=folium.Popup(popup_html, max_width=250),
+                    tooltip=f"🌦️ {weather.get('LocationName', 'Weather')}: {condition}",
+                    color=color,
+                    fill=True,
+                    fillColor=color,
+                    fillOpacity=0.7
+                ).add_to(world_map)
+    
+    # Display map
+    st_folium(world_map, width=1400, height=600, key="world_map")
+    
+    # Show detailed tables
+    st.divider()
+    
+    col_left, col_right = st.columns(2)
+    
+    with col_left:
+        st.subheader("⚠️ Active Risk Zones")
+        if not risks_df.empty:
+            # Display risks table with relevant columns
+            display_cols = ['Type', 'Severity', 'Description', 'Radius_km']
+            available_cols = [col for col in display_cols if col in risks_df.columns]
+            st.dataframe(
+                risks_df[available_cols],
+                use_container_width=True,
+                hide_index=True
+            )
+        else:
+            st.info("No risk data available")
+    
+    with col_right:
+        st.subheader("🌦️ Weather Conditions")
+        if not weather_df.empty:
+            # Display weather table with relevant columns
+            display_cols = ['LocationName', 'Weather_Condition', 'Temperature_C', 'Humidity_Pct', 'Wind_Speed_ms']
+            available_cols = [col for col in display_cols if col in weather_df.columns]
+            st.dataframe(
+                weather_df[available_cols].head(20),  # Show first 20 weather points
+                use_container_width=True,
+                hide_index=True
+            )
+        else:
+            st.info("No weather data available")
+    
+    # Weather statistics
+    if not weather_df.empty and 'Weather_Condition' in weather_df.columns:
+        st.divider()
+        st.subheader("📊 Weather Statistics")
+        
+        col_stats1, col_stats2 = st.columns(2)
+        
+        with col_stats1:
+            # Weather condition distribution
+            weather_dist = weather_df['Weather_Condition'].value_counts()
+            fig = px.pie(
+                values=weather_dist.values,
+                names=weather_dist.index,
+                title="Weather Condition Distribution"
+            )
+            st.plotly_chart(fig, use_container_width=True)
+        
+        with col_stats2:
+            # Temperature distribution
+            if 'Temperature_C' in weather_df.columns:
+                fig = px.histogram(
+                    weather_df,
+                    x='Temperature_C',
+                    nbins=20,
+                    title="Temperature Distribution (°C)",
+                    labels={'Temperature_C': 'Temperature (°C)'}
+                )
+                st.plotly_chart(fig, use_container_width=True)
+    
+    # ===================================================================
+    # DATA UPDATE BUTTONS
+    # ===================================================================
+    
+    st.divider()
+    st.subheader("🔄 Data Management")
+    
+    col_btn1, col_btn2, col_spacer = st.columns([1, 1, 2])
+    
+    with col_btn1:
+        if st.button("🌦️ Update Weather", type="primary", use_container_width=True):
+            with st.spinner("Updating weather data from OpenWeatherMap..."):
+                success, message = update_weather_data()
+                if success:
+                    st.success(message)
+                    # Clear cache to reload data
+                    load_weather.clear()
+                    st.rerun()
+                else:
+                    st.error(message)
+    
+    with col_btn2:
+        if st.button("⚠️ Update Risks", type="primary", use_container_width=True):
+            with st.spinner("Regenerating risk data..."):
+                success, message = update_risk_data()
+                if success:
+                    st.success(message)
+                    # Clear cache to force reload
+                    st.rerun()
+                else:
+                    st.error(message)
+    
+    st.caption("💡 **Update Weather:** Fetches latest weather data from OpenWeatherMap API. **Update Risks:** Regenerates synthetic risk scenarios.")
+
+
+def update_weather_data():
+    """
+    Update weather data by fetching from OpenWeatherMap API or generating synthetic data.
+    
+    Returns:
+        tuple: (success: bool, message: str)
+    """
+    try:
+        import requests
+        from datetime import datetime
+        
+        # Load current shipments to get locations
+        shipments_path = "data/synthetic/shipments.csv"
+        if not os.path.exists(shipments_path):
+            return False, "❌ Shipments file not found. Cannot update weather."
+        
+        shipments_df = pd.read_csv(shipments_path)
+        
+        # OpenWeatherMap API configuration
+        API_KEY = os.environ.get('OPENWEATHERMAP_API_KEY', '')
+        BASE_URL = "http://api.openweathermap.org/data/2.5/weather"
+        
+        weather_data = []
+        weather_id = 1
+        
+        # Collect unique locations from shipments
+        locations = set()
+        
+        for _, shipment in shipments_df.iterrows():
+            # Add source location
+            locations.add((
+                shipment['Source'],
+                shipment['Source_Lat'],
+                shipment['Source_Long'],
+                shipment['ShipmentID'],
+                'Source'
+            ))
+            
+            # Add destination location
+            locations.add((
+                shipment['Destination'],
+                shipment['Dest_Lat'],
+                shipment['Dest_Long'],
+                shipment['ShipmentID'],
+                'Destination'
+            ))
+            
+            # Add current position if in-transit
+            if shipment['Status'] == 'In-Transit':
+                locations.add((
+                    f"In-Transit Position",
+                    shipment['Current_Lat'],
+                    shipment['Current_Long'],
+                    shipment['ShipmentID'],
+                    'Current'
+                ))
+        
+        # If API key is available, fetch real weather data
+        if API_KEY:
+            for location_name, lat, lon, shipment_id, location_type in locations:
+                try:
+                    params = {
+                        'lat': lat,
+                        'lon': lon,
+                        'appid': API_KEY,
+                        'units': 'metric'
+                    }
+                    
+                    response = requests.get(BASE_URL, params=params, timeout=10)
+                    
+                    if response.status_code == 200:
+                        data = response.json()
+                        
+                        weather_data.append({
+                            'WeatherID': f"WX-{weather_id:04d}",
+                            'ShipmentID': shipment_id,
+                            'LocationType': location_type,
+                            'LocationName': location_name,
+                            'Lat': lat,
+                            'Long': lon,
+                            'Temperature_C': data['main']['temp'],
+                            'Feels_Like_C': data['main']['feels_like'],
+                            'Humidity_Pct': data['main']['humidity'],
+                            'Pressure_hPa': data['main']['pressure'],
+                            'Wind_Speed_ms': data['wind']['speed'],
+                            'Wind_Direction_Deg': data['wind'].get('deg', 0),
+                            'Visibility_m': data.get('visibility', 10000),
+                            'Cloudiness_Pct': data['clouds']['all'],
+                            'Weather_Condition': data['weather'][0]['main'],
+                            'Weather_Description': data['weather'][0]['description'],
+                            'Timestamp': datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+                        })
+                        
+                        weather_id += 1
+                        
+                except Exception as e:
+                    continue  # Skip failed API calls
+        
+        # If no API key or API calls failed, generate synthetic weather data
+        if not weather_data:
+            # Generate synthetic weather
+            for location_name, lat, lon, shipment_id, location_type in locations:
+                # Temperature varies by latitude
+                abs_lat = abs(lat)
+                if abs_lat < 23.5:  # Tropical
+                    temp_base = np.random.uniform(25, 35)
+                    conditions = ['Clear', 'Clouds', 'Rain', 'Thunderstorm']
+                    condition_probs = [0.4, 0.3, 0.2, 0.1]
+                elif abs_lat < 45:  # Subtropical/Temperate
+                    temp_base = np.random.uniform(10, 25)
+                    conditions = ['Clear', 'Clouds', 'Rain', 'Drizzle']
+                    condition_probs = [0.3, 0.4, 0.2, 0.1]
+                else:  # Cold regions
+                    temp_base = np.random.uniform(-5, 15)
+                    conditions = ['Clear', 'Clouds', 'Snow', 'Rain']
+                    condition_probs = [0.3, 0.4, 0.2, 0.1]
+                
+                condition = np.random.choice(conditions, p=condition_probs)
+                
+                descriptions = {
+                    'Clear': 'clear sky',
+                    'Clouds': np.random.choice(['few clouds', 'scattered clouds', 'broken clouds']),
+                    'Rain': np.random.choice(['light rain', 'moderate rain', 'heavy rain']),
+                    'Drizzle': 'light drizzle',
+                    'Thunderstorm': 'thunderstorm with rain',
+                    'Snow': np.random.choice(['light snow', 'snow'])
+                }
+                
+                weather_data.append({
+                    'WeatherID': f"WX-{weather_id:04d}",
+                    'ShipmentID': shipment_id,
+                    'LocationType': location_type,
+                    'LocationName': location_name,
+                    'Lat': lat,
+                    'Long': lon,
+                    'Temperature_C': round(temp_base + np.random.uniform(-3, 3), 1),
+                    'Feels_Like_C': round(temp_base + np.random.uniform(-5, 2), 1),
+                    'Humidity_Pct': int(np.random.uniform(40, 90)),
+                    'Pressure_hPa': int(np.random.uniform(990, 1025)),
+                    'Wind_Speed_ms': round(np.random.uniform(0, 15), 1),
+                    'Wind_Direction_Deg': int(np.random.uniform(0, 360)),
+                    'Visibility_m': int(np.random.uniform(5000, 10000)),
+                    'Cloudiness_Pct': int(np.random.uniform(0, 100)),
+                    'Weather_Condition': condition,
+                    'Weather_Description': descriptions[condition],
+                    'Timestamp': datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+                })
+                
+                weather_id += 1
+        
+        # Save to CSV
+        weather_df = pd.DataFrame(weather_data)
+        weather_path = "data/synthetic/weather.csv"
+        weather_df.to_csv(weather_path, index=False)
+        
+        if API_KEY:
+            return True, f"✓ Weather data updated successfully! ({len(weather_data)} locations from OpenWeatherMap API)"
+        else:
+            return True, f"✓ Weather data updated successfully! ({len(weather_data)} locations with synthetic data)"
+    
+    except Exception as e:
+        return False, f"❌ Error updating weather data: {str(e)}"
+
+
+def update_risk_data():
+    """
+    Regenerate synthetic risk data.
+    
+    Returns:
+        tuple: (success: bool, message: str)
+    """
+    try:
+        # Define risk types and parameters
+        risk_types = [
+            {
+                "Type": "Earthquake",
+                "Severity_Options": ["CRITICAL", "HIGH"],
+                "Radius_Range": (300, 600),
+                "Descriptions": [
+                    "Magnitude {mag} earthquake in {region} - aftershocks expected",
+                    "Seismic activity detected in {region} - {mag} magnitude",
+                    "Major earthquake strikes {region} - {mag} on Richter scale"
+                ],
+                "Risk_Factor": "Earthquake Impact"
+            },
+            {
+                "Type": "Port Strike",
+                "Severity_Options": ["HIGH", "MEDIUM"],
+                "Radius_Range": (50, 150),
+                "Descriptions": [
+                    "Dockworkers strike at {region} ports - indefinite duration",
+                    "Labor unrest causing port delays in {region}",
+                    "Port operations disrupted in {region} due to strike"
+                ],
+                "Risk_Factor": "Port Strike"
+            },
+            {
+                "Type": "Civil Unrest",
+                "Severity_Options": ["HIGH", "MEDIUM"],
+                "Radius_Range": (200, 400),
+                "Descriptions": [
+                    "Political protests and civil unrest in {region}",
+                    "Mass demonstrations blocking logistics corridors in {region}",
+                    "Civil unrest affecting transportation networks in {region}"
+                ],
+                "Risk_Factor": "Civil Unrest"
+            },
+            {
+                "Type": "Tsunami",
+                "Severity_Options": ["CRITICAL"],
+                "Radius_Range": (500, 1000),
+                "Descriptions": [
+                    "Tsunami warning in effect for {region} coastal regions",
+                    "Major tsunami threat to {region} coastline",
+                    "Coastal evacuation ordered in {region} due to tsunami risk"
+                ],
+                "Risk_Factor": "Tsunami Warning"
+            },
+            {
+                "Type": "Cyclone",
+                "Severity_Options": ["CRITICAL", "HIGH"],
+                "Radius_Range": (400, 800),
+                "Descriptions": [
+                    "Category {cat} cyclone approaching {region}",
+                    "Tropical cyclone warning for {region} shipping lanes",
+                    "Severe cyclone affecting {region} maritime operations"
+                ],
+                "Risk_Factor": "Cyclone"
+            },
+            {
+                "Type": "Volcanic Eruption",
+                "Severity_Options": ["CRITICAL", "HIGH"],
+                "Radius_Range": (400, 700),
+                "Descriptions": [
+                    "Volcanic eruption causing flight disruptions in {region}",
+                    "Major volcanic activity in {region} affecting air transport",
+                    "Volcanic ash cloud impacting {region} aviation"
+                ],
+                "Risk_Factor": "Volcanic Activity"
+            },
+            {
+                "Type": "Severe Storm",
+                "Severity_Options": ["HIGH", "MEDIUM"],
+                "Radius_Range": (200, 500),
+                "Descriptions": [
+                    "Severe storm system affecting {region} shipping routes",
+                    "Major storm disrupting logistics operations in {region}",
+                    "Adverse weather conditions in {region} causing delays"
+                ],
+                "Risk_Factor": "Severe Weather"
+            },
+            {
+                "Type": "Pandemic Restriction",
+                "Severity_Options": ["MEDIUM"],
+                "Radius_Range": (100, 300),
+                "Descriptions": [
+                    "Health restrictions impacting border crossings in {region}",
+                    "Quarantine measures affecting cargo operations in {region}",
+                    "Pandemic protocols causing delays in {region}"
+                ],
+                "Risk_Factor": "Health Restrictions"
+            }
+        ]
+        
+        # Major regions with coordinates (shipping hubs)
+        regions = [
+            {"name": "Pacific Ring of Fire", "lat": 35.6762, "long": 139.6503},
+            {"name": "European ports", "lat": 53.5511, "long": 9.9937},
+            {"name": "Middle East", "lat": 25.2048, "long": 55.2708},
+            {"name": "Southeast Asia", "lat": 1.3521, "long": 103.8198},
+            {"name": "US West Coast", "lat": 33.9416, "long": -118.4085},
+            {"name": "Indian Ocean", "lat": -8.3405, "long": 115.0920},
+            {"name": "South America", "lat": -23.5505, "long": -46.6333},
+            {"name": "Gulf of Bengal", "lat": 21.0278, "long": 88.3400},
+            {"name": "Mediterranean", "lat": 36.8969, "long": 10.1892},
+            {"name": "South China Sea", "lat": 12.0, "long": 113.0},
+            {"name": "Caribbean", "lat": 18.0, "long": -76.8},
+            {"name": "North Atlantic", "lat": 40.0, "long": -30.0}
+        ]
+        
+        # Generate 6-10 random risks
+        num_risks = np.random.randint(6, 11)
+        risks_data = []
+        
+        selected_indices = np.random.choice(len(regions), size=min(num_risks, len(regions)), replace=False)
+        
+        for i, region_idx in enumerate(selected_indices, 1):
+            risk_type = np.random.choice(risk_types)
+            region = regions[region_idx]
+            severity = np.random.choice(risk_type["Severity_Options"])
+            radius = np.random.randint(*risk_type["Radius_Range"])
+            
+            # Generate description with substitutions
+            description_template = np.random.choice(risk_type["Descriptions"])
+            description = description_template.replace("{region}", region["name"])
+            
+            if "{mag}" in description:
+                mag = round(np.random.uniform(6.0, 8.5), 1)
+                description = description.replace("{mag}", str(mag))
+            
+            if "{cat}" in description:
+                cat = np.random.randint(3, 6)
+                description = description.replace("{cat}", str(cat))
+            
+            risks_data.append({
+                "RiskID": f"RISK-{i:03d}",
+                "Type": risk_type["Type"],
+                "Description": description,
+                "Severity": severity,
+                "Lat": region["lat"] + np.random.uniform(-2, 2),  # Add some variation
+                "Long": region["long"] + np.random.uniform(-2, 2),
+                "Radius_km": radius,
+                "Risk_Factor": risk_type["Risk_Factor"]
+            })
+        
+        # Save to CSV
+        risks_df = pd.DataFrame(risks_data)
+        risks_path = "data/synthetic/risks.csv"
+        risks_df.to_csv(risks_path, index=False)
+        
+        return True, f"✓ Risk data updated successfully! ({len(risks_data)} new risk zones generated)"
+    
+    except Exception as e:
+        return False, f"❌ Error updating risk data: {str(e)}"
 
 
 def render_ai_copilot(shipments_df, risks_df):

@@ -167,13 +167,13 @@ MAJOR_ROUTES = {**INTERCONTINENTAL_ROUTES, **REGIONAL_ROUTES}
 ACTIVE_RISKS = [
     {
         "RiskID": "RISK-001",
-        "Type": "Hurricane",
-        "Description": "Hurricane Zeta - Category 4 storm in North Atlantic",
+        "Type": "Earthquake",
+        "Description": "Magnitude 7.2 earthquake in Pacific Ring of Fire - aftershocks expected",
         "Severity": "CRITICAL",
-        "Lat": 28.5,
-        "Long": -65.0,
-        "Radius_km": 600,
-        "Risk_Factor": "Hurricane Warning"
+        "Lat": 35.6762,
+        "Long": 139.6503,
+        "Radius_km": 500,
+        "Risk_Factor": "Earthquake Impact"
     },
     {
         "RiskID": "RISK-002",
@@ -187,13 +187,63 @@ ACTIVE_RISKS = [
     },
     {
         "RiskID": "RISK-003",
-        "Type": "Geopolitical",
-        "Description": "Maritime security threat in Red Sea shipping lane",
+        "Type": "Civil Unrest",
+        "Description": "Political protests and civil unrest in Middle East shipping hubs",
         "Severity": "HIGH",
-        "Lat": 15.5,
-        "Long": 42.0,
-        "Radius_km": 500,
-        "Risk_Factor": "Customs Hold"
+        "Lat": 25.2048,
+        "Long": 55.2708,
+        "Radius_km": 300,
+        "Risk_Factor": "Civil Unrest"
+    },
+    {
+        "RiskID": "RISK-004",
+        "Type": "Tsunami",
+        "Description": "Tsunami warning in effect for Southeast Asian coastal regions",
+        "Severity": "CRITICAL",
+        "Lat": 1.3521,
+        "Long": 103.8198,
+        "Radius_km": 800,
+        "Risk_Factor": "Tsunami Warning"
+    },
+    {
+        "RiskID": "RISK-005",
+        "Type": "Labor Strike",
+        "Description": "Transportation workers strike affecting major US West Coast ports",
+        "Severity": "HIGH",
+        "Lat": 33.9416,
+        "Long": -118.4085,
+        "Radius_km": 150,
+        "Risk_Factor": "Labor Strike"
+    },
+    {
+        "RiskID": "RISK-006",
+        "Type": "Volcanic Eruption",
+        "Description": "Volcanic eruption causing flight disruptions in Pacific region",
+        "Severity": "CRITICAL",
+        "Lat": -8.3405,
+        "Long": 115.0920,
+        "Radius_km": 600,
+        "Risk_Factor": "Volcanic Activity"
+    },
+    {
+        "RiskID": "RISK-007",
+        "Type": "Civil Demonstration",
+        "Description": "Mass demonstrations blocking major logistics corridors in South America",
+        "Severity": "MEDIUM",
+        "Lat": -23.5505,
+        "Long": -46.6333,
+        "Radius_km": 200,
+        "Risk_Factor": "Demonstrations"
+    },
+    {
+        "RiskID": "RISK-008",
+        "Type": "Cyclone",
+        "Description": "Category 3 cyclone approaching Indian Ocean shipping lanes",
+        "Severity": "CRITICAL",
+        "Lat": 19.0760,
+        "Long": 72.8777,
+        "Radius_km": 700,
+        "Risk_Factor": "Cyclone Warning"
     }
 ]
 
@@ -718,6 +768,187 @@ def generate_risks():
 
 
 # ===================================================================
+# SECTION 5B: GENERATE WEATHER DATA
+# ===================================================================
+
+def generate_weather_data(shipments_df):
+    """
+    Generate weather data for all shipment locations using OpenWeatherMap API.
+    
+    This function collects weather data for:
+    - Source locations
+    - Destination locations
+    - Current positions of in-transit shipments
+    
+    Args:
+        shipments_df: DataFrame containing shipment information
+        
+    Returns:
+        DataFrame with weather data for each location
+    """
+    import requests
+    
+    # OpenWeatherMap API configuration
+    # Note: Users can set their own API key in environment or use free tier
+    API_KEY = os.environ.get('OPENWEATHERMAP_API_KEY', '')
+    BASE_URL = "http://api.openweathermap.org/data/2.5/weather"
+    
+    weather_data = []
+    weather_id = 1
+    
+    # Collect unique locations from shipments
+    locations = set()
+    
+    for _, shipment in shipments_df.iterrows():
+        # Add source location
+        locations.add((
+            shipment['Source'],
+            shipment['Source_Lat'],
+            shipment['Source_Long'],
+            shipment['ShipmentID'],
+            'Source'
+        ))
+        
+        # Add destination location
+        locations.add((
+            shipment['Destination'],
+            shipment['Dest_Lat'],
+            shipment['Dest_Long'],
+            shipment['ShipmentID'],
+            'Destination'
+        ))
+        
+        # Add current position if in-transit
+        if shipment['Status'] == 'In-Transit':
+            locations.add((
+                f"In-Transit Position ({shipment['Source']} → {shipment['Destination']})",
+                shipment['Current_Lat'],
+                shipment['Current_Long'],
+                shipment['ShipmentID'],
+                'Current'
+            ))
+    
+    # If API key is available, fetch real weather data
+    if API_KEY:
+        print("   📡 Fetching live weather data from OpenWeatherMap API...")
+        
+        for location_name, lat, lon, shipment_id, location_type in locations:
+            try:
+                params = {
+                    'lat': lat,
+                    'lon': lon,
+                    'appid': API_KEY,
+                    'units': 'metric'
+                }
+                
+                response = requests.get(BASE_URL, params=params, timeout=10)
+                
+                if response.status_code == 200:
+                    data = response.json()
+                    
+                    weather_data.append({
+                        'WeatherID': f"WX-{weather_id:04d}",
+                        'ShipmentID': shipment_id,
+                        'LocationType': location_type,
+                        'LocationName': location_name,
+                        'Lat': lat,
+                        'Long': lon,
+                        'Temperature_C': data['main']['temp'],
+                        'Feels_Like_C': data['main']['feels_like'],
+                        'Humidity_Pct': data['main']['humidity'],
+                        'Pressure_hPa': data['main']['pressure'],
+                        'Wind_Speed_ms': data['wind']['speed'],
+                        'Wind_Direction_Deg': data['wind'].get('deg', 0),
+                        'Visibility_m': data.get('visibility', 10000),
+                        'Cloudiness_Pct': data['clouds']['all'],
+                        'Weather_Condition': data['weather'][0]['main'],
+                        'Weather_Description': data['weather'][0]['description'],
+                        'Timestamp': datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+                    })
+                    
+                    weather_id += 1
+                    
+                else:
+                    print(f"   ⚠️  Failed to fetch weather for {location_name}: HTTP {response.status_code}")
+                    
+            except Exception as e:
+                print(f"   ⚠️  Error fetching weather for {location_name}: {str(e)}")
+    
+    # If no API key or API calls failed, generate synthetic weather data
+    if not weather_data:
+        print("   🌤️  Generating synthetic weather data (no API key provided)...")
+        
+        # Weather conditions based on latitude (simplified model)
+        def get_synthetic_weather(lat):
+            # Temperature varies by latitude
+            abs_lat = abs(lat)
+            if abs_lat < 23.5:  # Tropical
+                temp_base = np.random.uniform(25, 35)
+                conditions = ['Clear', 'Clouds', 'Rain', 'Thunderstorm']
+                condition_probs = [0.4, 0.3, 0.2, 0.1]
+            elif abs_lat < 45:  # Subtropical/Temperate
+                temp_base = np.random.uniform(10, 25)
+                conditions = ['Clear', 'Clouds', 'Rain', 'Drizzle']
+                condition_probs = [0.3, 0.4, 0.2, 0.1]
+            else:  # Cold regions
+                temp_base = np.random.uniform(-5, 15)
+                conditions = ['Clear', 'Clouds', 'Snow', 'Rain']
+                condition_probs = [0.3, 0.4, 0.2, 0.1]
+            
+            condition = np.random.choice(conditions, p=condition_probs)
+            
+            # Weather descriptions
+            descriptions = {
+                'Clear': 'clear sky',
+                'Clouds': np.random.choice(['few clouds', 'scattered clouds', 'broken clouds', 'overcast clouds']),
+                'Rain': np.random.choice(['light rain', 'moderate rain', 'heavy rain']),
+                'Drizzle': 'light drizzle',
+                'Thunderstorm': 'thunderstorm with rain',
+                'Snow': np.random.choice(['light snow', 'snow'])
+            }
+            
+            return {
+                'temp': round(temp_base + np.random.uniform(-3, 3), 1),
+                'feels_like': round(temp_base + np.random.uniform(-5, 2), 1),
+                'humidity': int(np.random.uniform(40, 90)),
+                'pressure': int(np.random.uniform(990, 1025)),
+                'wind_speed': round(np.random.uniform(0, 15), 1),
+                'wind_deg': int(np.random.uniform(0, 360)),
+                'visibility': int(np.random.uniform(5000, 10000)),
+                'clouds': int(np.random.uniform(0, 100)),
+                'condition': condition,
+                'description': descriptions[condition]
+            }
+        
+        for location_name, lat, lon, shipment_id, location_type in locations:
+            weather = get_synthetic_weather(lat)
+            
+            weather_data.append({
+                'WeatherID': f"WX-{weather_id:04d}",
+                'ShipmentID': shipment_id,
+                'LocationType': location_type,
+                'LocationName': location_name,
+                'Lat': lat,
+                'Long': lon,
+                'Temperature_C': weather['temp'],
+                'Feels_Like_C': weather['feels_like'],
+                'Humidity_Pct': weather['humidity'],
+                'Pressure_hPa': weather['pressure'],
+                'Wind_Speed_ms': weather['wind_speed'],
+                'Wind_Direction_Deg': weather['wind_deg'],
+                'Visibility_m': weather['visibility'],
+                'Cloudiness_Pct': weather['clouds'],
+                'Weather_Condition': weather['condition'],
+                'Weather_Description': weather['description'],
+                'Timestamp': datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+            })
+            
+            weather_id += 1
+    
+    return pd.DataFrame(weather_data)
+
+
+# ===================================================================
 # SECTION 6: GENERATE RATES DATA
 # ===================================================================
 
@@ -892,7 +1123,33 @@ def main():
     print(f"   ✅ Created: {risks_path}")
     print(f"   📊 Active risks: {len(risks_df)}")
     
-    # Step 4: Generate Rates
+    # Step 4: Generate Weather Data
+    print("\n🌤️  Generating weather data...")
+    weather_df = generate_weather_data(shipments_df)
+    weather_path = os.path.join(OUTPUT_DIR, "weather.csv")
+    weather_df.to_csv(weather_path, index=False)
+    print(f"   ✅ Created: {weather_path}")
+    print(f"   📊 Total weather records: {len(weather_df)}")
+    
+    # Weather statistics
+    if not weather_df.empty:
+        print(f"\n   🌡️  WEATHER SUMMARY:")
+        avg_temp = weather_df['Temperature_C'].mean()
+        min_temp = weather_df['Temperature_C'].min()
+        max_temp = weather_df['Temperature_C'].max()
+        print(f"      Temperature Range: {min_temp:.1f}°C to {max_temp:.1f}°C")
+        print(f"      Average Temperature: {avg_temp:.1f}°C")
+        
+        weather_conditions = weather_df['Weather_Condition'].value_counts()
+        print(f"\n      Weather Conditions:")
+        for condition, count in weather_conditions.head(5).items():
+            pct = (count / len(weather_df)) * 100
+            print(f"         {condition}: {count} locations ({pct:.1f}%)")
+        
+        avg_wind = weather_df['Wind_Speed_ms'].mean()
+        print(f"\n      Average Wind Speed: {avg_wind:.1f} m/s")
+    
+    # Step 5: Generate Rates
     print("\n💰 Generating rate management data...")
     rates_df = generate_rates()
     rates_path = os.path.join(OUTPUT_DIR, "rates.csv")
@@ -970,13 +1227,14 @@ def main():
     
     # Summary
     print("\n" + "=" * 80)
-    print("✨ TIME-BASED + GREEN LOGISTICS + RATE MANAGEMENT DATA GENERATION COMPLETE!")
+    print("✨ TIME-BASED + GREEN LOGISTICS + WEATHER + RATE MANAGEMENT DATA GENERATION COMPLETE!")
     print("=" * 80)
     print(f"\n📁 Files created in: {OUTPUT_DIR}/")
     print("   1. shipments.csv ({:,} rows, {} columns)".format(len(shipments_df), len(shipments_df.columns)))
     print("   2. orders.csv ({:,} rows)".format(len(orders_df)))
     print("   3. risks.csv ({} rows)".format(len(risks_df)))
-    print("   4. rates.csv ({:,} rows)".format(len(rates_df)))
+    print("   4. weather.csv ({:,} rows)".format(len(weather_df)))
+    print("   5. rates.csv ({:,} rows)".format(len(rates_df)))
     
     print("\n📈 Statistics Summary:")
     print(f"   • Total shipments: {len(shipments_df)}")
@@ -985,6 +1243,7 @@ def main():
     print(f"   • Total orders: {len(orders_df)}")
     print(f"   • Total cargo value: ${orders_df['Value_USD'].sum():,}")
     print(f"   • Total CO2 emissions: {total_co2:,.2f} kg")
+    print(f"   • Weather records: {len(weather_df)}")
     print(f"   • Total cargo weight: {total_weight/1000:,.2f} tons")
     
     print("\n✨ New Features:")

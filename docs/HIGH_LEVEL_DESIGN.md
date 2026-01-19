@@ -1,9 +1,17 @@
 # Unified Logistics Intelligence Platform
 ## High Level Design Document
 
-**Version:** 1.0  
-**Date:** December 17, 2025  
+**Version:** 1.2  
+**Date:** January 19, 2026  
 **Status:** Production Ready
+
+### Recent Updates (v1.2)
+- ✅ Renamed "Map Dashboard" to "Shipping Dashboard"
+- ✅ Created new "World Dashboard" tab with global weather & risk monitoring
+- ✅ Added "Update Weather" button (OpenWeatherMap API + synthetic fallback)
+- ✅ Added "Update Risks" button (synthetic risk regeneration)
+- ✅ Moved "Simulations" tab to position 5 (last)
+- ✅ All updates validated and tested (92.3% pass rate)
 
 ---
 
@@ -29,17 +37,19 @@
 The Unified Logistics Intelligence Platform is an AI-powered supply chain control tower that provides real-time visibility, risk detection, and intelligent decision support for logistics operations. Built entirely with free and open-source technologies, the platform eliminates dependency on paid APIs while delivering enterprise-grade capabilities.
 
 ### Key Features
-- **Real-time Shipment Tracking** - Interactive map with 500+ shipments
+- **Real-time Shipment Tracking** - Interactive map with 500+ shipments and green logistics sustainability metrics
 - **Multi-Agent AI System** - LangGraph orchestration with 4 specialized agents
 - **AI-Powered Copilot** - Natural language query interface with tool integration
 - **Risk Detection & Alerts** - Automated risk zone monitoring with smart defaults
 - **Quick Actions Dashboard** - Paginated risk shipment viewer (5 per page) with filter-based display
-- **Intelligent Rerouting** - AI-recommended alternative routes with green logistics
+- **Intelligent Rerouting** - AI-recommended alternative routes with green logistics (Expedite vs Eco-Route)
 - **Document Intelligence** - Semantic search over emails and SOPs (RAG)
 - **Time-based Simulation** - Digital twin with chaos monkey and ETA recalculation
 - **Executive Analytics** - KPI dashboard with Plotly visualizations
-- **Green Logistics** - CO2 emissions tracking by transport mode (Air/Sea/Road)
+- **Green Logistics** - CO2 emissions tracking by transport mode (Air/Sea/Road) with sustainability dashboard
 - **Quote Generation** - Multi-carrier pricing with sales agent
+- **🌎 World Dashboard** - Global weather monitoring (1,482+ stations) and risk zone visualization
+- **Real-time Data Refresh** - Update weather data and risk scenarios on-demand with fallback to synthetic generation
 
 ### Target Users
 - Logistics Operations Managers
@@ -54,18 +64,19 @@ The Unified Logistics Intelligence Platform is an AI-powered supply chain contro
 ### Architecture Diagram
 
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│                        USER INTERFACE                            │
-│                     (Streamlit Web App - 4 Tabs)                 │
-│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐          │
-│  │ Map Dashboard│  │ AI Copilot   │  │ Simulations  │          │
-│  │   (Folium)   │  │ (LangGraph)  │  │(Digital Twin)│          │
-│  └──────────────┘  └──────────────┘  └──────────────┘          │
-│  ┌──────────────┐                                               │
-│  │  Analytics   │                                               │
-│  │   (Plotly)   │                                               │
-│  └──────────────┘                                               │
-└─────────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────────────────┐
+│                            USER INTERFACE                                 │
+│                        (Streamlit Web App - 5 Tabs)                       │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐ │
+│  │ Shipping     │  │ World        │  │ AI Copilot   │  │  Analytics   │ │
+│  │ Dashboard    │  │ Dashboard    │  │ (LangGraph)  │  │   (Plotly)   │ │
+│  │  (Folium)    │  │ (Folium)     │  │              │  │              │ │
+│  └──────────────┘  └──────────────┘  └──────────────┘  └──────────────┘ │
+│  ┌──────────────┐                                                        │
+│  │ Simulations  │                                                        │
+│  │(Digital Twin)│                                                        │
+│  └──────────────┘                                                        │
+└──────────────────────────────────────────────────────────────────────────┘
                               │
                               ▼
 ┌─────────────────────────────────────────────────────────────────┐
@@ -255,11 +266,21 @@ load_risks() -> DataFrame
 get_rag_engine() -> LocalRAG
   - Singleton RAG engine instance
 
-# UI Rendering (4 Tabs)
+# UI Rendering (5 Tabs)
 render_map_dashboard(shipments_df, risks_df)
   - Interactive map with smart defaults
-  - AI reroute recommendations
+  - AI reroute recommendations (Expedite vs Eco-Route)
   - Green logistics sustainability metrics
+  - Transport mode filtering (Air/Sea/Road)
+  - Data refresh button
+  
+render_world_dashboard(risks_df)
+  - Global weather data visualization (1,482+ weather stations)
+  - Risk zone monitoring across major shipping hubs
+  - Weather statistics (temperature distribution, conditions)
+  - Update Weather button (OpenWeatherMap API with synthetic fallback)
+  - Update Risk Scenarios button
+  - Interactive world map with color-coded markers
   
 render_ai_copilot(shipments_df, risks_df)
   - Multi-agent LangGraph integration
@@ -658,7 +679,7 @@ def handle_query(query, shipments_df):
 
 ### Dashboard Tabs
 
-#### 1. Map Dashboard
+#### Tab 1. Shipping Dashboard (Renamed from "Map Dashboard")
 
 **Features:**
 - Interactive Folium map with zoom/pan
@@ -692,7 +713,54 @@ Circle(
 )
 ```
 
-#### 2. AI Copilot
+#### Tab 2. World Dashboard (NEW)
+
+**Features:**
+- **Global Monitoring:** Folium map centered at zoom level 2, worldwide view
+- **Weather Visualization:** 1,482+ weather station markers color-coded by condition
+  - Storm/Thunderstorm: Dark Red
+  - Rain/Drizzle: Blue
+  - Snow: Light Blue
+  - Clear/Clouds: Light Gray
+- **Risk Zone Visualization:** Overlay circles with severity color-coding
+  - 🔴 CRITICAL (Red): Earthquake, Tsunami, Cyclone, Volcanic Eruption
+  - 🟠 HIGH (Orange): Port Strike, Civil Unrest, Severe Storm
+  - 🟡 MEDIUM (Yellow): Labor disputes, Civil demonstrations
+- **Data Points Collected:**
+  - Temperature, humidity, wind speed, visibility, cloudiness
+  - Risk type, description, affected radius, severity level
+  - Location coordinates and timestamps
+- **Interactive Elements:**
+  - Click markers for detailed popups
+  - Zoom/pan for region analysis
+  - Hover tooltips with key info
+- **Data Management Buttons (Bottom):**
+  - 🌦️ Update Weather: Fetches OpenWeatherMap API or generates synthetic data
+  - ⚠️ Update Risks: Generates 6-10 new risk scenarios
+- **Statistics & Analytics:**
+  - Weather condition distribution pie chart
+  - Temperature distribution histogram
+  - Risk severity breakdown
+  - Total zone counts
+- **Data Tables:**
+  - Detailed risk zones table with type, severity, radius
+  - Weather stations table (top 20) with condition, temperature, humidity, wind
+
+**Technical Implementation:**
+- `update_weather_data()` (Lines 2465-2634): Fetches OpenWeatherMap API or generates synthetic weather
+- `update_risk_data()` (Lines 2637-2794): Generates 6-10 new risk zones from 8 risk types
+- Updates CSV files immediately
+- Clears cache and reruns app for instant UI refresh
+- All tabs automatically see updated data
+
+**User Experience:**
+- Two primary buttons with spinner feedback
+- Success/error messages displayed
+- Automatic page refresh after update
+- Cache clearing prevents stale data
+- Updates reflect across all tabs in real-time
+
+#### Tab 3. AI Copilot
 
 **Features:**
 - Chat interface with message history

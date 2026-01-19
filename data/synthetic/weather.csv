@@ -1,0 +1,1483 @@
+WeatherID,ShipmentID,LocationType,LocationName,Lat,Long,Temperature_C,Feels_Like_C,Humidity_Pct,Pressure_hPa,Wind_Speed_ms,Wind_Direction_Deg,Visibility_m,Cloudiness_Pct,Weather_Condition,Weather_Description,Timestamp
+WX-0001,SHP-TCG-022,Destination,"Hamburg, Germany",53.5511,9.9937,9.7,9.5,83,1019,5.9,57,7750,34,Clear,clear sky,2026-01-13 16:01:26
+WX-0002,SHP-0102,Destination,"Beijing, China",39.9042,116.4074,18.1,20.7,54,990,10.0,277,8504,25,Clear,clear sky,2026-01-13 16:01:26
+WX-0003,SHP-0250,Current,In-Transit Position,46.2432,23.1294,2.4,3.6,58,1018,8.2,6,5426,35,Rain,light rain,2026-01-13 16:01:26
+WX-0004,SHP-0160,Source,Singapore,1.3521,103.8198,31.0,29.9,56,1013,9.1,84,9435,72,Clear,clear sky,2026-01-13 16:01:26
+WX-0005,SHP-0189,Destination,"Rotterdam, Netherlands",51.9225,4.47917,4.0,-1.4,55,1004,11.7,96,8696,86,Snow,light snow,2026-01-13 16:01:26
+WX-0006,SHP-0236,Current,In-Transit Position,42.9602,-120.9981,8.5,6.3,70,994,5.0,199,8979,38,Clouds,few clouds,2026-01-13 16:01:26
+WX-0007,SHP-0347,Destination,"Rotterdam, Netherlands",51.9225,4.47917,5.6,5.2,84,1013,9.0,321,9537,69,Clear,clear sky,2026-01-13 16:01:26
+WX-0008,SHP-0437,Source,"New York, USA",40.7128,-74.006,15.6,9.6,68,1009,13.7,11,8256,71,Rain,heavy rain,2026-01-13 16:01:26
+WX-0009,SHP-0423,Destination,"London, UK",51.5074,-0.1278,6.6,0.4,52,1001,13.8,50,7112,57,Clear,clear sky,2026-01-13 16:01:26
+WX-0010,SHP-0318,Source,"Mumbai, India",19.076,72.8777,27.6,27.3,82,1021,2.7,76,7512,68,Thunderstorm,thunderstorm with rain,2026-01-13 16:01:26
+WX-0011,SHP-0178,Destination,"Los Angeles, USA",33.9416,-118.4085,20.4,21.1,74,1022,7.5,287,9716,16,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0012,SHP-0365,Current,In-Transit Position,39.1341,-119.8995,18.7,17.5,87,1017,12.6,309,6909,52,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0013,SHP-0270,Destination,"London, UK",51.5074,-0.1278,4.3,1.6,41,996,10.9,178,7047,97,Clouds,few clouds,2026-01-13 16:01:26
+WX-0014,SHP-0221,Current,In-Transit Position,52.6871,6.2783,1.6,0.7,69,1007,0.6,112,8055,82,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0015,SHP-0288,Current,In-Transit Position,23.9407,61.9269,22.2,20.3,43,1021,13.2,48,7079,80,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0016,SHP-0110,Current,In-Transit Position,32.9113,-27.2533,21.1,16.5,78,1023,0.0,141,6111,53,Clouds,few clouds,2026-01-13 16:01:26
+WX-0017,SHP-0144,Source,"Dubai, UAE",25.2048,55.2708,19.5,15.5,88,991,7.2,50,7857,18,Rain,heavy rain,2026-01-13 16:01:26
+WX-0018,SHP-0038,Current,In-Transit Position,21.3462,67.7673,30.1,30.8,64,992,4.6,31,6160,79,Thunderstorm,thunderstorm with rain,2026-01-13 16:01:26
+WX-0019,SHP-0231,Source,"New York, USA",40.7128,-74.006,13.6,14.4,52,1022,4.9,22,9810,78,Clear,clear sky,2026-01-13 16:01:26
+WX-0020,SHP-0395,Destination,"Los Angeles, USA",33.9416,-118.4085,15.3,12.5,41,993,11.0,319,8079,73,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0021,SHP-TCG-012,Destination,"Los Angeles, USA",33.9416,-118.4085,18.0,19.2,53,992,11.1,106,5356,29,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0022,SHP-0257,Source,"New York, USA",40.7128,-74.006,21.0,15.2,50,1003,4.0,129,6874,16,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0023,SHP-0372,Destination,"Hamburg, Germany",53.5511,9.9937,9.5,10.4,72,998,0.1,141,8546,12,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0024,SHP-0075,Destination,"Hamburg, Germany",53.5511,9.9937,8.0,5.6,80,1021,3.9,283,5820,7,Clouds,few clouds,2026-01-13 16:01:26
+WX-0025,SHP-0240,Current,In-Transit Position,46.967,10.093,-2.7,-3.2,63,994,0.2,72,8916,40,Clear,clear sky,2026-01-13 16:01:26
+WX-0026,SHP-0189,Current,In-Transit Position,37.7621,31.3987,11.4,11.3,56,999,1.3,122,8011,38,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0027,SHP-0387,Current,In-Transit Position,43.291,-55.9544,12.9,11.7,89,999,5.8,147,8460,55,Rain,light rain,2026-01-13 16:01:26
+WX-0028,SHP-0174,Source,"Shanghai, China",31.2304,121.4737,20.0,18.8,40,996,14.7,14,6895,21,Rain,moderate rain,2026-01-13 16:01:26
+WX-0029,SHP-0489,Source,"Mumbai, India",19.076,72.8777,30.8,30.5,51,1000,13.0,168,5833,0,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0030,SHP-0296,Destination,"Rotterdam, Netherlands",51.9225,4.47917,12.7,8.9,62,1013,7.6,10,7513,34,Rain,moderate rain,2026-01-13 16:01:26
+WX-0031,SHP-0328,Current,In-Transit Position,49.008,-15.927,0.3,-2.0,43,991,1.1,317,5830,81,Clear,clear sky,2026-01-13 16:01:26
+WX-0032,SHP-0062,Source,Singapore,1.3521,103.8198,26.0,26.4,78,1021,5.3,282,7722,47,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0033,SHP-0351,Current,In-Transit Position,51.3218,0.0458,12.9,9.4,68,995,6.8,234,7413,43,Clear,clear sky,2026-01-13 16:01:26
+WX-0034,SHP-0055,Source,Singapore,1.3521,103.8198,30.0,31.5,79,1012,10.1,201,8984,67,Rain,heavy rain,2026-01-13 16:01:26
+WX-0035,SHP-0103,Destination,"Rotterdam, Netherlands",51.9225,4.47917,-0.2,-3.4,89,997,12.2,139,7924,88,Rain,moderate rain,2026-01-13 16:01:26
+WX-0036,SHP-0388,Destination,"Hamburg, Germany",53.5511,9.9937,-2.5,-4.0,61,1014,6.3,83,7397,67,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0037,SHP-0304,Source,"Mumbai, India",19.076,72.8777,28.7,23.5,86,995,11.2,237,7443,25,Rain,heavy rain,2026-01-13 16:01:26
+WX-0038,SHP-0120,Current,In-Transit Position,43.1057,21.2404,11.7,8.3,49,1004,5.9,348,6345,77,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0039,SHP-0223,Source,"Shanghai, China",31.2304,121.4737,13.4,14.6,73,1020,7.4,62,8804,98,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0040,SHP-0229,Current,In-Transit Position,42.058,-64.5878,12.9,16.1,46,993,0.9,169,9284,38,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0041,SHP-0073,Destination,"Rotterdam, Netherlands",51.9225,4.47917,10.8,12.0,70,1002,14.9,101,8429,72,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0042,SHP-0432,Source,"Hamburg, Germany",53.5511,9.9937,12.8,8.2,43,1004,5.5,123,9708,89,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0043,SHP-0288,Destination,"London, UK",51.5074,-0.1278,0.3,-5.1,44,1024,6.6,0,5477,59,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0044,SHP-0467,Destination,"Los Angeles, USA",33.9416,-118.4085,15.1,15.1,88,993,13.9,203,7832,78,Rain,light rain,2026-01-13 16:01:26
+WX-0045,SHP-0181,Current,In-Transit Position,43.0752,18.8536,13.0,15.7,52,1003,3.1,256,6394,58,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0046,SHP-0311,Current,In-Transit Position,38.5636,29.875,9.7,9.3,87,1007,13.7,299,9690,53,Rain,light rain,2026-01-13 16:01:26
+WX-0047,SHP-0051,Destination,"Rotterdam, Netherlands",51.9225,4.47917,5.1,4.7,87,994,14.5,149,5685,16,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0048,SHP-TCG-002,Destination,"London, UK",51.5074,-0.1278,10.6,10.5,62,1024,4.7,184,9396,13,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0049,SHP-0364,Source,"New York, USA",40.7128,-74.006,15.0,13.0,49,1019,12.4,18,9906,73,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0050,SHP-0149,Current,In-Transit Position,33.1282,-46.4438,13.6,10.8,44,998,14.2,337,9240,28,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0051,SHP-0379,Source,"Mumbai, India",19.076,72.8777,29.9,27.1,78,1014,3.4,277,7657,2,Rain,moderate rain,2026-01-13 16:01:26
+WX-0052,SHP-0229,Source,"New York, USA",40.7128,-74.006,19.1,20.1,56,997,8.0,340,7423,86,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0053,SHP-0315,Current,In-Transit Position,49.7314,1.5338,8.6,5.9,72,1010,9.8,141,8000,92,Snow,light snow,2026-01-13 16:01:26
+WX-0054,SHP-0306,Current,In-Transit Position,33.4536,-75.2297,15.3,10.2,61,1018,10.9,69,7784,70,Rain,moderate rain,2026-01-13 16:01:26
+WX-0055,SHP-0326,Source,"Dubai, UAE",25.2048,55.2708,15.7,14.5,62,1002,4.7,171,8912,4,Rain,moderate rain,2026-01-13 16:01:26
+WX-0056,SHP-0486,Current,In-Transit Position,31.3999,45.1356,21.2,16.3,67,1021,13.5,267,6742,19,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0057,SHP-TCG-022,Source,Singapore,1.3521,103.8198,32.9,30.1,73,1013,4.1,246,9116,38,Clouds,few clouds,2026-01-13 16:01:26
+WX-0058,SHP-0410,Source,Singapore,1.3521,103.8198,33.9,27.3,61,1002,12.6,235,8085,60,Clear,clear sky,2026-01-13 16:01:26
+WX-0059,SHP-0238,Source,"Los Angeles, USA",33.9416,-118.4085,12.0,13.0,40,1019,8.7,32,5794,3,Rain,light rain,2026-01-13 16:01:26
+WX-0060,SHP-0107,Source,Singapore,1.3521,103.8198,30.8,32.6,72,1000,7.7,25,9897,67,Clear,clear sky,2026-01-13 16:01:26
+WX-0061,SHP-0060,Destination,"London, UK",51.5074,-0.1278,3.8,2.7,87,1014,11.6,285,6224,59,Clear,clear sky,2026-01-13 16:01:26
+WX-0062,SHP-0385,Destination,"Rotterdam, Netherlands",51.9225,4.47917,-0.5,2.4,50,1009,10.5,165,8022,4,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0063,SHP-0081,Current,In-Transit Position,30.014,46.1283,22.0,25.0,40,1000,5.6,8,5038,79,Clear,clear sky,2026-01-13 16:01:26
+WX-0064,SHP-0440,Destination,"Rotterdam, Netherlands",51.9225,4.47917,-6.6,-5.7,80,1018,7.1,128,5254,79,Rain,light rain,2026-01-13 16:01:26
+WX-0065,SHP-0168,Destination,"Rotterdam, Netherlands",51.9225,4.47917,1.2,1.0,87,1015,11.1,221,7421,60,Snow,snow,2026-01-13 16:01:26
+WX-0066,SHP-0363,Destination,"London, UK",51.5074,-0.1278,16.5,10.8,51,993,13.9,189,7573,97,Snow,light snow,2026-01-13 16:01:26
+WX-0067,SHP-0206,Current,In-Transit Position,33.3989,120.2071,9.0,11.8,75,1011,2.4,73,8186,37,Clear,clear sky,2026-01-13 16:01:26
+WX-0068,SHP-0296,Current,In-Transit Position,34.0216,38.5096,22.9,23.7,60,1023,2.8,281,9466,96,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0069,SHP-0330,Source,"Shanghai, China",31.2304,121.4737,22.3,18.1,47,1002,13.4,332,8035,91,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0070,SHP-0238,Current,In-Transit Position,37.631,-119.4679,15.9,12.7,64,993,10.7,121,5374,45,Rain,heavy rain,2026-01-13 16:01:26
+WX-0071,SHP-0430,Source,"Dubai, UAE",25.2048,55.2708,11.8,7.4,82,1020,10.7,210,9659,29,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0072,SHP-0118,Current,In-Transit Position,12.3139,84.1163,27.9,32.1,63,993,13.4,119,6987,51,Thunderstorm,thunderstorm with rain,2026-01-13 16:01:26
+WX-0073,SHP-0329,Current,In-Transit Position,47.5507,-26.13,13.7,11.9,49,990,6.1,355,9044,23,Clouds,few clouds,2026-01-13 16:01:26
+WX-0074,SHP-0306,Source,"Shanghai, China",31.2304,121.4737,19.3,15.0,87,1007,1.9,266,6277,81,Rain,moderate rain,2026-01-13 16:01:26
+WX-0075,SHP-0278,Destination,"Los Angeles, USA",33.9416,-118.4085,13.6,12.7,51,1006,4.2,302,9248,67,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0076,SHP-0356,Current,In-Transit Position,46.967,10.093,0.1,-4.0,82,1023,2.1,253,8348,4,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0077,SHP-0414,Source,Singapore,1.3521,103.8198,25.0,27.0,60,1001,2.9,82,6455,93,Rain,moderate rain,2026-01-13 16:01:26
+WX-0078,SHP-0095,Source,"Dubai, UAE",25.2048,55.2708,10.7,6.3,55,1018,7.6,267,7371,13,Clear,clear sky,2026-01-13 16:01:26
+WX-0079,SHP-0432,Current,In-Transit Position,53.4209,9.4338,-1.2,-1.0,77,1007,5.0,269,5111,62,Clouds,few clouds,2026-01-13 16:01:26
+WX-0080,SHP-0490,Current,In-Transit Position,43.3728,20.7325,12.7,6.9,78,1000,13.4,303,8005,87,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0081,SHP-0280,Destination,"Rotterdam, Netherlands",51.9225,4.47917,5.8,9.5,76,998,0.5,203,8535,21,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0082,SHP-0091,Source,"Shanghai, China",31.2304,121.4737,15.9,16.0,59,996,13.3,269,9737,7,Clouds,few clouds,2026-01-13 16:01:26
+WX-0083,SHP-0452,Source,"Mumbai, India",19.076,72.8777,25.6,23.1,82,1024,6.8,294,8292,3,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0084,SHP-0472,Source,"Hamburg, Germany",53.5511,9.9937,16.9,16.8,76,1010,13.5,87,7570,86,Snow,light snow,2026-01-13 16:01:26
+WX-0085,SHP-0043,Source,"New York, USA",40.7128,-74.006,17.6,15.6,63,1002,1.1,282,6893,44,Clouds,few clouds,2026-01-13 16:01:26
+WX-0086,SHP-0186,Current,In-Transit Position,46.766,-31.624,-0.7,-3.4,52,1005,13.6,342,5045,20,Snow,light snow,2026-01-13 16:01:26
+WX-0087,SHP-0228,Source,"New York, USA",40.7128,-74.006,23.8,20.5,63,1007,9.1,26,9712,21,Clear,clear sky,2026-01-13 16:01:26
+WX-0088,SHP-0212,Destination,"London, UK",51.5074,-0.1278,5.9,2.2,57,992,2.5,287,9039,87,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0089,SHP-TCG-025,Destination,"Los Angeles, USA",33.9416,-118.4085,19.1,16.3,66,1012,1.4,331,5536,73,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0090,SHP-0272,Current,In-Transit Position,31.9082,61.5031,22.1,20.3,87,1020,8.1,43,6310,67,Rain,light rain,2026-01-13 16:01:26
+WX-0091,SHP-0032,Destination,"London, UK",51.5074,-0.1278,-4.9,-6.5,50,1012,3.9,312,9588,36,Clear,clear sky,2026-01-13 16:01:26
+WX-0092,SHP-0483,Destination,"Hamburg, Germany",53.5511,9.9937,-3.9,-6.6,42,1012,8.4,215,9832,32,Clouds,few clouds,2026-01-13 16:01:26
+WX-0093,SHP-0411,Source,"New York, USA",40.7128,-74.006,15.6,15.3,49,990,14.6,135,5637,17,Clear,clear sky,2026-01-13 16:01:26
+WX-0094,SHP-0243,Source,"Dubai, UAE",25.2048,55.2708,25.1,20.1,60,1009,7.8,129,7268,7,Rain,heavy rain,2026-01-13 16:01:26
+WX-0095,SHP-0475,Source,"Mumbai, India",19.076,72.8777,30.1,30.5,80,1003,10.8,318,9894,20,Clear,clear sky,2026-01-13 16:01:26
+WX-0096,SHP-TCG-004,Current,In-Transit Position,41.778,21.7739,10.9,7.4,45,1019,0.1,146,6623,28,Clear,clear sky,2026-01-13 16:01:26
+WX-0097,SHP-0284,Current,In-Transit Position,44.6773,25.9441,25.1,20.0,69,991,1.3,64,8601,22,Clear,clear sky,2026-01-13 16:01:26
+WX-0098,SHP-0289,Current,In-Transit Position,41.5453,31.5737,12.7,11.1,80,1021,0.3,265,9072,67,Rain,light rain,2026-01-13 16:01:26
+WX-0099,SHP-0471,Destination,"Los Angeles, USA",33.9416,-118.4085,9.8,10.9,78,992,0.9,56,8896,26,Clear,clear sky,2026-01-13 16:01:26
+WX-0100,SHP-TCG-023,Destination,"Hamburg, Germany",53.5511,9.9937,-3.4,-7.4,45,1000,5.6,78,7906,8,Clear,clear sky,2026-01-13 16:01:26
+WX-0101,SHP-0462,Source,"Shanghai, China",31.2304,121.4737,13.4,12.1,84,1021,1.2,313,8304,4,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0102,SHP-0465,Source,Singapore,1.3521,103.8198,29.8,30.5,80,991,3.9,175,9199,68,Thunderstorm,thunderstorm with rain,2026-01-13 16:01:26
+WX-0103,SHP-0496,Source,Singapore,1.3521,103.8198,34.4,28.6,80,1023,2.1,191,8413,74,Clear,clear sky,2026-01-13 16:01:26
+WX-0104,SHP-0417,Source,"Dubai, UAE",25.2048,55.2708,12.6,8.0,44,1007,9.4,126,9504,51,Clouds,few clouds,2026-01-13 16:01:26
+WX-0105,SHP-0431,Source,"Mumbai, India",19.076,72.8777,33.5,33.2,54,997,13.6,311,9910,18,Clouds,few clouds,2026-01-13 16:01:26
+WX-0106,SHP-0312,Destination,"Rotterdam, Netherlands",51.9225,4.47917,-2.9,-3.1,61,1003,8.4,177,9808,7,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0107,SHP-0487,Destination,"Los Angeles, USA",33.9416,-118.4085,16.4,11.1,80,1002,9.5,240,9332,91,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0108,SHP-0176,Current,In-Transit Position,41.5026,24.2879,21.6,19.5,50,1013,1.9,179,7728,79,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0109,SHP-0262,Source,Singapore,1.3521,103.8198,32.7,31.4,59,999,2.6,151,7056,16,Rain,moderate rain,2026-01-13 16:01:26
+WX-0110,SHP-0338,Current,In-Transit Position,32.3729,42.9454,15.1,11.5,41,1004,0.5,63,6717,58,Clear,clear sky,2026-01-13 16:01:26
+WX-0111,SHP-0307,Source,"Mumbai, India",19.076,72.8777,28.1,24.9,50,1010,6.1,259,5174,49,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0112,SHP-0376,Source,Singapore,1.3521,103.8198,29.1,27.0,73,1016,14.2,112,6960,15,Clear,clear sky,2026-01-13 16:01:26
+WX-0113,SHP-0238,Destination,"Seattle, USA",47.6062,-122.3321,12.7,12.1,85,996,0.8,301,7381,41,Clear,clear sky,2026-01-13 16:01:26
+WX-0114,SHP-0347,Current,In-Transit Position,48.2233,-21.4209,13.7,7.0,80,1012,9.3,320,5258,70,Clear,clear sky,2026-01-13 16:01:26
+WX-0115,SHP-0123,Destination,"London, UK",51.5074,-0.1278,-0.1,-5.3,85,1012,9.8,71,6945,67,Snow,light snow,2026-01-13 16:01:26
+WX-0116,SHP-0276,Source,"Mumbai, India",19.076,72.8777,29.9,30.9,51,1009,7.2,259,8624,53,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0117,SHP-0300,Source,Singapore,1.3521,103.8198,28.6,25.8,58,1001,6.0,230,6121,58,Clear,clear sky,2026-01-13 16:01:26
+WX-0118,SHP-0217,Source,"New York, USA",40.7128,-74.006,16.0,13.0,82,1008,10.1,14,5020,91,Rain,light rain,2026-01-13 16:01:26
+WX-0119,SHP-0111,Current,In-Transit Position,46.8461,14.1296,-0.4,-2.9,61,1017,8.6,301,5179,23,Clear,clear sky,2026-01-13 16:01:26
+WX-0120,SHP-0210,Source,"London, UK",51.5074,-0.1278,10.2,8.8,61,1003,9.4,333,6555,19,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0121,SHP-0326,Destination,"Rotterdam, Netherlands",51.9225,4.47917,0.3,0.5,62,1007,8.8,42,9640,84,Clear,clear sky,2026-01-13 16:01:26
+WX-0122,SHP-0030,Current,In-Transit Position,50.6894,-4.1542,-1.9,0.7,40,1019,9.6,9,8290,67,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0123,SHP-0156,Source,"Dubai, UAE",25.2048,55.2708,21.0,16.0,57,1009,7.5,354,6640,0,Rain,light rain,2026-01-13 16:01:26
+WX-0124,SHP-0385,Source,"Dubai, UAE",25.2048,55.2708,17.6,13.2,42,1005,14.7,45,5327,42,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0125,SHP-0267,Current,In-Transit Position,6.05,95.3755,34.7,28.0,77,1002,7.3,334,7952,81,Thunderstorm,thunderstorm with rain,2026-01-13 16:01:26
+WX-0126,SHP-0124,Current,In-Transit Position,10.7479,86.9311,30.9,31.2,60,1016,4.0,332,8546,38,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0127,SHP-0036,Current,In-Transit Position,41.778,21.7739,14.9,14.0,50,1009,9.7,270,9022,26,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0128,SHP-0291,Destination,"Hamburg, Germany",53.5511,9.9937,-3.9,-2.0,80,1014,10.1,203,6883,86,Clear,clear sky,2026-01-13 16:01:26
+WX-0129,SHP-0289,Destination,"Hamburg, Germany",53.5511,9.9937,13.7,13.2,88,1019,11.6,294,6522,2,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0130,SHP-0463,Source,"New York, USA",40.7128,-74.006,12.4,15.0,60,1010,14.7,335,7719,6,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0131,SHP-0179,Destination,"Rotterdam, Netherlands",51.9225,4.47917,-5.3,-5.8,87,1019,1.3,168,6109,12,Clear,clear sky,2026-01-13 16:01:26
+WX-0132,SHP-0342,Destination,"London, UK",51.5074,-0.1278,5.4,4.1,64,1003,9.5,100,8124,40,Clouds,few clouds,2026-01-13 16:01:26
+WX-0133,SHP-0283,Current,In-Transit Position,33.8332,-108.8132,20.5,22.6,55,1001,14.0,118,9888,43,Clear,clear sky,2026-01-13 16:01:26
+WX-0134,SHP-0427,Current,In-Transit Position,12.8359,83.1781,30.8,28.0,46,1020,7.8,99,9800,20,Clear,clear sky,2026-01-13 16:01:26
+WX-0135,SHP-0430,Destination,"Rotterdam, Netherlands",51.9225,4.47917,9.6,7.1,50,996,1.9,110,6929,56,Clear,clear sky,2026-01-13 16:01:26
+WX-0136,SHP-0213,Source,"Mumbai, India",19.076,72.8777,29.4,24.8,44,1017,9.5,358,9597,59,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0137,SHP-0381,Current,In-Transit Position,46.3177,-34.7634,11.6,11.0,57,996,14.1,326,9665,47,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0138,SHP-TCG-020,Current,In-Transit Position,49.9048,-9.6482,5.5,5.9,89,1007,12.0,120,8109,83,Rain,heavy rain,2026-01-13 16:01:26
+WX-0139,SHP-0469,Current,In-Transit Position,32.3729,42.9454,14.0,11.5,72,1023,14.7,10,9515,94,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0140,SHP-0495,Destination,"Rotterdam, Netherlands",51.9225,4.47917,5.3,8.4,61,1006,0.4,226,6369,87,Rain,moderate rain,2026-01-13 16:01:26
+WX-0141,SHP-0322,Current,In-Transit Position,33.2096,-53.6403,21.2,21.6,44,1005,1.6,154,7185,74,Rain,heavy rain,2026-01-13 16:01:26
+WX-0142,SHP-TCG-018,Destination,"Amsterdam, Netherlands",52.3676,4.9041,7.4,5.2,87,990,6.2,87,8417,57,Clear,clear sky,2026-01-13 16:01:26
+WX-0143,SHP-0095,Destination,"Rotterdam, Netherlands",51.9225,4.47917,15.6,10.2,52,1015,1.5,287,8725,48,Clear,clear sky,2026-01-13 16:01:26
+WX-0144,SHP-0157,Current,In-Transit Position,31.3499,43.5887,20.4,25.1,42,1013,6.5,65,5694,95,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0145,SHP-0260,Destination,"Hamburg, Germany",53.5511,9.9937,-5.4,-6.4,81,1022,14.5,208,7230,98,Snow,light snow,2026-01-13 16:01:26
+WX-0146,SHP-0056,Destination,"Los Angeles, USA",33.9416,-118.4085,15.7,19.4,51,993,6.1,127,6750,77,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0147,SHP-0035,Current,In-Transit Position,31.3499,43.5887,20.8,20.9,69,1021,2.6,142,8381,75,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0148,SHP-0338,Source,"Mumbai, India",19.076,72.8777,29.6,25.0,82,1007,10.7,160,8121,57,Clear,clear sky,2026-01-13 16:01:26
+WX-0149,SHP-0069,Current,In-Transit Position,39.297,116.762,17.3,13.0,78,993,8.1,343,5384,81,Clear,clear sky,2026-01-13 16:01:26
+WX-0150,SHP-0135,Source,Singapore,1.3521,103.8198,24.0,24.6,47,1012,8.8,255,9423,59,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0151,SHP-0273,Destination,"Rotterdam, Netherlands",51.9225,4.47917,-0.0,0.4,56,996,10.2,181,5421,5,Clouds,few clouds,2026-01-13 16:01:26
+WX-0152,SHP-0285,Destination,"Rotterdam, Netherlands",51.9225,4.47917,5.4,7.7,42,1000,2.4,5,6386,81,Clear,clear sky,2026-01-13 16:01:26
+WX-0153,SHP-0220,Source,Singapore,1.3521,103.8198,31.8,29.0,64,1010,13.7,76,9130,77,Clear,clear sky,2026-01-13 16:01:26
+WX-0154,SHP-0165,Current,In-Transit Position,33.1282,-46.4438,23.2,17.9,68,1000,11.5,226,9502,82,Clouds,few clouds,2026-01-13 16:01:26
+WX-0155,SHP-0372,Current,In-Transit Position,15.4458,78.4868,30.0,27.6,47,1008,9.5,292,8449,8,Clear,clear sky,2026-01-13 16:01:26
+WX-0156,SHP-0392,Destination,"London, UK",51.5074,-0.1278,4.4,1.6,50,1004,14.0,166,6838,79,Clear,clear sky,2026-01-13 16:01:26
+WX-0157,SHP-0268,Source,"Dubai, UAE",25.2048,55.2708,18.3,15.6,49,1024,11.4,43,8342,49,Clear,clear sky,2026-01-13 16:01:26
+WX-0158,SHP-TCG-005,Source,Singapore,1.3521,103.8198,30.1,25.5,68,1017,7.7,167,9939,81,Rain,moderate rain,2026-01-13 16:01:26
+WX-0159,SHP-0047,Source,Singapore,1.3521,103.8198,27.8,27.1,45,996,7.7,198,8967,63,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0160,SHP-0386,Destination,"London, UK",51.5074,-0.1278,-4.9,-5.6,62,996,0.1,44,6913,41,Clear,clear sky,2026-01-13 16:01:26
+WX-0161,SHP-0077,Current,In-Transit Position,15.4458,78.4868,27.8,26.2,81,992,9.4,179,6658,7,Clear,clear sky,2026-01-13 16:01:26
+WX-0162,SHP-0359,Destination,"London, UK",51.5074,-0.1278,6.7,3.4,63,1023,13.5,183,7373,53,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0163,SHP-0481,Destination,"Rotterdam, Netherlands",51.9225,4.47917,-2.3,-0.5,51,991,8.6,193,6168,0,Clear,clear sky,2026-01-13 16:01:26
+WX-0164,SHP-0478,Current,In-Transit Position,47.1133,13.6217,-0.1,-1.8,61,1016,7.2,127,9747,99,Rain,light rain,2026-01-13 16:01:26
+WX-0165,SHP-0032,Current,In-Transit Position,36.2646,34.1848,18.3,15.7,74,1011,6.0,150,5915,38,Rain,moderate rain,2026-01-13 16:01:26
+WX-0166,SHP-0367,Source,Singapore,1.3521,103.8198,29.9,29.4,45,1008,14.8,7,5215,84,Thunderstorm,thunderstorm with rain,2026-01-13 16:01:26
+WX-0167,SHP-0436,Source,Singapore,1.3521,103.8198,27.0,28.7,55,1012,0.1,340,9715,96,Rain,heavy rain,2026-01-13 16:01:26
+WX-0168,SHP-0460,Destination,"Hamburg, Germany",53.5511,9.9937,14.9,10.8,77,1006,9.3,32,7642,17,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0169,SHP-0031,Source,"Shanghai, China",31.2304,121.4737,11.9,8.5,62,1003,7.7,328,8939,22,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0170,SHP-0052,Current,In-Transit Position,32.9385,-29.6521,12.6,5.8,45,999,4.1,219,5289,53,Rain,heavy rain,2026-01-13 16:01:26
+WX-0171,SHP-0360,Destination,"Rotterdam, Netherlands",51.9225,4.47917,0.2,-1.5,85,1019,7.7,238,6308,96,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0172,SHP-0091,Current,In-Transit Position,32.1522,39.9138,19.4,14.9,58,1018,7.2,16,8537,37,Rain,moderate rain,2026-01-13 16:01:26
+WX-0173,SHP-0050,Source,"Shanghai, China",31.2304,121.4737,19.7,18.8,76,1016,2.9,135,7440,52,Rain,light rain,2026-01-13 16:01:26
+WX-0174,SHP-TCG-012,Source,"Shanghai, China",31.2304,121.4737,12.6,13.3,75,998,9.4,330,6898,23,Clouds,few clouds,2026-01-13 16:01:26
+WX-0175,SHP-0417,Destination,"Rotterdam, Netherlands",51.9225,4.47917,-0.9,1.2,81,1004,8.2,157,7894,65,Clear,clear sky,2026-01-13 16:01:26
+WX-0176,SHP-0198,Source,"Dubai, UAE",25.2048,55.2708,9.0,6.7,81,997,7.3,141,9199,56,Clear,clear sky,2026-01-13 16:01:26
+WX-0177,SHP-0265,Source,Singapore,1.3521,103.8198,24.8,24.3,52,991,10.2,9,7172,84,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0178,SHP-0490,Destination,"Rotterdam, Netherlands",51.9225,4.47917,6.8,5.8,67,993,11.3,42,6633,44,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0179,SHP-TCG-011,Current,In-Transit Position,47.4386,-26.9149,11.8,10.2,59,998,3.3,135,9080,88,Snow,light snow,2026-01-13 16:01:26
+WX-0180,SHP-0302,Source,"Mumbai, India",19.076,72.8777,29.4,23.5,74,1005,14.6,198,5206,53,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0181,SHP-0441,Current,In-Transit Position,22.7537,65.3511,33.6,29.9,71,1010,9.7,293,9356,74,Rain,moderate rain,2026-01-13 16:01:26
+WX-0182,SHP-TCG-021,Source,"Mumbai, India",19.076,72.8777,33.9,28.4,61,1001,3.0,68,6006,33,Rain,heavy rain,2026-01-13 16:01:26
+WX-0183,SHP-0052,Source,"Shanghai, China",31.2304,121.4737,22.8,22.1,60,1008,14.5,56,7895,76,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0184,SHP-0470,Source,"Shanghai, China",31.2304,121.4737,23.1,20.9,86,1007,3.6,226,9653,3,Clear,clear sky,2026-01-13 16:01:26
+WX-0185,SHP-0373,Destination,"Los Angeles, USA",33.9416,-118.4085,18.1,16.6,65,991,14.7,144,8804,86,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0186,SHP-0472,Destination,"Amsterdam, Netherlands",52.3676,4.9041,-4.4,-2.7,67,995,11.1,74,7083,29,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0187,SHP-0328,Destination,"Rotterdam, Netherlands",51.9225,4.47917,7.5,9.3,55,1000,6.8,89,7624,0,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0188,SHP-0350,Destination,"Los Angeles, USA",33.9416,-118.4085,21.6,25.3,47,1017,14.8,53,9821,36,Clear,clear sky,2026-01-13 16:01:26
+WX-0189,SHP-0469,Source,"Mumbai, India",19.076,72.8777,23.8,24.7,69,1023,11.2,261,9870,57,Rain,light rain,2026-01-13 16:01:26
+WX-0190,SHP-0297,Current,In-Transit Position,30.5835,51.2772,26.6,23.9,59,1009,2.9,334,6812,76,Clear,clear sky,2026-01-13 16:01:26
+WX-0191,SHP-0158,Current,In-Transit Position,37.5619,31.2646,15.6,17.0,50,1010,0.5,236,9339,89,Clear,clear sky,2026-01-13 16:01:26
+WX-0192,SHP-0227,Source,"Dubai, UAE",25.2048,55.2708,16.3,12.1,68,996,0.6,200,8806,25,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0193,SHP-0485,Current,In-Transit Position,48.8532,18.438,2.0,-0.3,83,1009,1.7,319,5306,27,Clear,clear sky,2026-01-13 16:01:26
+WX-0194,SHP-0340,Destination,"London, UK",51.5074,-0.1278,13.8,10.5,78,1008,13.4,40,9356,26,Rain,moderate rain,2026-01-13 16:01:26
+WX-0195,SHP-0308,Destination,"Los Angeles, USA",33.9416,-118.4085,12.7,12.3,47,997,14.1,329,5973,72,Clouds,few clouds,2026-01-13 16:01:26
+WX-0196,SHP-0363,Source,"Mumbai, India",19.076,72.8777,31.5,34.6,40,1008,0.3,45,8320,83,Thunderstorm,thunderstorm with rain,2026-01-13 16:01:26
+WX-0197,SHP-0447,Destination,"Seattle, USA",47.6062,-122.3321,1.7,-3.8,52,996,9.9,132,5297,67,Snow,snow,2026-01-13 16:01:26
+WX-0198,SHP-0156,Destination,"Rotterdam, Netherlands",51.9225,4.47917,3.5,1.6,53,1021,0.6,128,8668,84,Clear,clear sky,2026-01-13 16:01:26
+WX-0199,SHP-0241,Destination,"Amsterdam, Netherlands",52.3676,4.9041,13.9,13.1,73,997,3.0,288,7310,56,Clouds,few clouds,2026-01-13 16:01:26
+WX-0200,SHP-0092,Source,"New York, USA",40.7128,-74.006,12.8,10.5,54,1016,10.4,42,8927,29,Clear,clear sky,2026-01-13 16:01:26
+WX-0201,SHP-0058,Source,"Shanghai, China",31.2304,121.4737,25.4,22.7,70,1015,3.1,240,7963,40,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0202,SHP-0248,Current,In-Transit Position,7.094,93.4989,30.7,30.1,59,994,7.6,301,8291,79,Clear,clear sky,2026-01-13 16:01:26
+WX-0203,SHP-0315,Destination,"Paris, France",48.8566,2.3522,7.7,8.4,43,994,13.2,226,9639,58,Clouds,few clouds,2026-01-13 16:01:26
+WX-0204,SHP-TCG-011,Source,"New York, USA",40.7128,-74.006,19.1,19.5,71,1003,1.8,198,8245,39,Clear,clear sky,2026-01-13 16:01:26
+WX-0205,SHP-0214,Current,In-Transit Position,32.6715,47.5241,17.6,18.5,51,994,7.7,25,6400,65,Rain,moderate rain,2026-01-13 16:01:26
+WX-0206,SHP-0353,Current,In-Transit Position,32.5047,8.7291,22.4,21.4,56,1009,13.7,344,6800,18,Clear,clear sky,2026-01-13 16:01:26
+WX-0207,SHP-0500,Source,Singapore,1.3521,103.8198,28.2,26.2,67,994,6.0,237,9608,64,Thunderstorm,thunderstorm with rain,2026-01-13 16:01:26
+WX-0208,SHP-0331,Destination,"Seattle, USA",47.6062,-122.3321,3.5,3.9,49,991,11.2,69,7037,9,Snow,snow,2026-01-13 16:01:26
+WX-0209,SHP-0203,Current,In-Transit Position,51.9851,12.8085,5.2,7.0,59,1008,2.6,292,5515,99,Snow,snow,2026-01-13 16:01:26
+WX-0210,SHP-0483,Current,In-Transit Position,10.7479,86.9311,32.0,30.8,63,990,12.1,167,6684,4,Thunderstorm,thunderstorm with rain,2026-01-13 16:01:26
+WX-0211,SHP-0263,Destination,"Los Angeles, USA",33.9416,-118.4085,19.5,12.8,87,1024,7.8,148,7977,19,Clouds,few clouds,2026-01-13 16:01:26
+WX-0212,SHP-0215,Current,In-Transit Position,20.6976,69.2274,28.6,24.9,66,1016,10.0,70,9234,5,Rain,heavy rain,2026-01-13 16:01:26
+WX-0213,SHP-0075,Source,Singapore,1.3521,103.8198,34.6,29.7,61,1008,0.5,19,6754,49,Clouds,few clouds,2026-01-13 16:01:26
+WX-0214,SHP-0281,Current,In-Transit Position,33.5891,-87.2238,19.5,15.6,61,995,1.1,1,7534,98,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0215,SHP-0028,Current,In-Transit Position,32.9529,40.5412,21.0,25.1,59,990,2.0,119,7033,99,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0216,SHP-0208,Current,In-Transit Position,53.3499,9.1285,4.5,3.0,51,1020,14.1,224,7891,38,Clouds,few clouds,2026-01-13 16:01:26
+WX-0217,SHP-0099,Destination,"London, UK",51.5074,-0.1278,16.5,15.6,87,1007,4.5,345,9682,28,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0218,SHP-0465,Current,In-Transit Position,25.3636,60.6598,18.1,13.0,69,1019,10.0,265,7132,40,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0219,SHP-0113,Destination,"Rotterdam, Netherlands",51.9225,4.47917,3.9,2.7,61,1019,14.3,216,8815,63,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0220,SHP-0280,Current,In-Transit Position,47.6628,-25.3452,-0.9,-5.0,83,995,8.2,113,7531,36,Clear,clear sky,2026-01-13 16:01:26
+WX-0221,SHP-0202,Current,In-Transit Position,31.4202,104.6819,8.1,7.4,53,1010,14.2,207,7238,46,Clear,clear sky,2026-01-13 16:01:26
+WX-0222,SHP-0450,Destination,"Rotterdam, Netherlands",51.9225,4.47917,1.8,1.1,43,993,11.1,192,9437,39,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0223,SHP-0174,Current,In-Transit Position,33.5078,-80.0273,20.6,13.3,46,1005,8.8,145,5905,23,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0224,SHP-0095,Current,In-Transit Position,41.2354,24.7958,17.3,14.9,45,1002,5.8,59,8359,36,Clear,clear sky,2026-01-13 16:01:26
+WX-0225,SHP-0032,Source,"Mumbai, India",19.076,72.8777,23.5,25.1,75,1006,7.8,158,9157,8,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0226,SHP-0087,Current,In-Transit Position,45.533,-40.2574,3.7,5.0,52,1017,12.9,283,7861,67,Snow,snow,2026-01-13 16:01:26
+WX-0227,SHP-0391,Destination,"Los Angeles, USA",33.9416,-118.4085,21.7,22.1,70,1020,2.8,219,8690,42,Clouds,few clouds,2026-01-13 16:01:26
+WX-0228,SHP-0438,Source,"Shanghai, China",31.2304,121.4737,26.2,23.4,55,1021,1.7,129,5498,23,Clear,clear sky,2026-01-13 16:01:26
+WX-0229,SHP-0475,Destination,"London, UK",51.5074,-0.1278,12.9,15.1,57,1001,3.9,283,9464,24,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0230,SHP-0388,Source,Singapore,1.3521,103.8198,28.6,24.8,42,1015,10.9,110,8624,66,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0231,SHP-0155,Destination,"Delhi, India",28.7041,77.1025,24.4,19.8,81,992,13.7,177,8439,95,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0232,SHP-0411,Current,In-Transit Position,47.3265,-27.6997,10.9,6.1,69,1001,4.8,87,5353,86,Clear,clear sky,2026-01-13 16:01:26
+WX-0233,SHP-0118,Destination,"Hamburg, Germany",53.5511,9.9937,-1.3,-4.5,80,995,6.7,269,6648,91,Rain,moderate rain,2026-01-13 16:01:26
+WX-0234,SHP-0429,Source,Singapore,1.3521,103.8198,34.5,34.4,48,1000,4.1,71,5622,45,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0235,SHP-0354,Destination,"Los Angeles, USA",33.9416,-118.4085,25.0,17.8,66,1010,1.0,101,9885,97,Clouds,few clouds,2026-01-13 16:01:26
+WX-0236,SHP-0378,Current,In-Transit Position,32.7758,-15.2592,21.7,23.7,89,990,13.9,187,6235,81,Rain,light rain,2026-01-13 16:01:26
+WX-0237,SHP-0229,Destination,"Rotterdam, Netherlands",51.9225,4.47917,1.9,0.4,88,1014,5.4,103,5348,35,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0238,SHP-0079,Destination,"Los Angeles, USA",33.9416,-118.4085,15.9,15.9,65,1001,6.0,20,5201,78,Rain,heavy rain,2026-01-13 16:01:26
+WX-0239,SHP-0315,Source,"London, UK",51.5074,-0.1278,12.1,12.2,84,1006,6.8,47,6294,90,Clear,clear sky,2026-01-13 16:01:26
+WX-0240,SHP-0191,Destination,"Rotterdam, Netherlands",51.9225,4.47917,-4.6,-6.8,72,1014,11.8,47,5209,24,Clear,clear sky,2026-01-13 16:01:26
+WX-0241,SHP-0105,Source,"London, UK",51.5074,-0.1278,-5.0,-8.0,73,1024,5.9,258,7444,53,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0242,SHP-0375,Destination,"Rotterdam, Netherlands",51.9225,4.47917,-4.7,-6.7,81,1001,8.7,278,9550,84,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0243,SHP-0171,Current,In-Transit Position,47.2872,21.2528,-1.9,-4.6,64,1007,14.6,46,8916,18,Snow,snow,2026-01-13 16:01:26
+WX-0244,SHP-0373,Current,In-Transit Position,31.6371,85.4914,11.8,9.8,67,1020,6.7,208,5837,85,Clouds,few clouds,2026-01-13 16:01:26
+WX-0245,SHP-0287,Current,In-Transit Position,31.6913,80.6937,12.7,9.6,43,1001,11.7,143,7686,71,Clouds,few clouds,2026-01-13 16:01:26
+WX-0246,SHP-0069,Source,"Shanghai, China",31.2304,121.4737,20.3,14.4,68,1023,4.3,17,8564,26,Rain,moderate rain,2026-01-13 16:01:26
+WX-0247,SHP-0099,Current,In-Transit Position,22.3191,65.5772,31.4,30.8,79,1011,11.4,298,6050,81,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0248,SHP-0305,Current,In-Transit Position,52.486,5.4131,13.8,9.5,53,1003,12.2,159,7586,99,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0249,SHP-0421,Current,In-Transit Position,30.0616,52.2154,18.3,20.6,52,997,9.2,276,5271,17,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0250,SHP-0286,Source,"Shanghai, China",31.2304,121.4737,12.9,13.9,58,1014,10.2,63,5511,9,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0251,SHP-0474,Destination,"Hamburg, Germany",53.5511,9.9937,7.3,5.0,66,1003,9.2,248,6568,41,Snow,snow,2026-01-13 16:01:26
+WX-0252,SHP-0049,Current,In-Transit Position,49.5179,9.0504,-5.3,-4.4,60,1024,13.1,32,8819,83,Snow,light snow,2026-01-13 16:01:26
+WX-0253,SHP-0493,Destination,"Los Angeles, USA",33.9416,-118.4085,16.8,12.4,75,1005,0.2,132,8048,76,Clear,clear sky,2026-01-13 16:01:26
+WX-0254,SHP-0164,Destination,"Los Angeles, USA",33.9416,-118.4085,19.1,20.8,75,992,13.6,119,8763,99,Clouds,few clouds,2026-01-13 16:01:26
+WX-0255,SHP-0146,Current,In-Transit Position,36.2612,118.5352,15.7,15.5,84,1007,4.1,51,7386,5,Clouds,few clouds,2026-01-13 16:01:26
+WX-0256,SHP-0425,Current,In-Transit Position,50.6894,-4.1542,0.8,-2.6,45,1011,14.0,142,6244,67,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0257,SHP-0137,Current,In-Transit Position,51.121,6.0029,-1.2,-1.0,47,995,7.1,238,6324,66,Clear,clear sky,2026-01-13 16:01:26
+WX-0258,SHP-0142,Source,"Mumbai, India",19.076,72.8777,27.6,22.4,68,995,2.9,5,5813,19,Rain,light rain,2026-01-13 16:01:26
+WX-0259,SHP-0368,Current,In-Transit Position,41.5453,31.5737,12.7,13.2,60,1024,3.0,0,6869,71,Rain,moderate rain,2026-01-13 16:01:26
+WX-0260,SHP-0041,Source,Singapore,1.3521,103.8198,31.2,31.1,77,1012,2.8,28,5044,2,Clear,clear sky,2026-01-13 16:01:26
+WX-0261,SHP-0071,Source,"Shanghai, China",31.2304,121.4737,16.1,13.1,76,993,1.8,327,5197,36,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0262,SHP-0352,Destination,"Rotterdam, Netherlands",51.9225,4.47917,8.0,6.0,41,1022,3.3,62,9672,55,Clear,clear sky,2026-01-13 16:01:26
+WX-0263,SHP-0130,Destination,"Hamburg, Germany",53.5511,9.9937,14.0,11.1,61,1005,11.8,203,6794,75,Clear,clear sky,2026-01-13 16:01:26
+WX-0264,SHP-0354,Current,In-Transit Position,33.3451,-65.6344,15.7,16.3,49,994,1.6,93,8986,43,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0265,SHP-0451,Source,"Shanghai, China",31.2304,121.4737,12.8,8.8,77,1023,6.9,264,8862,60,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0266,SHP-0412,Current,In-Transit Position,31.3499,43.5887,9.5,13.0,61,1010,6.6,21,8455,95,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0267,SHP-0136,Current,In-Transit Position,42.058,-64.5878,12.5,12.0,81,1002,2.8,145,6190,7,Rain,light rain,2026-01-13 16:01:26
+WX-0268,SHP-0225,Source,"Hamburg, Germany",53.5511,9.9937,2.7,-0.4,44,1017,0.8,105,6531,1,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0269,SHP-0269,Destination,"Hamburg, Germany",53.5511,9.9937,9.6,3.7,50,1017,5.5,216,6976,70,Rain,heavy rain,2026-01-13 16:01:26
+WX-0270,SHP-0425,Source,"New York, USA",40.7128,-74.006,17.1,16.1,47,1003,3.9,31,9732,36,Clear,clear sky,2026-01-13 16:01:26
+WX-0271,SHP-0183,Current,In-Transit Position,37.7621,31.3987,18.1,16.9,69,1005,8.1,172,7238,82,Rain,moderate rain,2026-01-13 16:01:26
+WX-0272,SHP-0466,Destination,"Delhi, India",28.7041,77.1025,22.0,23.9,56,1010,5.5,260,6205,65,Rain,light rain,2026-01-13 16:01:26
+WX-0273,SHP-0181,Destination,"London, UK",51.5074,-0.1278,10.4,5.8,43,1023,8.5,281,9318,40,Snow,light snow,2026-01-13 16:01:26
+WX-0274,SHP-0228,Destination,"Rotterdam, Netherlands",51.9225,4.47917,9.7,9.3,89,995,2.5,220,8284,70,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0275,SHP-0287,Source,"Shanghai, China",31.2304,121.4737,9.7,10.4,87,1001,12.7,41,8609,19,Clouds,few clouds,2026-01-13 16:01:26
+WX-0276,SHP-0423,Source,"Mumbai, India",19.076,72.8777,32.6,30.2,50,998,7.8,129,6520,86,Clear,clear sky,2026-01-13 16:01:26
+WX-0277,SHP-0322,Source,"Shanghai, China",31.2304,121.4737,26.3,21.4,81,993,3.6,33,9240,3,Rain,heavy rain,2026-01-13 16:01:26
+WX-0278,SHP-0384,Source,"Los Angeles, USA",33.9416,-118.4085,19.7,18.3,71,1004,10.3,259,5709,42,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0279,SHP-0089,Destination,"Hamburg, Germany",53.5511,9.9937,-6.2,-7.4,57,1024,14.9,192,8345,5,Rain,heavy rain,2026-01-13 16:01:26
+WX-0280,SHP-0270,Source,"Mumbai, India",19.076,72.8777,33.1,29.8,44,996,1.2,313,8803,55,Clouds,few clouds,2026-01-13 16:01:26
+WX-0281,SHP-0411,Destination,"Rotterdam, Netherlands",51.9225,4.47917,3.8,0.3,84,1024,3.0,334,8780,5,Rain,heavy rain,2026-01-13 16:01:26
+WX-0282,SHP-0204,Source,"Dubai, UAE",25.2048,55.2708,18.4,20.2,78,997,2.9,109,5464,59,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0283,SHP-0125,Destination,"Rotterdam, Netherlands",51.9225,4.47917,8.7,2.6,48,1018,1.8,10,6463,78,Clear,clear sky,2026-01-13 16:01:26
+WX-0284,SHP-0054,Destination,"Los Angeles, USA",33.9416,-118.4085,23.4,19.9,79,1024,3.6,54,5871,90,Clear,clear sky,2026-01-13 16:01:26
+WX-0285,SHP-0454,Current,In-Transit Position,29.2125,47.6521,15.6,10.6,85,1013,7.5,242,6777,9,Clear,clear sky,2026-01-13 16:01:26
+WX-0286,SHP-0036,Destination,"London, UK",51.5074,-0.1278,14.3,12.6,58,1008,2.8,335,5046,14,Rain,moderate rain,2026-01-13 16:01:26
+WX-0287,SHP-0152,Destination,"Beijing, China",39.9042,116.4074,18.5,19.1,41,996,1.7,336,8927,12,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0288,SHP-0029,Source,Singapore,1.3521,103.8198,36.7,30.2,87,1000,10.5,281,8214,3,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0289,SHP-0092,Current,In-Transit Position,46.5418,-33.1937,6.9,1.8,45,996,6.6,156,9043,50,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0290,SHP-0185,Destination,"Rotterdam, Netherlands",51.9225,4.47917,10.1,10.9,62,991,2.7,262,5599,44,Clear,clear sky,2026-01-13 16:01:26
+WX-0291,SHP-0042,Current,In-Transit Position,33.1554,-48.8427,14.5,9.4,49,999,7.9,346,8790,40,Clear,clear sky,2026-01-13 16:01:26
+WX-0292,SHP-TCG-001,Destination,"Los Angeles, USA",33.9416,-118.4085,22.1,18.8,86,1017,7.9,241,7365,70,Clear,clear sky,2026-01-13 16:01:26
+WX-0293,SHP-0044,Destination,"Los Angeles, USA",33.9416,-118.4085,13.6,14.5,72,1019,14.2,326,5748,84,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0294,SHP-0239,Current,In-Transit Position,37.3694,39.0798,20.8,19.9,69,1012,8.6,238,6449,6,Clouds,few clouds,2026-01-13 16:01:26
+WX-0295,SHP-0359,Source,"Mumbai, India",19.076,72.8777,29.0,29.3,45,991,0.9,298,6283,62,Clear,clear sky,2026-01-13 16:01:26
+WX-0296,SHP-0034,Current,In-Transit Position,50.6326,0.6906,-0.6,-2.5,65,1009,12.4,61,6879,84,Clear,clear sky,2026-01-13 16:01:26
+WX-0297,SHP-0357,Current,In-Transit Position,41.9459,-65.3726,23.3,22.1,64,1021,9.6,174,9830,98,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0298,SHP-0072,Source,"Dubai, UAE",25.2048,55.2708,12.1,13.2,43,1013,10.0,230,5262,81,Clear,clear sky,2026-01-13 16:01:26
+WX-0299,SHP-0217,Destination,"Rotterdam, Netherlands",51.9225,4.47917,8.9,7.7,51,1014,4.5,275,9285,51,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0300,SHP-0374,Current,In-Transit Position,42.9547,-58.309,22.8,19.4,47,1022,4.7,136,5501,56,Clear,clear sky,2026-01-13 16:01:26
+WX-0301,SHP-0233,Current,In-Transit Position,52.983,7.5507,6.6,3.8,81,1014,3.6,105,8416,77,Snow,snow,2026-01-13 16:01:26
+WX-0302,SHP-0065,Destination,"Los Angeles, USA",33.9416,-118.4085,15.9,14.6,48,1020,4.9,208,5900,48,Clouds,few clouds,2026-01-13 16:01:26
+WX-0303,SHP-0249,Source,"Shanghai, China",31.2304,121.4737,21.6,22.3,53,1011,6.1,18,5715,15,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0304,SHP-0205,Source,"Shanghai, China",31.2304,121.4737,14.9,14.9,81,1007,2.0,50,6690,52,Clear,clear sky,2026-01-13 16:01:26
+WX-0305,SHP-0154,Destination,"Hamburg, Germany",53.5511,9.9937,-1.1,-3.4,42,1011,10.9,216,7879,25,Clouds,few clouds,2026-01-13 16:01:26
+WX-0306,SHP-TCG-002,Source,"Mumbai, India",19.076,72.8777,32.8,28.9,84,990,14.8,54,9224,51,Rain,light rain,2026-01-13 16:01:26
+WX-0307,SHP-0388,Current,In-Transit Position,35.2814,42.8328,12.9,10.0,78,993,4.7,248,8549,57,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0308,SHP-0276,Destination,"London, UK",51.5074,-0.1278,12.9,10.5,42,1010,11.1,199,8228,93,Clear,clear sky,2026-01-13 16:01:26
+WX-0309,SHP-0434,Current,In-Transit Position,40.364,-120.2526,19.2,19.3,69,1008,0.2,141,7436,35,Clear,clear sky,2026-01-13 16:01:26
+WX-0310,SHP-0111,Destination,"Rotterdam, Netherlands",51.9225,4.47917,13.4,10.4,70,1003,8.0,241,7073,81,Clear,clear sky,2026-01-13 16:01:26
+WX-0311,SHP-TCG-009,Destination,"Delhi, India",28.7041,77.1025,12.5,9.2,56,994,1.0,51,8751,50,Clear,clear sky,2026-01-13 16:01:26
+WX-0312,SHP-0164,Current,In-Transit Position,32.6673,-5.6639,17.1,15.4,84,993,10.2,277,8337,67,Rain,moderate rain,2026-01-13 16:01:26
+WX-0313,SHP-0444,Source,"Mumbai, India",19.076,72.8777,28.8,26.1,76,1003,8.3,196,7269,87,Clear,clear sky,2026-01-13 16:01:26
+WX-0314,SHP-0237,Source,Singapore,1.3521,103.8198,32.5,29.0,57,991,4.6,28,8403,80,Thunderstorm,thunderstorm with rain,2026-01-13 16:01:26
+WX-0315,SHP-0170,Source,"New York, USA",40.7128,-74.006,23.2,25.5,85,1022,2.5,294,7677,51,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0316,SHP-0291,Source,Singapore,1.3521,103.8198,25.4,26.1,46,1009,4.7,197,6745,58,Clear,clear sky,2026-01-13 16:01:26
+WX-0317,SHP-TCG-003,Destination,"Los Angeles, USA",33.9416,-118.4085,21.4,21.4,54,1015,14.1,348,7540,98,Rain,heavy rain,2026-01-13 16:01:26
+WX-0318,SHP-0279,Current,In-Transit Position,28.1568,52.4362,26.6,19.4,42,1006,10.8,49,8843,6,Clear,clear sky,2026-01-13 16:01:26
+WX-0319,SHP-0277,Current,In-Transit Position,44.7087,18.1929,13.4,12.5,62,1019,12.3,235,6005,40,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0320,SHP-0327,Destination,"London, UK",51.5074,-0.1278,-4.6,-3.5,82,1017,9.3,329,6099,55,Clouds,few clouds,2026-01-13 16:01:26
+WX-0321,SHP-0026,Current,In-Transit Position,22.6435,64.8471,25.9,28.0,43,993,14.4,232,9096,32,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0322,SHP-TCG-007,Source,"Shanghai, China",31.2304,121.4737,15.8,19.2,85,1007,14.6,250,7409,59,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0323,SHP-0471,Current,In-Transit Position,32.2878,27.9196,19.8,18.0,41,1003,2.0,260,8197,63,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0324,SHP-0034,Destination,"Paris, France",48.8566,2.3522,3.8,5.7,81,1004,5.9,104,5139,77,Clear,clear sky,2026-01-13 16:01:26
+WX-0325,SHP-0484,Destination,"Beijing, China",39.9042,116.4074,13.1,13.2,86,999,9.5,339,9922,31,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0326,SHP-0323,Current,In-Transit Position,45.0099,-121.5866,0.0,2.4,42,1015,7.2,207,5070,43,Clear,clear sky,2026-01-13 16:01:26
+WX-0327,SHP-0162,Destination,"Paris, France",48.8566,2.3522,-0.9,-3.1,82,1009,7.3,326,9776,99,Snow,light snow,2026-01-13 16:01:26
+WX-0328,SHP-0326,Current,In-Transit Position,46.0446,15.6533,3.6,2.6,86,1006,2.2,289,9905,61,Snow,snow,2026-01-13 16:01:26
+WX-0329,SHP-0128,Destination,"Delhi, India",28.7041,77.1025,16.4,18.4,52,1021,13.1,119,6354,18,Clear,clear sky,2026-01-13 16:01:26
+WX-0330,SHP-0174,Destination,"Los Angeles, USA",33.9416,-118.4085,7.7,10.0,47,1024,3.9,201,7484,94,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0331,SHP-0175,Current,In-Transit Position,20.6976,69.2274,28.6,32.0,61,1006,3.5,304,6331,57,Thunderstorm,thunderstorm with rain,2026-01-13 16:01:26
+WX-0332,SHP-0343,Destination,"London, UK",51.5074,-0.1278,6.8,9.9,78,1009,1.2,82,9218,27,Clear,clear sky,2026-01-13 16:01:26
+WX-0333,SHP-0431,Current,In-Transit Position,31.0756,45.8657,14.6,13.6,83,1000,13.2,306,9891,12,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0334,SHP-0080,Source,Singapore,1.3521,103.8198,28.3,27.9,47,1024,2.6,123,6852,51,Clouds,few clouds,2026-01-13 16:01:26
+WX-0335,SHP-0368,Source,Singapore,1.3521,103.8198,26.1,23.2,63,1016,9.3,122,7753,46,Clouds,few clouds,2026-01-13 16:01:26
+WX-0336,SHP-0223,Destination,"Los Angeles, USA",33.9416,-118.4085,26.1,21.6,59,1012,13.8,23,9522,8,Rain,moderate rain,2026-01-13 16:01:26
+WX-0337,SHP-0397,Source,"New York, USA",40.7128,-74.006,23.8,23.2,43,992,8.4,89,8017,29,Clouds,few clouds,2026-01-13 16:01:26
+WX-0338,SHP-0124,Destination,"Hamburg, Germany",53.5511,9.9937,-5.3,-2.3,43,1013,12.9,44,7112,26,Snow,snow,2026-01-13 16:01:26
+WX-0339,SHP-TCG-002,Current,In-Transit Position,24.9137,59.7367,11.1,6.4,73,1013,5.3,294,8772,76,Rain,heavy rain,2026-01-13 16:01:26
+WX-0340,SHP-0371,Source,"New York, USA",40.7128,-74.006,21.0,23.6,50,1019,11.7,338,9623,93,Clouds,few clouds,2026-01-13 16:01:26
+WX-0341,SHP-0099,Source,"Mumbai, India",19.076,72.8777,26.1,27.5,64,998,13.4,358,8584,10,Clouds,few clouds,2026-01-13 16:01:26
+WX-0342,SHP-0042,Destination,"Los Angeles, USA",33.9416,-118.4085,26.9,21.9,64,999,12.3,297,6736,52,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0343,SHP-0093,Destination,"Rotterdam, Netherlands",51.9225,4.47917,10.2,14.5,75,1017,4.2,215,7499,82,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0344,SHP-0283,Destination,"Los Angeles, USA",33.9416,-118.4085,24.8,17.9,84,991,7.6,261,6961,61,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0345,SHP-0026,Source,"Mumbai, India",19.076,72.8777,27.2,29.7,55,1018,12.0,10,5935,86,Clear,clear sky,2026-01-13 16:01:26
+WX-0346,SHP-0232,Source,"Shanghai, China",31.2304,121.4737,21.6,22.0,88,1002,1.8,210,8249,4,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0347,SHP-0204,Destination,"Rotterdam, Netherlands",51.9225,4.47917,-1.9,-4.4,46,990,11.4,245,6998,2,Snow,light snow,2026-01-13 16:01:26
+WX-0348,SHP-TCG-019,Source,"Mumbai, India",19.076,72.8777,29.8,28.6,46,1009,5.8,303,9423,17,Clear,clear sky,2026-01-13 16:01:26
+WX-0349,SHP-0058,Current,In-Transit Position,33.3994,-70.4321,19.6,18.4,67,1009,14.8,115,5285,43,Rain,moderate rain,2026-01-13 16:01:26
+WX-0350,SHP-0077,Destination,"Hamburg, Germany",53.5511,9.9937,0.6,0.3,50,1024,1.7,343,7454,37,Snow,snow,2026-01-13 16:01:26
+WX-0351,SHP-0433,Current,In-Transit Position,31.854,66.3008,10.7,11.6,59,1016,7.0,91,6742,35,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0352,SHP-0212,Source,"Mumbai, India",19.076,72.8777,25.8,26.6,52,1003,11.0,137,5618,97,Clear,clear sky,2026-01-13 16:01:26
+WX-0353,SHP-TCG-006,Current,In-Transit Position,37.4949,31.9067,12.9,10.8,54,1005,3.2,240,8061,10,Clear,clear sky,2026-01-13 16:01:26
+WX-0354,SHP-0131,Current,In-Transit Position,50.1555,1.137,-2.5,-3.4,83,1004,7.5,221,6918,72,Clear,clear sky,2026-01-13 16:01:26
+WX-0355,SHP-0363,Current,In-Transit Position,31.3999,45.1356,14.8,10.1,48,998,5.4,199,8177,68,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0356,SHP-0066,Source,"Mumbai, India",19.076,72.8777,33.1,28.8,45,997,14.9,195,8178,4,Clouds,few clouds,2026-01-13 16:01:26
+WX-0357,SHP-0224,Source,"Mumbai, India",19.076,72.8777,29.6,32.5,69,1024,3.9,103,7605,78,Clouds,few clouds,2026-01-13 16:01:26
+WX-0358,SHP-0154,Source,Singapore,1.3521,103.8198,29.1,25.3,58,1005,7.9,95,8007,27,Clouds,few clouds,2026-01-13 16:01:26
+WX-0359,SHP-0225,Destination,"Amsterdam, Netherlands",52.3676,4.9041,8.8,11.7,53,1014,2.4,57,9158,62,Clouds,few clouds,2026-01-13 16:01:26
+WX-0360,SHP-0497,Source,Singapore,1.3521,103.8198,27.3,25.0,76,990,9.6,198,7543,61,Clouds,few clouds,2026-01-13 16:01:26
+WX-0361,SHP-0369,Current,In-Transit Position,50.2101,2.7924,0.7,5.1,62,995,2.6,301,8141,16,Clear,clear sky,2026-01-13 16:01:26
+WX-0362,SHP-0240,Destination,"London, UK",51.5074,-0.1278,4.9,7.6,72,994,13.8,39,8209,7,Clear,clear sky,2026-01-13 16:01:26
+WX-0363,SHP-0082,Source,"Dubai, UAE",25.2048,55.2708,26.1,25.0,66,993,2.0,127,5818,76,Clouds,few clouds,2026-01-13 16:01:26
+WX-0364,SHP-0138,Current,In-Transit Position,19.75,73.1734,29.0,21.8,82,1011,2.0,99,9853,15,Clear,clear sky,2026-01-13 16:01:26
+WX-0365,SHP-0482,Current,In-Transit Position,49.4564,-12.7876,-4.6,-6.8,71,1000,3.9,349,5860,51,Snow,snow,2026-01-13 16:01:26
+WX-0366,SHP-0207,Current,In-Transit Position,32.0166,51.9079,21.7,22.0,73,1001,9.1,36,8177,63,Clear,clear sky,2026-01-13 16:01:26
+WX-0367,SHP-0215,Destination,"London, UK",51.5074,-0.1278,14.7,11.7,88,1021,8.4,198,5074,48,Clear,clear sky,2026-01-13 16:01:26
+WX-0368,SHP-0101,Source,"New York, USA",40.7128,-74.006,17.5,15.3,83,1005,4.1,136,9337,1,Rain,moderate rain,2026-01-13 16:01:26
+WX-0369,SHP-0202,Source,"Shanghai, China",31.2304,121.4737,17.6,16.7,76,1004,6.1,238,6837,57,Rain,moderate rain,2026-01-13 16:01:26
+WX-0370,SHP-0348,Source,"New York, USA",40.7128,-74.006,21.4,21.5,44,995,11.9,306,8659,58,Clear,clear sky,2026-01-13 16:01:26
+WX-0371,SHP-0150,Source,"Shanghai, China",31.2304,121.4737,12.9,13.5,65,990,11.2,160,6357,95,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0372,SHP-0172,Source,"London, UK",51.5074,-0.1278,15.6,12.3,88,1002,6.0,241,5992,74,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0373,SHP-0330,Destination,"Los Angeles, USA",33.9416,-118.4085,24.7,22.8,72,1002,9.4,30,7409,75,Clouds,few clouds,2026-01-13 16:01:26
+WX-0374,SHP-0355,Source,Singapore,1.3521,103.8198,30.6,33.0,76,1006,11.3,250,6213,88,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0375,SHP-0123,Source,"Mumbai, India",19.076,72.8777,28.6,27.6,88,993,15.0,103,9278,24,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0376,SHP-0234,Source,"Shanghai, China",31.2304,121.4737,16.2,19.3,42,990,6.1,284,5862,87,Clear,clear sky,2026-01-13 16:01:26
+WX-0377,SHP-TCG-020,Destination,"Rotterdam, Netherlands",51.9225,4.47917,4.0,1.9,78,993,11.5,272,5291,11,Clouds,few clouds,2026-01-13 16:01:26
+WX-0378,SHP-TCG-008,Destination,"Los Angeles, USA",33.9416,-118.4085,11.2,7.0,70,997,7.1,5,9206,40,Clear,clear sky,2026-01-13 16:01:26
+WX-0379,SHP-0384,Current,In-Transit Position,37.4944,-119.4286,18.0,16.7,70,1000,2.2,245,8783,73,Rain,light rain,2026-01-13 16:01:26
+WX-0380,SHP-0399,Destination,"Rotterdam, Netherlands",51.9225,4.47917,13.5,9.9,58,1018,8.8,137,6744,22,Rain,moderate rain,2026-01-13 16:01:26
+WX-0381,SHP-0262,Current,In-Transit Position,24.3197,62.5363,14.0,15.7,85,1016,7.8,258,9678,3,Rain,moderate rain,2026-01-13 16:01:26
+WX-0382,SHP-0127,Source,"Shanghai, China",31.2304,121.4737,25.1,24.9,80,1000,10.8,171,5891,53,Clear,clear sky,2026-01-13 16:01:26
+WX-0383,SHP-0167,Source,"Mumbai, India",19.076,72.8777,29.3,25.1,85,1020,7.5,17,8250,76,Rain,heavy rain,2026-01-13 16:01:26
+WX-0384,SHP-TCG-011,Destination,"Rotterdam, Netherlands",51.9225,4.47917,15.5,10.8,75,1014,3.2,90,8148,93,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0385,SHP-0276,Current,In-Transit Position,36.2646,34.1848,13.4,8.9,44,1017,3.4,10,8666,63,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0386,SHP-0309,Current,In-Transit Position,32.4447,120.7644,14.0,17.3,83,1020,2.2,168,7406,87,Clear,clear sky,2026-01-13 16:01:26
+WX-0387,SHP-0366,Current,In-Transit Position,50.2101,2.7924,13.6,9.9,80,996,0.2,35,8457,97,Clear,clear sky,2026-01-13 16:01:26
+WX-0388,SHP-0445,Source,"Mumbai, India",19.076,72.8777,29.6,24.9,80,994,14.9,235,7633,34,Clouds,few clouds,2026-01-13 16:01:26
+WX-0389,SHP-0079,Source,"Shanghai, China",31.2304,121.4737,19.3,16.4,86,1005,4.1,237,8887,26,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0390,SHP-0437,Current,In-Transit Position,46.766,-31.624,7.6,5.1,43,1001,9.6,1,8071,57,Snow,snow,2026-01-13 16:01:26
+WX-0391,SHP-0131,Source,"London, UK",51.5074,-0.1278,4.3,5.4,71,1020,7.0,47,6100,14,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0392,SHP-0494,Current,In-Transit Position,34.0216,38.5096,14.7,14.9,57,1006,0.3,306,8668,82,Clear,clear sky,2026-01-13 16:01:26
+WX-0393,SHP-0078,Destination,"Hamburg, Germany",53.5511,9.9937,9.5,4.7,58,1010,10.4,100,5103,57,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0394,SHP-0415,Source,Singapore,1.3521,103.8198,28.8,32.9,42,1008,14.9,341,5427,49,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0395,SHP-0477,Destination,"Hamburg, Germany",53.5511,9.9937,10.5,10.6,88,1007,13.3,350,5201,43,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0396,SHP-0081,Source,"Dubai, UAE",25.2048,55.2708,14.5,13.6,46,1019,14.7,209,5347,1,Rain,heavy rain,2026-01-13 16:01:26
+WX-0397,SHP-0223,Current,In-Transit Position,33.8332,-108.8132,14.7,13.0,77,998,7.9,185,5276,68,Clear,clear sky,2026-01-13 16:01:26
+WX-0398,SHP-0412,Source,"Dubai, UAE",25.2048,55.2708,20.2,21.7,55,1015,4.9,182,7250,38,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0399,SHP-0493,Current,In-Transit Position,32.8571,-22.4556,15.6,17.0,46,998,1.3,303,9872,67,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0400,SHP-0298,Destination,"Delhi, India",28.7041,77.1025,15.4,11.0,84,1014,3.4,49,8531,46,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0401,SHP-0355,Current,In-Transit Position,47.8092,20.3146,11.4,13.0,78,1019,11.5,168,7905,10,Rain,light rain,2026-01-13 16:01:26
+WX-0402,SHP-0335,Current,In-Transit Position,49.4133,1.8314,10.1,12.0,46,1011,5.1,173,7487,56,Clear,clear sky,2026-01-13 16:01:26
+WX-0403,SHP-0177,Source,"Shanghai, China",31.2304,121.4737,23.2,24.1,44,1004,1.7,265,9813,33,Rain,moderate rain,2026-01-13 16:01:26
+WX-0404,SHP-0117,Destination,"London, UK",51.5074,-0.1278,5.4,-1.8,79,996,7.9,266,6251,90,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0405,SHP-0488,Current,In-Transit Position,17.0118,75.672,27.9,27.9,61,1002,3.2,133,7421,43,Clear,clear sky,2026-01-13 16:01:26
+WX-0406,SHP-0234,Current,In-Transit Position,31.5557,92.6878,23.1,23.4,87,1004,8.6,270,7503,96,Rain,light rain,2026-01-13 16:01:26
+WX-0407,SHP-0197,Source,"Shanghai, China",31.2304,121.4737,18.9,20.6,74,991,1.1,116,7991,21,Rain,light rain,2026-01-13 16:01:26
+WX-0408,SHP-0141,Source,"London, UK",51.5074,-0.1278,-1.2,-2.4,68,1010,0.8,117,7938,44,Clear,clear sky,2026-01-13 16:01:26
+WX-0409,SHP-0109,Source,"New York, USA",40.7128,-74.006,20.9,25.5,62,1017,4.2,6,5980,97,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0410,SHP-0342,Source,"Mumbai, India",19.076,72.8777,28.0,27.5,52,1011,9.5,125,7116,39,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0411,SHP-0422,Current,In-Transit Position,49.1747,2.0546,12.7,7.5,65,992,7.2,200,9165,73,Clear,clear sky,2026-01-13 16:01:26
+WX-0412,SHP-0450,Current,In-Transit Position,50.3531,-6.5088,2.6,-3.7,68,1009,14.2,252,5383,1,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0413,SHP-0063,Source,Singapore,1.3521,103.8198,31.1,31.8,88,1004,5.3,217,8459,92,Clear,clear sky,2026-01-13 16:01:26
+WX-0414,SHP-0435,Current,In-Transit Position,36.4262,33.9383,10.4,10.4,82,991,11.2,165,9913,47,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0415,SHP-0418,Source,"Dubai, UAE",25.2048,55.2708,13.4,13.9,83,1024,4.1,305,8041,45,Clear,clear sky,2026-01-13 16:01:26
+WX-0416,SHP-0213,Current,In-Transit Position,43.3995,18.1236,22.0,21.0,67,1001,13.9,300,7313,5,Rain,moderate rain,2026-01-13 16:01:26
+WX-0417,SHP-0332,Source,"New York, USA",40.7128,-74.006,9.9,11.0,54,993,4.8,101,6165,96,Clear,clear sky,2026-01-13 16:01:26
+WX-0418,SHP-0103,Current,In-Transit Position,51.1378,-1.0148,13.3,12.9,77,994,7.0,79,9292,44,Clouds,few clouds,2026-01-13 16:01:26
+WX-0419,SHP-0265,Current,In-Transit Position,48.3312,19.3763,9.1,8.0,54,999,9.8,197,6058,85,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0420,SHP-0102,Current,In-Transit Position,34.353,119.6498,20.4,12.8,82,1010,12.1,11,9603,53,Clear,clear sky,2026-01-13 16:01:26
+WX-0421,SHP-0249,Destination,"Beijing, China",39.9042,116.4074,20.0,13.2,51,999,11.1,108,5738,32,Rain,heavy rain,2026-01-13 16:01:26
+WX-0422,SHP-0191,Current,In-Transit Position,50.0523,8.0346,0.4,-5.0,63,1012,2.7,160,6129,85,Snow,snow,2026-01-13 16:01:26
+WX-0423,SHP-0220,Current,In-Transit Position,12.8359,83.1781,33.1,29.6,51,998,14.9,340,7241,56,Clear,clear sky,2026-01-13 16:01:26
+WX-0424,SHP-0357,Destination,"Rotterdam, Netherlands",51.9225,4.47917,0.3,1.9,65,1010,1.4,351,9221,62,Snow,light snow,2026-01-13 16:01:26
+WX-0425,SHP-0196,Source,"New York, USA",40.7128,-74.006,16.7,13.6,58,1017,1.2,244,9059,21,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0426,SHP-0374,Destination,"Rotterdam, Netherlands",51.9225,4.47917,8.2,7.9,81,1013,5.9,341,8477,69,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0427,SHP-0186,Source,"New York, USA",40.7128,-74.006,22.2,18.5,86,1018,5.4,310,6753,19,Clear,clear sky,2026-01-13 16:01:26
+WX-0428,SHP-0382,Source,"London, UK",51.5074,-0.1278,9.6,12.2,80,994,13.5,232,8533,74,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0429,SHP-0039,Destination,"Rotterdam, Netherlands",51.9225,4.47917,-4.1,0.5,48,1006,5.7,357,7734,45,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0430,SHP-0291,Current,In-Transit Position,26.4076,58.7833,18.9,17.7,44,1014,9.1,107,7230,20,Rain,heavy rain,2026-01-13 16:01:26
+WX-0431,SHP-0178,Source,"Shanghai, China",31.2304,121.4737,10.8,11.1,48,1019,14.6,237,9824,73,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0432,SHP-0310,Source,"Dubai, UAE",25.2048,55.2708,24.1,24.0,65,1013,9.8,284,7621,28,Clear,clear sky,2026-01-13 16:01:26
+WX-0433,SHP-0314,Destination,"Delhi, India",28.7041,77.1025,14.3,10.4,84,1021,2.0,43,7060,36,Rain,moderate rain,2026-01-13 16:01:26
+WX-0434,SHP-0407,Source,"Mumbai, India",19.076,72.8777,32.9,31.0,72,996,14.0,267,8878,77,Clear,clear sky,2026-01-13 16:01:26
+WX-0435,SHP-0386,Source,"Mumbai, India",19.076,72.8777,31.9,29.6,67,1016,7.8,176,6510,94,Clear,clear sky,2026-01-13 16:01:26
+WX-0436,SHP-0062,Current,In-Transit Position,31.6275,49.4007,15.1,17.7,52,1000,5.1,233,6299,98,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0437,SHP-0070,Source,"Dubai, UAE",25.2048,55.2708,13.2,10.5,80,1006,12.2,317,5675,11,Clear,clear sky,2026-01-13 16:01:26
+WX-0438,SHP-0282,Current,In-Transit Position,42.058,-64.5878,19.7,19.7,51,999,10.7,251,7603,45,Clear,clear sky,2026-01-13 16:01:26
+WX-0439,SHP-0218,Destination,"Hamburg, Germany",53.5511,9.9937,-4.0,-2.6,43,1017,11.6,209,8310,40,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0440,SHP-0395,Source,"Shanghai, China",31.2304,121.4737,12.2,11.6,81,1007,6.8,121,7980,12,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0441,SHP-0474,Source,Singapore,1.3521,103.8198,28.4,24.6,52,995,1.0,198,6952,32,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0442,SHP-0442,Destination,"Hamburg, Germany",53.5511,9.9937,8.3,9.0,61,997,0.4,130,7069,8,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0443,SHP-0426,Destination,"Paris, France",48.8566,2.3522,5.9,3.0,52,1022,12.0,138,7582,51,Clear,clear sky,2026-01-13 16:01:26
+WX-0444,SHP-0439,Source,Singapore,1.3521,103.8198,27.7,25.6,66,992,8.2,114,8401,66,Clear,clear sky,2026-01-13 16:01:26
+WX-0445,SHP-0322,Destination,"Los Angeles, USA",33.9416,-118.4085,23.9,24.5,50,992,11.0,57,5876,72,Rain,moderate rain,2026-01-13 16:01:26
+WX-0446,SHP-0067,Current,In-Transit Position,48.1112,-22.2058,6.7,6.3,65,1010,11.4,205,5214,49,Snow,snow,2026-01-13 16:01:26
+WX-0447,SHP-0346,Current,In-Transit Position,39.954,-120.1349,18.8,16.3,45,1022,3.2,307,7616,68,Clear,clear sky,2026-01-13 16:01:26
+WX-0448,SHP-0417,Current,In-Transit Position,43.9072,19.7167,14.8,11.9,68,1009,14.6,287,6841,65,Rain,light rain,2026-01-13 16:01:26
+WX-0449,SHP-0169,Source,"New York, USA",40.7128,-74.006,23.8,25.2,73,998,7.1,86,5729,50,Clear,clear sky,2026-01-13 16:01:26
+WX-0450,SHP-0106,Current,In-Transit Position,42.3943,-62.2332,12.1,9.0,44,1013,2.3,315,7051,33,Clear,clear sky,2026-01-13 16:01:26
+WX-0451,SHP-0312,Current,In-Transit Position,45.2431,17.1771,-4.0,-5.4,71,1022,5.7,72,5890,20,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0452,SHP-0085,Current,In-Transit Position,52.7227,6.431,12.3,10.6,79,993,12.3,163,6517,93,Snow,snow,2026-01-13 16:01:26
+WX-0453,SHP-0459,Current,In-Transit Position,46.6427,10.823,5.6,3.3,67,1019,8.2,128,6716,90,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0454,SHP-0168,Current,In-Transit Position,51.3881,5.495,6.4,7.6,63,1008,8.7,291,9839,24,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0455,SHP-0142,Destination,"London, UK",51.5074,-0.1278,2.3,-2.4,87,993,12.0,61,7489,71,Rain,light rain,2026-01-13 16:01:26
+WX-0456,SHP-0366,Destination,"London, UK",51.5074,-0.1278,-1.8,-4.2,80,1021,9.5,20,6115,61,Rain,moderate rain,2026-01-13 16:01:26
+WX-0457,SHP-0378,Destination,"Los Angeles, USA",33.9416,-118.4085,13.0,13.3,80,1009,14.3,296,9771,93,Clear,clear sky,2026-01-13 16:01:26
+WX-0458,SHP-TCG-001,Source,"Shanghai, China",31.2304,121.4737,22.6,23.5,80,1015,13.1,19,7375,9,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0459,SHP-0205,Current,In-Transit Position,33.6976,-96.8191,21.2,20.2,75,1013,0.5,8,7795,12,Rain,light rain,2026-01-13 16:01:26
+WX-0460,SHP-0358,Source,"Hamburg, Germany",53.5511,9.9937,5.9,2.0,46,995,1.5,351,7808,80,Rain,light rain,2026-01-13 16:01:26
+WX-0461,SHP-0456,Source,Singapore,1.3521,103.8198,30.4,33.6,71,1014,13.8,183,5825,29,Thunderstorm,thunderstorm with rain,2026-01-13 16:01:26
+WX-0462,SHP-0396,Source,"New York, USA",40.7128,-74.006,9.9,12.5,65,994,13.2,274,6920,89,Clear,clear sky,2026-01-13 16:01:26
+WX-0463,SHP-0467,Source,"Shanghai, China",31.2304,121.4737,17.6,16.2,75,1023,2.5,206,5682,95,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0464,SHP-0134,Current,In-Transit Position,15.9678,77.5485,29.6,26.5,46,1003,8.4,200,8204,32,Clear,clear sky,2026-01-13 16:01:26
+WX-0465,SHP-0340,Source,"Mumbai, India",19.076,72.8777,33.5,31.8,57,1015,12.8,295,9920,77,Rain,moderate rain,2026-01-13 16:01:26
+WX-0466,SHP-0478,Source,"Dubai, UAE",25.2048,55.2708,21.5,24.0,65,1023,11.0,108,7004,23,Clouds,few clouds,2026-01-13 16:01:26
+WX-0467,SHP-0200,Current,In-Transit Position,29.0176,54.092,22.0,19.9,74,1004,11.8,212,7504,44,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0468,SHP-0318,Destination,"London, UK",51.5074,-0.1278,-1.6,-3.1,71,1016,6.9,227,8884,37,Rain,light rain,2026-01-13 16:01:26
+WX-0469,SHP-0264,Current,In-Transit Position,33.0469,-39.2474,14.1,10.5,48,1016,9.3,252,9101,80,Rain,heavy rain,2026-01-13 16:01:26
+WX-0470,SHP-0474,Current,In-Transit Position,26.9296,57.845,11.2,12.4,68,1004,9.7,173,7284,50,Clear,clear sky,2026-01-13 16:01:26
+WX-0471,SHP-0094,Current,In-Transit Position,36.1591,34.4462,17.1,16.6,75,990,12.6,186,5695,31,Rain,moderate rain,2026-01-13 16:01:26
+WX-0472,SHP-0344,Source,"Shanghai, China",31.2304,121.4737,14.1,18.0,66,995,8.9,305,6060,27,Clear,clear sky,2026-01-13 16:01:26
+WX-0473,SHP-0488,Source,Singapore,1.3521,103.8198,30.4,24.5,82,996,9.8,354,5310,99,Clear,clear sky,2026-01-13 16:01:26
+WX-0474,SHP-0239,Source,Singapore,1.3521,103.8198,33.1,27.7,76,998,10.4,191,6404,5,Clear,clear sky,2026-01-13 16:01:26
+WX-0475,SHP-0144,Current,In-Transit Position,37.2278,32.4146,18.3,12.9,51,1016,5.9,359,6736,85,Clouds,few clouds,2026-01-13 16:01:26
+WX-0476,SHP-0428,Source,"New York, USA",40.7128,-74.006,13.4,11.0,72,993,13.8,345,6238,46,Clear,clear sky,2026-01-13 16:01:26
+WX-0477,SHP-TCG-001,Current,In-Transit Position,32.4776,11.1279,24.0,22.8,71,1001,3.2,98,7379,44,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0478,SHP-0200,Source,Singapore,1.3521,103.8198,33.2,28.6,86,1000,8.7,77,9901,76,Rain,moderate rain,2026-01-13 16:01:26
+WX-0479,SHP-0247,Current,In-Transit Position,49.0687,2.1538,11.3,7.4,41,996,1.5,228,5338,56,Clear,clear sky,2026-01-13 16:01:26
+WX-0480,SHP-0403,Current,In-Transit Position,22.3191,65.5772,28.2,28.0,66,1015,14.3,58,6115,48,Clouds,few clouds,2026-01-13 16:01:26
+WX-0481,SHP-0295,Current,In-Transit Position,42.5893,29.6972,11.0,7.3,60,998,0.3,6,9747,41,Clear,clear sky,2026-01-13 16:01:26
+WX-0482,SHP-0026,Destination,"London, UK",51.5074,-0.1278,8.7,9.8,71,1022,2.4,18,6915,72,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0483,SHP-0377,Source,"Mumbai, India",19.076,72.8777,26.1,27.1,88,1013,5.7,146,6392,93,Rain,light rain,2026-01-13 16:01:26
+WX-0484,SHP-0126,Source,"Mumbai, India",19.076,72.8777,32.8,33.0,47,1023,3.5,213,6877,19,Clear,clear sky,2026-01-13 16:01:26
+WX-0485,SHP-0083,Destination,"Hamburg, Germany",53.5511,9.9937,-4.3,-6.3,84,1007,6.4,155,7725,61,Rain,heavy rain,2026-01-13 16:01:26
+WX-0486,SHP-0037,Current,In-Transit Position,39.8995,27.3354,22.0,21.7,65,1019,0.5,245,8021,60,Rain,light rain,2026-01-13 16:01:26
+WX-0487,SHP-0259,Source,Singapore,1.3521,103.8198,25.2,23.7,61,1014,2.0,185,9853,93,Clear,clear sky,2026-01-13 16:01:26
+WX-0488,SHP-0466,Source,"Mumbai, India",19.076,72.8777,36.3,36.0,74,1019,1.1,158,7292,11,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0489,SHP-0349,Current,In-Transit Position,48.9836,10.0662,9.7,6.9,73,1003,1.5,79,8789,65,Clear,clear sky,2026-01-13 16:01:26
+WX-0490,SHP-0304,Destination,"London, UK",51.5074,-0.1278,10.5,11.3,46,1001,14.5,283,7075,38,Clouds,few clouds,2026-01-13 16:01:26
+WX-0491,SHP-0402,Current,In-Transit Position,39.1341,-119.8995,18.1,19.3,58,1000,14.8,115,9061,74,Clouds,few clouds,2026-01-13 16:01:26
+WX-0492,SHP-0405,Destination,"Amsterdam, Netherlands",52.3676,4.9041,13.7,9.3,76,997,14.3,112,8199,39,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0493,SHP-0406,Current,In-Transit Position,35.7408,118.8392,17.4,15.4,65,996,9.5,273,6606,69,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0494,SHP-0208,Source,"Hamburg, Germany",53.5511,9.9937,3.2,1.9,60,1011,13.3,231,8723,93,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0495,SHP-0177,Current,In-Transit Position,32.342,23.122,14.8,16.5,55,991,4.8,67,9379,78,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0496,SHP-0059,Current,In-Transit Position,32.1793,37.5149,21.3,24.3,84,1008,13.4,309,9919,6,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0497,SHP-0240,Source,"Mumbai, India",19.076,72.8777,29.6,28.1,72,1010,8.5,84,9216,38,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0498,SHP-0406,Destination,"Beijing, China",39.9042,116.4074,9.7,11.6,80,1005,12.6,249,6124,58,Clouds,few clouds,2026-01-13 16:01:26
+WX-0499,SHP-0361,Source,"Shanghai, China",31.2304,121.4737,21.4,16.7,43,1012,8.3,257,7676,1,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0500,SHP-0261,Destination,"London, UK",51.5074,-0.1278,-6.2,-7.3,56,1008,13.3,266,7600,15,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0501,SHP-0310,Destination,"Rotterdam, Netherlands",51.9225,4.47917,5.6,7.4,63,1000,5.5,106,9446,46,Snow,light snow,2026-01-13 16:01:26
+WX-0502,SHP-0434,Destination,"Seattle, USA",47.6062,-122.3321,16.3,14.0,68,992,13.0,182,7062,4,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0503,SHP-0215,Source,"Mumbai, India",19.076,72.8777,29.5,30.9,70,1020,11.7,244,7528,57,Clear,clear sky,2026-01-13 16:01:26
+WX-0504,SHP-0070,Destination,"Rotterdam, Netherlands",51.9225,4.47917,13.1,10.6,45,1000,0.3,61,7515,98,Clear,clear sky,2026-01-13 16:01:26
+WX-0505,SHP-0421,Source,Singapore,1.3521,103.8198,33.0,34.1,84,992,0.5,53,6894,73,Thunderstorm,thunderstorm with rain,2026-01-13 16:01:26
+WX-0506,SHP-0271,Current,In-Transit Position,48.182,11.59,3.6,5.7,40,1017,8.1,62,6703,70,Snow,snow,2026-01-13 16:01:26
+WX-0507,SHP-0283,Source,"Shanghai, China",31.2304,121.4737,16.4,15.3,62,1010,7.1,346,7456,69,Clear,clear sky,2026-01-13 16:01:26
+WX-0508,SHP-0057,Destination,"Hamburg, Germany",53.5511,9.9937,9.0,6.3,58,1017,5.3,25,8173,29,Clear,clear sky,2026-01-13 16:01:26
+WX-0509,SHP-0122,Source,"New York, USA",40.7128,-74.006,19.5,17.1,63,1020,10.1,167,8964,23,Clear,clear sky,2026-01-13 16:01:26
+WX-0510,SHP-TCG-025,Source,"Shanghai, China",31.2304,121.4737,21.6,20.1,46,1004,12.6,187,8419,56,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0511,SHP-0424,Source,Singapore,1.3521,103.8198,25.3,21.8,87,1010,14.8,335,9499,15,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0512,SHP-0341,Destination,"Hamburg, Germany",53.5511,9.9937,6.4,4.9,49,992,1.0,179,5142,35,Clear,clear sky,2026-01-13 16:01:26
+WX-0513,SHP-TCG-014,Destination,"Hamburg, Germany",53.5511,9.9937,-1.8,-4.6,83,1022,13.5,75,8099,56,Rain,light rain,2026-01-13 16:01:26
+WX-0514,SHP-TCG-015,Source,"New York, USA",40.7128,-74.006,23.1,22.1,66,1023,4.5,54,7261,94,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0515,SHP-0401,Current,In-Transit Position,33.3994,-70.4321,17.8,16.9,58,993,8.6,230,6797,72,Rain,moderate rain,2026-01-13 16:01:26
+WX-0516,SHP-0377,Current,In-Transit Position,35.616,35.6449,22.9,22.7,80,1020,7.1,203,8873,97,Rain,heavy rain,2026-01-13 16:01:26
+WX-0517,SHP-0033,Source,"Shanghai, China",31.2304,121.4737,24.9,23.1,78,999,3.5,36,7504,50,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0518,SHP-0323,Destination,"Seattle, USA",47.6062,-122.3321,-0.4,-4.1,63,1018,13.9,54,5160,3,Clear,clear sky,2026-01-13 16:01:26
+WX-0519,SHP-0233,Source,"Hamburg, Germany",53.5511,9.9937,6.2,7.3,78,991,10.4,56,9789,22,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0520,SHP-0471,Source,"Shanghai, China",31.2304,121.4737,13.3,16.0,40,1022,8.3,42,8624,45,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0521,SHP-0199,Destination,"Hamburg, Germany",53.5511,9.9937,-6.4,-7.7,65,993,12.1,58,6155,66,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0522,SHP-0098,Destination,"Rotterdam, Netherlands",51.9225,4.47917,5.7,2.5,50,1022,3.0,189,9438,58,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0523,SHP-0487,Source,"Shanghai, China",31.2304,121.4737,20.5,18.7,48,1008,9.7,169,7813,7,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0524,SHP-0316,Source,"Mumbai, India",19.076,72.8777,25.4,22.2,40,1004,8.3,286,7280,79,Clear,clear sky,2026-01-13 16:01:26
+WX-0525,SHP-0090,Source,"New York, USA",40.7128,-74.006,24.1,24.9,80,1017,12.4,353,7869,73,Clouds,few clouds,2026-01-13 16:01:26
+WX-0526,SHP-0455,Destination,"Hamburg, Germany",53.5511,9.9937,-0.8,-4.4,49,1024,4.9,156,5157,66,Snow,snow,2026-01-13 16:01:26
+WX-0527,SHP-0266,Source,"Hamburg, Germany",53.5511,9.9937,2.1,2.2,42,1013,2.5,50,5590,27,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0528,SHP-0179,Source,"Dubai, UAE",25.2048,55.2708,11.8,9.8,61,1020,12.9,201,9380,62,Rain,light rain,2026-01-13 16:01:26
+WX-0529,SHP-0415,Current,In-Transit Position,39.4574,35.3267,12.5,9.8,68,1007,1.5,128,8006,22,Clouds,few clouds,2026-01-13 16:01:26
+WX-0530,SHP-0117,Source,"Mumbai, India",19.076,72.8777,28.5,24.7,85,1009,10.5,203,5031,92,Clear,clear sky,2026-01-13 16:01:26
+WX-0531,SHP-0235,Current,In-Transit Position,33.8603,-111.212,12.4,9.4,81,1002,10.6,48,6193,64,Rain,moderate rain,2026-01-13 16:01:26
+WX-0532,SHP-0438,Destination,"Los Angeles, USA",33.9416,-118.4085,18.9,18.4,49,1020,1.0,113,9155,76,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0533,SHP-0397,Destination,"Rotterdam, Netherlands",51.9225,4.47917,3.1,0.8,44,998,3.0,239,5166,0,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0534,SHP-0478,Destination,"Rotterdam, Netherlands",51.9225,4.47917,9.5,9.5,60,1013,8.7,190,8331,68,Clouds,few clouds,2026-01-13 16:01:26
+WX-0535,SHP-0371,Destination,"Rotterdam, Netherlands",51.9225,4.47917,-0.1,1.2,59,998,2.0,276,6734,2,Clear,clear sky,2026-01-13 16:01:26
+WX-0536,SHP-0124,Source,Singapore,1.3521,103.8198,27.3,28.8,68,1004,4.0,261,7005,88,Clear,clear sky,2026-01-13 16:01:26
+WX-0537,SHP-0188,Source,"Mumbai, India",19.076,72.8777,29.5,32.5,70,1003,1.4,278,8391,88,Clear,clear sky,2026-01-13 16:01:26
+WX-0538,SHP-0257,Destination,"Rotterdam, Netherlands",51.9225,4.47917,12.4,8.7,50,1022,4.4,122,8073,62,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0539,SHP-0495,Source,"Dubai, UAE",25.2048,55.2708,9.8,12.4,63,991,14.1,110,8457,61,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0540,SHP-0181,Source,"Mumbai, India",19.076,72.8777,27.5,25.6,63,1012,4.4,288,9754,89,Clouds,few clouds,2026-01-13 16:01:26
+WX-0541,SHP-0252,Destination,"London, UK",51.5074,-0.1278,-0.9,-1.5,80,998,6.3,140,8508,90,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0542,SHP-0372,Source,Singapore,1.3521,103.8198,25.4,28.5,77,1006,11.6,195,6750,25,Thunderstorm,thunderstorm with rain,2026-01-13 16:01:26
+WX-0543,SHP-0072,Current,In-Transit Position,39.3652,28.3512,15.2,17.2,43,1012,12.0,188,5094,15,Rain,heavy rain,2026-01-13 16:01:26
+WX-0544,SHP-0162,Current,In-Transit Position,50.5796,0.7402,0.6,0.7,66,1005,8.6,22,9230,89,Clear,clear sky,2026-01-13 16:01:26
+WX-0545,SHP-0332,Current,In-Transit Position,50.1289,-8.0785,8.5,2.8,50,1019,8.0,273,5366,7,Clear,clear sky,2026-01-13 16:01:26
+WX-0546,SHP-0285,Current,In-Transit Position,37.2278,32.4146,17.4,14.7,60,1012,3.2,204,6152,99,Rain,heavy rain,2026-01-13 16:01:26
+WX-0547,SHP-0250,Destination,"Hamburg, Germany",53.5511,9.9937,1.9,-2.3,58,1008,14.5,265,6393,35,Clouds,few clouds,2026-01-13 16:01:26
+WX-0548,SHP-0077,Source,Singapore,1.3521,103.8198,33.9,29.4,58,1014,3.7,180,5008,22,Rain,moderate rain,2026-01-13 16:01:26
+WX-0549,SHP-0071,Current,In-Transit Position,39.7307,116.5087,19.2,19.0,56,996,4.1,73,9096,8,Rain,heavy rain,2026-01-13 16:01:26
+WX-0550,SHP-0145,Destination,"Los Angeles, USA",33.9416,-118.4085,20.4,21.1,52,1021,7.2,60,9625,70,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0551,SHP-0309,Source,"Shanghai, China",31.2304,121.4737,18.5,15.9,55,1022,14.3,80,9735,85,Clear,clear sky,2026-01-13 16:01:26
+WX-0552,SHP-0037,Destination,"Rotterdam, Netherlands",51.9225,4.47917,-1.6,-7.6,71,1010,10.0,314,9319,41,Snow,snow,2026-01-13 16:01:26
+WX-0553,SHP-0439,Current,In-Transit Position,36.8474,40.0181,14.3,9.5,47,998,13.4,57,5430,39,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0554,SHP-TCG-019,Destination,"London, UK",51.5074,-0.1278,13.0,12.2,63,1017,8.5,311,5357,13,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0555,SHP-0286,Destination,"Los Angeles, USA",33.9416,-118.4085,15.5,18.1,70,997,8.6,12,5869,4,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0556,SHP-0440,Source,"New York, USA",40.7128,-74.006,24.8,19.4,76,1021,8.4,132,7648,6,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0557,SHP-0369,Source,"Mumbai, India",19.076,72.8777,33.4,33.9,84,993,12.8,189,7382,4,Rain,light rain,2026-01-13 16:01:26
+WX-0558,SHP-0341,Current,In-Transit Position,20.6657,69.1041,36.6,30.3,62,1022,11.4,204,8848,18,Clouds,few clouds,2026-01-13 16:01:26
+WX-0559,SHP-0348,Destination,"Rotterdam, Netherlands",51.9225,4.47917,13.9,13.4,87,1024,4.6,194,5067,60,Clouds,few clouds,2026-01-13 16:01:26
+WX-0560,SHP-0195,Current,In-Transit Position,19.6217,70.9807,27.5,22.6,80,1024,2.4,336,9005,13,Clouds,few clouds,2026-01-13 16:01:26
+WX-0561,SHP-0341,Source,Singapore,1.3521,103.8198,27.8,30.6,74,996,4.8,191,9594,35,Rain,light rain,2026-01-13 16:01:26
+WX-0562,SHP-0068,Current,In-Transit Position,41.778,21.7739,16.8,12.5,79,998,0.2,322,8423,48,Clouds,few clouds,2026-01-13 16:01:26
+WX-0563,SHP-0321,Current,In-Transit Position,38.3429,117.3193,10.5,6.3,42,1024,14.0,325,8802,6,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0564,SHP-0360,Source,"Dubai, UAE",25.2048,55.2708,13.1,11.9,65,1009,12.2,354,9951,43,Rain,heavy rain,2026-01-13 16:01:26
+WX-0565,SHP-0247,Destination,"Paris, France",48.8566,2.3522,5.6,5.0,72,1013,7.8,61,9154,56,Clouds,few clouds,2026-01-13 16:01:26
+WX-0566,SHP-0116,Current,In-Transit Position,32.1522,39.9138,17.3,12.0,81,1016,4.3,356,8382,65,Clear,clear sky,2026-01-13 16:01:26
+WX-0567,SHP-0459,Source,"Mumbai, India",19.076,72.8777,30.9,35.8,52,1006,8.8,277,9831,74,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0568,SHP-0173,Current,In-Transit Position,38.8308,29.3671,25.0,25.5,43,991,8.3,348,7369,9,Clear,clear sky,2026-01-13 16:01:26
+WX-0569,SHP-0490,Source,"Dubai, UAE",25.2048,55.2708,21.4,16.5,48,1017,12.3,297,6257,80,Clear,clear sky,2026-01-13 16:01:26
+WX-0570,SHP-0143,Current,In-Transit Position,48.8831,2.3274,13.9,6.8,82,1000,11.6,288,8264,0,Clouds,few clouds,2026-01-13 16:01:26
+WX-0571,SHP-0067,Source,"New York, USA",40.7128,-74.006,19.4,17.5,42,997,3.3,162,5468,98,Clear,clear sky,2026-01-13 16:01:26
+WX-0572,SHP-0433,Destination,"Los Angeles, USA",33.9416,-118.4085,19.7,18.0,45,1022,6.9,18,8968,7,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0573,SHP-0115,Current,In-Transit Position,19.6217,70.9807,34.3,30.2,72,1009,4.7,326,8835,85,Clear,clear sky,2026-01-13 16:01:26
+WX-0574,SHP-0337,Destination,"London, UK",51.5074,-0.1278,-0.7,2.8,86,1000,12.8,22,9013,47,Clear,clear sky,2026-01-13 16:01:26
+WX-0575,SHP-0187,Destination,"Los Angeles, USA",33.9416,-118.4085,19.4,19.2,49,1020,7.3,149,6928,63,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0576,SHP-0108,Destination,"Paris, France",48.8566,2.3522,12.5,10.0,72,1015,14.6,23,8581,28,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0577,SHP-0258,Source,"Dubai, UAE",25.2048,55.2708,22.8,16.5,46,1020,0.7,9,7133,41,Rain,light rain,2026-01-13 16:01:26
+WX-0578,SHP-0087,Destination,"Rotterdam, Netherlands",51.9225,4.47917,-0.7,-0.5,54,1001,5.1,238,8836,30,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0579,SHP-0078,Source,Singapore,1.3521,103.8198,29.9,27.5,80,1003,14.3,184,9923,92,Rain,light rain,2026-01-13 16:01:26
+WX-0580,SHP-0477,Source,Singapore,1.3521,103.8198,28.4,30.7,49,992,6.0,153,8133,30,Clear,clear sky,2026-01-13 16:01:26
+WX-0581,SHP-0317,Destination,"Paris, France",48.8566,2.3522,9.1,11.0,88,1011,3.4,10,8602,5,Snow,snow,2026-01-13 16:01:26
+WX-0582,SHP-0106,Source,"New York, USA",40.7128,-74.006,24.4,18.3,40,993,7.3,300,5245,14,Rain,light rain,2026-01-13 16:01:26
+WX-0583,SHP-0445,Destination,"London, UK",51.5074,-0.1278,6.2,-1.3,85,991,9.1,351,7199,34,Rain,heavy rain,2026-01-13 16:01:26
+WX-0584,SHP-0382,Current,In-Transit Position,50.4736,0.8394,13.1,11.5,42,1014,9.0,28,7181,62,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0585,SHP-0028,Source,"Dubai, UAE",25.2048,55.2708,14.1,15.3,79,1004,6.9,332,8938,9,Clear,clear sky,2026-01-13 16:01:26
+WX-0586,SHP-0104,Destination,"Los Angeles, USA",33.9416,-118.4085,24.0,21.3,88,1020,0.9,78,5949,46,Clear,clear sky,2026-01-13 16:01:26
+WX-0587,SHP-0098,Source,"Dubai, UAE",25.2048,55.2708,15.5,14.0,71,1011,6.1,68,6744,22,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0588,SHP-0290,Current,In-Transit Position,50.0523,8.0346,9.2,6.0,50,1009,2.9,157,8657,15,Clear,clear sky,2026-01-13 16:01:26
+WX-0589,SHP-0082,Current,In-Transit Position,36.1591,34.4462,11.4,10.1,44,1016,1.9,192,5180,2,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0590,SHP-0327,Source,"Mumbai, India",19.076,72.8777,35.0,32.0,57,1004,1.4,253,7243,63,Thunderstorm,thunderstorm with rain,2026-01-13 16:01:26
+WX-0591,SHP-0218,Current,In-Transit Position,41.0233,32.512,18.2,20.9,52,996,15.0,267,8436,80,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0592,SHP-0331,Current,In-Transit Position,35.4447,-118.8401,13.9,10.7,65,991,7.8,186,6556,77,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0593,SHP-0030,Source,"New York, USA",40.7128,-74.006,12.8,11.4,40,1009,1.4,332,9755,34,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0594,SHP-0318,Current,In-Transit Position,26.2109,56.8165,9.5,8.0,62,1024,14.8,274,8116,64,Clear,clear sky,2026-01-13 16:01:26
+WX-0595,SHP-0373,Source,"Shanghai, China",31.2304,121.4737,13.2,10.9,63,1005,4.4,76,6237,65,Rain,heavy rain,2026-01-13 16:01:26
+WX-0596,SHP-0139,Current,In-Transit Position,40.5013,33.4502,16.6,14.2,61,1022,4.8,279,6647,58,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0597,SHP-0256,Current,In-Transit Position,34.8232,36.9858,11.3,13.1,71,997,8.9,81,8328,78,Clouds,few clouds,2026-01-13 16:01:26
+WX-0598,SHP-0350,Source,"Shanghai, China",31.2304,121.4737,23.3,23.4,59,1012,3.4,301,8758,95,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0599,SHP-0029,Current,In-Transit Position,29.0176,54.092,18.8,16.5,78,1024,6.0,16,9824,74,Rain,light rain,2026-01-13 16:01:26
+WX-0600,SHP-0432,Destination,"Amsterdam, Netherlands",52.3676,4.9041,1.4,3.4,53,997,1.9,283,6230,10,Clear,clear sky,2026-01-13 16:01:26
+WX-0601,SHP-0193,Source,"Mumbai, India",19.076,72.8777,31.5,32.2,65,994,4.1,80,5994,29,Clear,clear sky,2026-01-13 16:01:26
+WX-0602,SHP-0378,Source,"Shanghai, China",31.2304,121.4737,18.8,18.5,48,1024,4.1,323,5257,60,Clouds,few clouds,2026-01-13 16:01:26
+WX-0603,SHP-0253,Current,In-Transit Position,22.9678,64.117,28.5,21.8,45,1001,8.1,228,5794,11,Rain,light rain,2026-01-13 16:01:26
+WX-0604,SHP-0361,Destination,"Beijing, China",39.9042,116.4074,10.0,8.2,49,1000,2.6,59,6058,65,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0605,SHP-0483,Source,Singapore,1.3521,103.8198,32.6,31.3,73,1000,3.0,227,6519,62,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0606,SHP-0186,Destination,"Rotterdam, Netherlands",51.9225,4.47917,5.2,0.9,40,1019,11.5,268,8426,16,Clear,clear sky,2026-01-13 16:01:26
+WX-0607,SHP-0308,Source,"Shanghai, China",31.2304,121.4737,13.0,12.3,63,1011,7.5,201,7144,0,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0608,SHP-0157,Source,"Dubai, UAE",25.2048,55.2708,22.8,20.0,41,1017,11.5,177,6836,57,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0609,SHP-0303,Source,"Dubai, UAE",25.2048,55.2708,13.2,12.6,46,1016,5.1,246,7914,61,Clouds,few clouds,2026-01-13 16:01:26
+WX-0610,SHP-0299,Source,"Los Angeles, USA",33.9416,-118.4085,20.4,18.1,67,995,0.0,73,9385,72,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0611,SHP-0035,Source,"Dubai, UAE",25.2048,55.2708,10.8,10.7,55,1008,0.7,273,9438,1,Clear,clear sky,2026-01-13 16:01:26
+WX-0612,SHP-0205,Destination,"Los Angeles, USA",33.9416,-118.4085,18.3,18.6,87,992,11.0,144,5363,34,Clear,clear sky,2026-01-13 16:01:26
+WX-0613,SHP-0419,Current,In-Transit Position,36.5379,-119.154,20.7,18.3,71,1023,2.1,37,9667,33,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0614,SHP-0140,Source,"Mumbai, India",19.076,72.8777,31.8,29.0,48,1016,14.2,183,6197,12,Rain,heavy rain,2026-01-13 16:01:26
+WX-0615,SHP-0317,Source,"London, UK",51.5074,-0.1278,-2.2,-2.0,67,1011,3.2,310,8696,60,Clear,clear sky,2026-01-13 16:01:26
+WX-0616,SHP-0121,Destination,"London, UK",51.5074,-0.1278,0.7,-2.3,80,1013,11.7,138,7827,31,Clear,clear sky,2026-01-13 16:01:26
+WX-0617,SHP-TCG-021,Current,In-Transit Position,23.8901,74.9901,19.2,17.7,70,1017,7.8,230,9399,92,Clouds,few clouds,2026-01-13 16:01:26
+WX-0618,SHP-0217,Current,In-Transit Position,42.8426,-59.0938,15.0,16.2,42,1021,6.0,246,6572,98,Clear,clear sky,2026-01-13 16:01:26
+WX-0619,SHP-0209,Source,"Mumbai, India",19.076,72.8777,29.2,24.6,88,996,8.9,257,8337,70,Clouds,few clouds,2026-01-13 16:01:26
+WX-0620,SHP-TCG-023,Source,Singapore,1.3521,103.8198,27.7,22.7,53,1022,3.5,28,7479,55,Rain,light rain,2026-01-13 16:01:26
+WX-0621,SHP-0301,Destination,"Los Angeles, USA",33.9416,-118.4085,24.1,20.9,51,994,14.9,293,8025,15,Rain,heavy rain,2026-01-13 16:01:26
+WX-0622,SHP-0470,Destination,"Beijing, China",39.9042,116.4074,19.0,15.8,63,1015,12.7,141,5920,26,Rain,moderate rain,2026-01-13 16:01:26
+WX-0623,SHP-0214,Destination,"Hamburg, Germany",53.5511,9.9937,10.5,8.8,74,1010,1.7,150,6630,69,Clear,clear sky,2026-01-13 16:01:26
+WX-0624,SHP-0251,Destination,"London, UK",51.5074,-0.1278,-5.2,-4.8,52,1010,11.8,192,9961,89,Clear,clear sky,2026-01-13 16:01:26
+WX-0625,SHP-0218,Source,Singapore,1.3521,103.8198,28.7,25.6,66,1001,8.5,299,6427,38,Clear,clear sky,2026-01-13 16:01:26
+WX-0626,SHP-TCG-008,Current,In-Transit Position,32.0709,47.1102,20.6,16.5,80,1022,6.8,242,6905,77,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0627,SHP-TCG-019,Current,In-Transit Position,50.2101,2.7924,7.1,6.4,60,990,11.9,65,8177,25,Snow,light snow,2026-01-13 16:01:26
+WX-0628,SHP-0084,Source,"Dubai, UAE",25.2048,55.2708,17.9,19.5,87,1022,1.3,338,5728,3,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0629,SHP-0407,Destination,"London, UK",51.5074,-0.1278,4.7,7.9,54,1001,5.0,291,6760,63,Clear,clear sky,2026-01-13 16:01:26
+WX-0630,SHP-0404,Current,In-Transit Position,6.572,94.4372,25.1,25.6,59,1018,14.4,73,9133,12,Clouds,few clouds,2026-01-13 16:01:26
+WX-0631,SHP-0251,Current,In-Transit Position,37.8862,30.5345,21.1,20.1,50,1002,12.9,322,7326,93,Clear,clear sky,2026-01-13 16:01:26
+WX-0632,SHP-0175,Source,"Mumbai, India",19.076,72.8777,24.4,22.5,46,992,5.1,261,9499,95,Clear,clear sky,2026-01-13 16:01:26
+WX-0633,SHP-0191,Source,"Dubai, UAE",25.2048,55.2708,15.7,14.4,55,1012,12.6,196,8999,32,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0634,SHP-0085,Source,"Hamburg, Germany",53.5511,9.9937,-0.2,-3.7,43,1014,6.5,48,6193,40,Rain,moderate rain,2026-01-13 16:01:26
+WX-0635,SHP-0495,Current,In-Transit Position,38.8308,29.3671,17.0,18.1,60,995,3.4,323,5998,67,Clouds,few clouds,2026-01-13 16:01:26
+WX-0636,SHP-TCG-007,Destination,"Los Angeles, USA",33.9416,-118.4085,24.4,19.8,64,1017,14.8,216,9676,76,Clear,clear sky,2026-01-13 16:01:26
+WX-0637,SHP-0147,Source,"Dubai, UAE",25.2048,55.2708,15.4,12.0,43,1014,6.3,87,9308,63,Clear,clear sky,2026-01-13 16:01:26
+WX-0638,SHP-TCG-014,Current,In-Transit Position,9.182,89.7459,28.0,24.8,43,1008,5.5,268,7908,70,Clear,clear sky,2026-01-13 16:01:26
+WX-0639,SHP-0114,Destination,"London, UK",51.5074,-0.1278,6.9,6.0,59,1008,9.6,315,8127,63,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0640,SHP-0391,Source,"Shanghai, China",31.2304,121.4737,21.6,19.1,55,993,14.6,81,6917,39,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0641,SHP-0167,Current,In-Transit Position,23.3124,74.7366,28.5,25.6,78,1013,5.6,159,6005,59,Rain,moderate rain,2026-01-13 16:01:26
+WX-0642,SHP-0396,Destination,"Rotterdam, Netherlands",51.9225,4.47917,4.5,2.9,68,1005,13.7,299,9526,4,Rain,heavy rain,2026-01-13 16:01:26
+WX-0643,SHP-0132,Source,"Dubai, UAE",25.2048,55.2708,22.1,22.6,79,998,11.3,70,9455,88,Clouds,few clouds,2026-01-13 16:01:26
+WX-0644,SHP-0354,Source,"Shanghai, China",31.2304,121.4737,16.8,15.3,88,991,11.2,24,8633,47,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0645,SHP-0151,Source,"Hamburg, Germany",53.5511,9.9937,-0.6,-3.2,73,991,11.4,338,7285,73,Snow,snow,2026-01-13 16:01:26
+WX-0646,SHP-0153,Current,In-Transit Position,46.766,-31.624,17.0,14.5,40,1018,5.7,15,7642,90,Clear,clear sky,2026-01-13 16:01:26
+WX-0647,SHP-TCG-016,Destination,"Hamburg, Germany",53.5511,9.9937,13.6,14.7,48,1004,13.5,300,5344,78,Clouds,few clouds,2026-01-13 16:01:26
+WX-0648,SHP-0448,Destination,"Rotterdam, Netherlands",51.9225,4.47917,-2.6,-1.1,89,999,0.9,303,9312,55,Clear,clear sky,2026-01-13 16:01:26
+WX-0649,SHP-0294,Destination,"Los Angeles, USA",33.9416,-118.4085,23.2,24.0,71,1006,14.8,176,7966,59,Clouds,few clouds,2026-01-13 16:01:26
+WX-0650,SHP-0349,Destination,"Rotterdam, Netherlands",51.9225,4.47917,10.0,11.4,58,996,1.9,222,9065,55,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0651,SHP-0429,Current,In-Transit Position,18.0558,73.7954,24.4,22.6,45,993,2.2,33,9254,30,Clear,clear sky,2026-01-13 16:01:26
+WX-0652,SHP-0258,Destination,"Rotterdam, Netherlands",51.9225,4.47917,13.0,13.1,42,996,1.9,223,8563,0,Snow,snow,2026-01-13 16:01:26
+WX-0653,SHP-0236,Destination,"Seattle, USA",47.6062,-122.3321,10.9,7.5,89,1016,10.9,162,9810,10,Clouds,few clouds,2026-01-13 16:01:26
+WX-0654,SHP-0457,Destination,"Paris, France",48.8566,2.3522,4.2,0.5,82,1008,14.0,266,5133,47,Rain,moderate rain,2026-01-13 16:01:26
+WX-0655,SHP-0480,Destination,"Hamburg, Germany",53.5511,9.9937,-0.3,-6.5,79,1020,2.3,79,7458,84,Clear,clear sky,2026-01-13 16:01:26
+WX-0656,SHP-0076,Current,In-Transit Position,44.0757,-50.4604,11.6,11.1,75,1012,8.7,200,5593,60,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0657,SHP-0367,Current,In-Transit Position,34.7595,43.7711,19.6,18.6,87,1012,0.3,179,8940,39,Rain,moderate rain,2026-01-13 16:01:26
+WX-0658,SHP-0184,Current,In-Transit Position,32.8571,-22.4556,15.3,16.1,60,1014,14.2,122,7427,26,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0659,SHP-0040,Source,"New York, USA",40.7128,-74.006,21.8,19.6,43,1001,5.8,340,7875,35,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0660,SHP-0028,Destination,"Rotterdam, Netherlands",51.9225,4.47917,11.2,14.9,84,1015,3.1,212,7449,59,Clear,clear sky,2026-01-13 16:01:26
+WX-0661,SHP-0383,Destination,"London, UK",51.5074,-0.1278,-6.8,-7.6,55,993,4.5,55,8532,17,Snow,snow,2026-01-13 16:01:26
+WX-0662,SHP-0401,Destination,"Los Angeles, USA",33.9416,-118.4085,22.6,19.5,49,1001,13.3,14,5845,31,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0663,SHP-0384,Destination,"Seattle, USA",47.6062,-122.3321,7.0,6.2,71,1006,13.0,123,5135,64,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0664,SHP-0212,Current,In-Transit Position,22.6435,64.8471,27.1,24.3,54,1019,9.0,211,8887,62,Clear,clear sky,2026-01-13 16:01:26
+WX-0665,SHP-0267,Destination,"Hamburg, Germany",53.5511,9.9937,15.0,16.4,69,1007,13.4,306,6172,7,Rain,heavy rain,2026-01-13 16:01:26
+WX-0666,SHP-0428,Destination,"Rotterdam, Netherlands",51.9225,4.47917,10.9,9.2,83,1013,0.2,280,9827,59,Clear,clear sky,2026-01-13 16:01:26
+WX-0667,SHP-0444,Current,In-Transit Position,23.0235,74.6099,29.4,30.1,73,994,11.8,32,7783,80,Clouds,few clouds,2026-01-13 16:01:26
+WX-0668,SHP-0458,Current,In-Transit Position,42.8426,-59.0938,16.9,16.8,51,1003,7.1,256,6745,29,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0669,SHP-0468,Destination,"Hamburg, Germany",53.5511,9.9937,8.5,6.7,85,1003,2.8,105,6240,54,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0670,SHP-0453,Current,In-Transit Position,42.3943,-62.2332,14.9,13.5,65,1010,15.0,102,7136,54,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0671,SHP-0260,Source,Singapore,1.3521,103.8198,23.4,21.6,51,1009,0.6,210,7212,70,Thunderstorm,thunderstorm with rain,2026-01-13 16:01:26
+WX-0672,SHP-0493,Source,"Shanghai, China",31.2304,121.4737,16.7,15.1,46,991,3.6,213,5104,44,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0673,SHP-0424,Current,In-Transit Position,9.7039,88.8076,29.5,32.6,54,1014,3.3,309,9828,42,Clouds,few clouds,2026-01-13 16:01:26
+WX-0674,SHP-0150,Current,In-Transit Position,31.7455,75.8961,21.9,21.5,85,1023,11.9,342,8547,52,Clear,clear sky,2026-01-13 16:01:26
+WX-0675,SHP-0064,Destination,"Rotterdam, Netherlands",51.9225,4.47917,6.1,7.8,77,1006,12.0,55,7337,81,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0676,SHP-0125,Source,"Dubai, UAE",25.2048,55.2708,19.5,12.9,83,1007,14.4,217,6778,33,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0677,SHP-0083,Source,Singapore,1.3521,103.8198,23.4,26.5,46,995,14.1,238,8798,33,Clear,clear sky,2026-01-13 16:01:26
+WX-0678,SHP-0227,Current,In-Transit Position,44.4415,18.7008,12.4,12.3,88,1023,5.3,351,7858,52,Rain,heavy rain,2026-01-13 16:01:26
+WX-0679,SHP-0270,Current,In-Transit Position,28.8054,50.9761,9.2,12.7,66,1000,14.3,197,6557,27,Clear,clear sky,2026-01-13 16:01:26
+WX-0680,SHP-0302,Destination,"Delhi, India",28.7041,77.1025,26.2,24.0,64,1017,6.6,339,8309,23,Rain,moderate rain,2026-01-13 16:01:26
+WX-0681,SHP-0150,Destination,"Los Angeles, USA",33.9416,-118.4085,23.5,18.0,60,1018,5.4,202,6931,35,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0682,SHP-0264,Destination,"Los Angeles, USA",33.9416,-118.4085,18.7,16.2,86,1013,8.2,215,9999,12,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0683,SHP-0400,Current,In-Transit Position,31.4473,102.2831,16.9,15.7,84,1000,4.8,182,7351,35,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0684,SHP-0328,Source,"New York, USA",40.7128,-74.006,23.7,20.7,77,1009,4.9,337,7543,39,Rain,light rain,2026-01-13 16:01:26
+WX-0685,SHP-0157,Destination,"Rotterdam, Netherlands",51.9225,4.47917,3.6,-1.7,54,997,10.9,12,5846,83,Snow,light snow,2026-01-13 16:01:26
+WX-0686,SHP-0356,Source,"Mumbai, India",19.076,72.8777,30.0,26.7,80,1005,3.7,179,9231,21,Clouds,few clouds,2026-01-13 16:01:26
+WX-0687,SHP-0303,Destination,"Rotterdam, Netherlands",51.9225,4.47917,14.0,11.6,41,1004,4.0,323,5817,52,Snow,light snow,2026-01-13 16:01:26
+WX-0688,SHP-0147,Current,In-Transit Position,34.8232,36.9858,23.2,23.1,84,1002,9.1,290,7229,15,Rain,heavy rain,2026-01-13 16:01:26
+WX-0689,SHP-0494,Destination,"Rotterdam, Netherlands",51.9225,4.47917,2.5,-3.6,58,996,14.4,292,9280,55,Rain,moderate rain,2026-01-13 16:01:26
+WX-0690,SHP-0049,Source,"Dubai, UAE",25.2048,55.2708,20.8,20.9,63,1015,12.7,353,6522,85,Rain,heavy rain,2026-01-13 16:01:26
+WX-0691,SHP-0460,Source,Singapore,1.3521,103.8198,36.0,35.0,77,1024,5.2,106,9117,27,Thunderstorm,thunderstorm with rain,2026-01-13 16:01:26
+WX-0692,SHP-0035,Destination,"Rotterdam, Netherlands",51.9225,4.47917,-3.5,-5.1,63,997,1.2,340,8735,44,Clouds,few clouds,2026-01-13 16:01:26
+WX-0693,SHP-0370,Destination,"Los Angeles, USA",33.9416,-118.4085,24.3,22.0,81,1016,11.6,9,9102,47,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0694,SHP-0173,Source,"Dubai, UAE",25.2048,55.2708,14.8,12.9,87,1015,4.3,337,6319,2,Clouds,few clouds,2026-01-13 16:01:26
+WX-0695,SHP-0335,Destination,"Paris, France",48.8566,2.3522,-1.6,-3.4,56,995,12.1,307,6888,87,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0696,SHP-0477,Current,In-Transit Position,32.6715,47.5241,12.7,13.4,49,1021,6.9,336,6464,64,Clear,clear sky,2026-01-13 16:01:26
+WX-0697,SHP-0127,Destination,"Los Angeles, USA",33.9416,-118.4085,21.6,19.8,55,1006,1.8,19,8746,0,Clear,clear sky,2026-01-13 16:01:26
+WX-0698,SHP-0194,Current,In-Transit Position,32.2335,32.7173,12.1,15.3,64,992,0.6,49,8583,63,Clouds,few clouds,2026-01-13 16:01:26
+WX-0699,SHP-0353,Destination,"Los Angeles, USA",33.9416,-118.4085,17.3,15.3,45,1005,4.3,53,5677,8,Clear,clear sky,2026-01-13 16:01:26
+WX-0700,SHP-0071,Destination,"Beijing, China",39.9042,116.4074,16.1,14.7,87,999,13.3,309,5706,48,Rain,moderate rain,2026-01-13 16:01:26
+WX-0701,SHP-0122,Destination,"Rotterdam, Netherlands",51.9225,4.47917,2.9,2.7,83,1021,6.9,70,5536,30,Clear,clear sky,2026-01-13 16:01:26
+WX-0702,SHP-0065,Current,In-Transit Position,31.9895,54.3067,8.0,6.0,80,1019,11.6,178,7088,3,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0703,SHP-0275,Current,In-Transit Position,32.098,44.7114,18.4,15.9,80,1011,10.0,74,8639,78,Rain,heavy rain,2026-01-13 16:01:26
+WX-0704,SHP-0393,Destination,"Hamburg, Germany",53.5511,9.9937,5.2,5.1,79,991,0.2,51,7590,0,Rain,moderate rain,2026-01-13 16:01:26
+WX-0705,SHP-0057,Source,Singapore,1.3521,103.8198,32.5,29.7,50,1019,14.3,32,8012,68,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0706,SHP-TCG-015,Destination,"Rotterdam, Netherlands",51.9225,4.47917,3.1,2.2,59,992,6.7,330,5899,40,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0707,SHP-0464,Destination,"Los Angeles, USA",33.9416,-118.4085,24.8,22.8,69,994,9.6,328,5704,63,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0708,SHP-0080,Current,In-Transit Position,23.7977,63.4746,18.3,13.5,79,1010,9.8,352,9503,26,Rain,light rain,2026-01-13 16:01:26
+WX-0709,SHP-0197,Current,In-Transit Position,31.9624,56.7055,17.6,17.1,52,1019,5.7,169,9719,58,Clouds,few clouds,2026-01-13 16:01:26
+WX-0710,SHP-0268,Current,In-Transit Position,40.4339,26.3196,19.8,15.2,52,996,12.5,33,9323,88,Clear,clear sky,2026-01-13 16:01:26
+WX-0711,SHP-0165,Destination,"Los Angeles, USA",33.9416,-118.4085,24.4,20.1,44,1017,10.8,91,6653,35,Clouds,few clouds,2026-01-13 16:01:26
+WX-0712,SHP-0112,Current,In-Transit Position,32.4233,15.9255,22.3,23.5,63,990,5.3,244,7673,76,Clear,clear sky,2026-01-13 16:01:26
+WX-0713,SHP-0352,Current,In-Transit Position,41.8338,-66.1575,16.3,14.1,68,993,6.3,18,6145,21,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0714,SHP-0407,Current,In-Transit Position,36.2646,34.1848,24.3,23.0,65,991,13.1,321,8781,57,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0715,SHP-0048,Current,In-Transit Position,42.7509,19.5837,18.6,17.6,73,1005,1.9,110,8564,73,Rain,light rain,2026-01-13 16:01:26
+WX-0716,SHP-0434,Source,"Los Angeles, USA",33.9416,-118.4085,24.4,23.5,51,992,14.1,310,6847,55,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0717,SHP-0054,Source,"Shanghai, China",31.2304,121.4737,14.1,12.9,88,1014,1.6,9,8196,45,Rain,light rain,2026-01-13 16:01:26
+WX-0718,SHP-0375,Current,In-Transit Position,46.4297,-33.9786,13.4,13.4,63,996,6.2,262,9471,20,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0719,SHP-0145,Source,"Shanghai, China",31.2304,121.4737,14.6,14.7,77,994,0.5,30,8873,14,Clear,clear sky,2026-01-13 16:01:26
+WX-0720,SHP-0177,Destination,"Los Angeles, USA",33.9416,-118.4085,18.2,18.0,50,991,4.0,205,6066,42,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0721,SHP-0313,Current,In-Transit Position,45.1993,25.0059,15.1,10.5,54,1003,9.4,157,7379,81,Clear,clear sky,2026-01-13 16:01:26
+WX-0722,SHP-TCG-017,Source,"New York, USA",40.7128,-74.006,21.5,21.5,83,1023,14.9,261,9890,82,Clear,clear sky,2026-01-13 16:01:26
+WX-0723,SHP-0111,Source,"Dubai, UAE",25.2048,55.2708,19.0,19.8,74,1009,7.2,328,5247,52,Rain,heavy rain,2026-01-13 16:01:26
+WX-0724,SHP-0398,Destination,"London, UK",51.5074,-0.1278,-3.3,-5.8,67,992,0.9,243,8231,38,Snow,snow,2026-01-13 16:01:26
+WX-0725,SHP-0399,Source,"Dubai, UAE",25.2048,55.2708,13.3,10.0,66,1022,8.7,183,8013,9,Rain,heavy rain,2026-01-13 16:01:26
+WX-0726,SHP-0420,Source,"New York, USA",40.7128,-74.006,11.3,14.1,46,992,4.2,152,7724,35,Clouds,few clouds,2026-01-13 16:01:26
+WX-0727,SHP-0482,Destination,"Rotterdam, Netherlands",51.9225,4.47917,-0.8,-6.4,62,990,14.5,233,9270,63,Clear,clear sky,2026-01-13 16:01:26
+WX-0728,SHP-0206,Source,"Shanghai, China",31.2304,121.4737,15.7,12.6,72,995,12.3,197,7111,15,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0729,SHP-0091,Destination,"Los Angeles, USA",33.9416,-118.4085,18.2,15.6,75,997,0.4,175,6968,92,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0730,SHP-0044,Source,"Shanghai, China",31.2304,121.4737,25.8,23.0,54,1003,8.5,51,6552,39,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0731,SHP-0448,Source,"Dubai, UAE",25.2048,55.2708,21.4,17.0,44,1007,10.9,93,5914,34,Clear,clear sky,2026-01-13 16:01:26
+WX-0732,SHP-0154,Current,In-Transit Position,42.5893,29.6972,20.4,15.4,56,1010,12.3,138,7754,57,Clouds,few clouds,2026-01-13 16:01:26
+WX-0733,SHP-0090,Destination,"Rotterdam, Netherlands",51.9225,4.47917,1.4,-0.9,47,1010,2.5,262,9112,6,Clear,clear sky,2026-01-13 16:01:26
+WX-0734,SHP-TCG-004,Destination,"London, UK",51.5074,-0.1278,9.6,6.2,54,995,12.1,0,9963,62,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0735,SHP-0113,Source,"New York, USA",40.7128,-74.006,7.2,6.0,50,1015,9.8,220,7616,44,Clouds,few clouds,2026-01-13 16:01:26
+WX-0736,SHP-0132,Destination,"Rotterdam, Netherlands",51.9225,4.47917,8.5,5.6,66,999,3.7,249,8658,15,Snow,snow,2026-01-13 16:01:26
+WX-0737,SHP-0293,Destination,"Hamburg, Germany",53.5511,9.9937,13.0,11.1,78,998,14.9,128,6392,16,Clear,clear sky,2026-01-13 16:01:26
+WX-0738,SHP-0450,Source,"New York, USA",40.7128,-74.006,14.1,11.5,56,994,13.7,353,5265,53,Clear,clear sky,2026-01-13 16:01:26
+WX-0739,SHP-0443,Current,In-Transit Position,43.0668,-57.5241,24.9,19.4,51,1002,14.0,47,5183,45,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0740,SHP-0317,Current,In-Transit Position,50.8977,0.4426,12.3,13.0,57,1022,10.6,194,5059,70,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0741,SHP-0400,Destination,"Los Angeles, USA",33.9416,-118.4085,13.1,8.8,69,994,9.4,304,9376,4,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0742,SHP-0065,Source,"Shanghai, China",31.2304,121.4737,18.0,17.2,59,995,7.2,357,6039,63,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0743,SHP-0061,Destination,"Los Angeles, USA",33.9416,-118.4085,13.5,13.7,46,1008,12.0,136,9950,80,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0744,SHP-0255,Source,"Dubai, UAE",25.2048,55.2708,18.8,21.0,46,1004,14.6,178,5779,74,Rain,heavy rain,2026-01-13 16:01:26
+WX-0745,SHP-0491,Current,In-Transit Position,31.854,66.3008,8.9,12.2,55,1012,0.1,61,7437,12,Rain,light rain,2026-01-13 16:01:26
+WX-0746,SHP-0346,Source,"Los Angeles, USA",33.9416,-118.4085,23.1,18.8,41,1022,11.4,309,9013,73,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0747,SHP-0385,Current,In-Transit Position,37.4949,31.9067,22.4,19.6,81,990,10.6,350,5532,37,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0748,SHP-0119,Destination,"Amsterdam, Netherlands",52.3676,4.9041,-1.5,-0.9,42,991,11.6,198,9739,46,Clouds,few clouds,2026-01-13 16:01:26
+WX-0749,SHP-0090,Current,In-Transit Position,48.4475,-19.8512,-1.0,-7.7,70,999,8.2,258,6642,75,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0750,SHP-0343,Current,In-Transit Position,43.0752,18.8536,21.4,20.1,62,993,10.2,239,9120,0,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0751,SHP-0387,Source,"New York, USA",40.7128,-74.006,23.6,21.7,87,996,13.3,50,6596,94,Clear,clear sky,2026-01-13 16:01:26
+WX-0752,SHP-0133,Destination,"London, UK",51.5074,-0.1278,2.3,-3.2,42,992,3.3,321,9770,38,Clear,clear sky,2026-01-13 16:01:26
+WX-0753,SHP-0440,Current,In-Transit Position,42.8426,-59.0938,15.1,12.0,60,1013,14.2,91,8684,74,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0754,SHP-0104,Current,In-Transit Position,32.8571,-22.4556,20.3,20.2,85,1014,0.8,349,5382,71,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0755,SHP-0386,Current,In-Transit Position,45.6697,13.0132,4.7,-2.9,50,1024,13.3,331,7318,34,Clear,clear sky,2026-01-13 16:01:26
+WX-0756,SHP-0375,Source,"New York, USA",40.7128,-74.006,13.5,13.0,70,1003,2.9,166,8371,67,Rain,moderate rain,2026-01-13 16:01:26
+WX-0757,SHP-0085,Destination,"Amsterdam, Netherlands",52.3676,4.9041,-4.9,-4.7,42,1000,3.7,55,6494,12,Snow,light snow,2026-01-13 16:01:26
+WX-0758,SHP-0395,Current,In-Transit Position,32.2335,32.7173,25.0,22.8,85,1012,0.1,255,6693,8,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0759,SHP-0333,Current,In-Transit Position,33.2367,-56.0391,19.9,16.4,48,1010,5.9,320,8056,46,Clear,clear sky,2026-01-13 16:01:26
+WX-0760,SHP-0297,Destination,"Hamburg, Germany",53.5511,9.9937,-4.8,-3.6,70,993,12.3,159,7296,31,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0761,SHP-0394,Destination,"Hamburg, Germany",53.5511,9.9937,-4.2,-4.2,64,1004,13.1,62,7854,43,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0762,SHP-TCG-003,Source,"Shanghai, China",31.2304,121.4737,9.7,14.0,88,1003,8.9,340,6848,6,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0763,SHP-0118,Source,Singapore,1.3521,103.8198,32.6,29.0,73,1011,10.4,303,7223,19,Clear,clear sky,2026-01-13 16:01:26
+WX-0764,SHP-0271,Destination,"Rotterdam, Netherlands",51.9225,4.47917,2.1,-1.1,40,1021,4.0,116,7894,22,Rain,moderate rain,2026-01-13 16:01:26
+WX-0765,SHP-0166,Destination,"Rotterdam, Netherlands",51.9225,4.47917,11.4,6.4,65,1002,2.2,60,9437,64,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0766,SHP-0096,Destination,"Hamburg, Germany",53.5511,9.9937,14.8,13.6,41,1000,7.5,222,6683,42,Clear,clear sky,2026-01-13 16:01:26
+WX-0767,SHP-0121,Source,"Mumbai, India",19.076,72.8777,29.7,31.4,72,1000,11.0,66,8439,40,Clear,clear sky,2026-01-13 16:01:26
+WX-0768,SHP-0320,Current,In-Transit Position,31.8811,63.902,12.9,9.5,53,1010,3.9,178,9752,30,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0769,SHP-0458,Source,"New York, USA",40.7128,-74.006,15.1,9.1,51,993,7.0,343,9261,43,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0770,SHP-0151,Destination,"Amsterdam, Netherlands",52.3676,4.9041,8.7,1.6,88,995,4.0,164,6612,37,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0771,SHP-0107,Current,In-Transit Position,41.0233,32.512,23.9,22.4,52,1008,1.0,98,8380,61,Clear,clear sky,2026-01-13 16:01:26
+WX-0772,SHP-0188,Current,In-Transit Position,48.2643,7.1728,10.0,12.1,87,990,6.9,291,7067,48,Snow,light snow,2026-01-13 16:01:26
+WX-0773,SHP-0146,Source,"Shanghai, China",31.2304,121.4737,22.1,16.1,58,996,4.4,267,6860,98,Rain,moderate rain,2026-01-13 16:01:26
+WX-0774,SHP-0352,Source,"New York, USA",40.7128,-74.006,16.7,18.1,75,1023,10.7,73,9154,88,Clear,clear sky,2026-01-13 16:01:26
+WX-0775,SHP-0049,Destination,"Rotterdam, Netherlands",51.9225,4.47917,11.5,9.7,60,1024,3.6,248,8098,73,Snow,snow,2026-01-13 16:01:26
+WX-0776,SHP-0224,Current,In-Transit Position,45.3454,13.7432,5.9,6.9,84,990,0.7,302,5354,3,Clear,clear sky,2026-01-13 16:01:26
+WX-0777,SHP-0053,Current,In-Transit Position,45.5565,-121.7436,2.6,6.0,43,1000,13.9,111,8524,22,Clear,clear sky,2026-01-13 16:01:26
+WX-0778,SHP-0442,Current,In-Transit Position,12.8359,83.1781,24.3,24.5,64,995,4.3,348,7252,39,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0779,SHP-0255,Current,In-Transit Position,47.1133,13.6217,0.4,1.5,86,996,14.6,14,8844,11,Snow,snow,2026-01-13 16:01:26
+WX-0780,SHP-0392,Current,In-Transit Position,38.2105,29.8045,20.3,15.9,55,1019,3.7,232,5595,23,Clouds,few clouds,2026-01-13 16:01:26
+WX-0781,SHP-0413,Source,"New York, USA",40.7128,-74.006,20.4,25.0,82,1013,13.9,87,9205,97,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0782,SHP-0173,Destination,"Rotterdam, Netherlands",51.9225,4.47917,17.0,11.8,55,991,5.2,285,9858,0,Clouds,few clouds,2026-01-13 16:01:26
+WX-0783,SHP-0045,Source,"Shanghai, China",31.2304,121.4737,22.5,17.9,69,1013,0.7,240,7332,59,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0784,SHP-0027,Current,In-Transit Position,32.5047,8.7291,24.1,25.1,84,995,7.7,16,7550,91,Clouds,few clouds,2026-01-13 16:01:26
+WX-0785,SHP-0347,Source,"New York, USA",40.7128,-74.006,23.6,20.2,67,1010,3.5,125,8458,5,Rain,moderate rain,2026-01-13 16:01:26
+WX-0786,SHP-0362,Destination,"Hamburg, Germany",53.5511,9.9937,6.2,4.2,64,993,1.5,10,8019,2,Snow,snow,2026-01-13 16:01:26
+WX-0787,SHP-0459,Destination,"London, UK",51.5074,-0.1278,13.5,11.6,67,991,14.4,166,7749,60,Clouds,few clouds,2026-01-13 16:01:26
+WX-0788,SHP-0089,Current,In-Transit Position,8.66,90.6841,35.5,33.1,50,1015,7.4,211,7140,71,Clear,clear sky,2026-01-13 16:01:26
+WX-0789,SHP-0042,Source,"Shanghai, China",31.2304,121.4737,11.1,12.0,67,992,7.0,261,5077,24,Clear,clear sky,2026-01-13 16:01:26
+WX-0790,SHP-0082,Destination,"Rotterdam, Netherlands",51.9225,4.47917,5.3,3.1,85,1014,3.4,54,7520,34,Clear,clear sky,2026-01-13 16:01:26
+WX-0791,SHP-0064,Current,In-Transit Position,47.7749,-24.5603,4.8,5.6,75,1015,3.1,187,6700,28,Clear,clear sky,2026-01-13 16:01:26
+WX-0792,SHP-0266,Destination,"Amsterdam, Netherlands",52.3676,4.9041,-1.8,-2.8,87,1018,6.4,115,8036,57,Clear,clear sky,2026-01-13 16:01:26
+WX-0793,SHP-0258,Current,In-Transit Position,50.0523,8.0346,14.9,13.2,40,991,12.7,67,6977,81,Clear,clear sky,2026-01-13 16:01:26
+WX-0794,SHP-0462,Current,In-Transit Position,33.2909,-60.8368,21.5,17.8,63,995,6.6,154,6551,16,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0795,SHP-0114,Source,"Mumbai, India",19.076,72.8777,25.8,22.7,42,993,0.4,292,8731,84,Clear,clear sky,2026-01-13 16:01:26
+WX-0796,SHP-0402,Source,"Los Angeles, USA",33.9416,-118.4085,21.6,25.3,89,999,9.0,53,7045,11,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0797,SHP-0427,Destination,"Hamburg, Germany",53.5511,9.9937,2.6,1.1,43,1009,8.0,300,8746,96,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0798,SHP-0266,Current,In-Transit Position,52.5688,5.7693,4.5,1.0,82,1005,1.4,312,6920,99,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0799,SHP-TCG-006,Destination,"Rotterdam, Netherlands",51.9225,4.47917,4.2,6.7,63,990,7.6,144,9711,73,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0800,SHP-0246,Destination,"Rotterdam, Netherlands",51.9225,4.47917,13.2,11.3,66,998,10.7,172,6223,27,Clouds,few clouds,2026-01-13 16:01:26
+WX-0801,SHP-0319,Source,"New York, USA",40.7128,-74.006,11.8,11.6,67,1012,8.3,165,6374,52,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0802,SHP-0061,Current,In-Transit Position,33.8332,-108.8132,25.9,25.6,43,1003,13.6,144,5079,86,Rain,heavy rain,2026-01-13 16:01:26
+WX-0803,SHP-0211,Destination,"Los Angeles, USA",33.9416,-118.4085,10.7,13.1,83,1008,12.8,277,8377,94,Clear,clear sky,2026-01-13 16:01:26
+WX-0804,SHP-0130,Source,Singapore,1.3521,103.8198,27.9,27.0,88,1006,6.1,99,9641,20,Thunderstorm,thunderstorm with rain,2026-01-13 16:01:26
+WX-0805,SHP-0141,Current,In-Transit Position,51.3484,0.021,12.0,8.8,71,1019,8.3,273,5904,46,Clouds,few clouds,2026-01-13 16:01:26
+WX-0806,SHP-0443,Destination,"Rotterdam, Netherlands",51.9225,4.47917,2.5,1.2,87,996,0.6,190,6340,99,Clear,clear sky,2026-01-13 16:01:26
+WX-0807,SHP-0249,Current,In-Transit Position,37.3021,117.9273,26.0,21.9,57,1009,9.6,33,9153,78,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0808,SHP-0344,Destination,"Los Angeles, USA",33.9416,-118.4085,15.2,18.9,49,1013,9.4,69,8994,39,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0809,SHP-0256,Source,"Dubai, UAE",25.2048,55.2708,22.9,21.0,56,993,10.0,207,6520,87,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0810,SHP-0499,Source,"Dubai, UAE",25.2048,55.2708,11.3,8.3,74,1010,5.3,350,6621,14,Clear,clear sky,2026-01-13 16:01:26
+WX-0811,SHP-0274,Current,In-Transit Position,23.6164,62.6569,16.8,16.1,51,1010,8.0,26,5455,44,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0812,SHP-0272,Destination,"Los Angeles, USA",33.9416,-118.4085,17.9,19.2,77,1011,0.3,262,8917,97,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0813,SHP-0030,Destination,"Rotterdam, Netherlands",51.9225,4.47917,6.7,6.0,64,996,12.2,7,5116,60,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0814,SHP-0350,Current,In-Transit Position,32.4233,15.9255,23.0,19.6,75,1020,12.3,217,7435,5,Rain,moderate rain,2026-01-13 16:01:26
+WX-0815,SHP-0171,Destination,"Hamburg, Germany",53.5511,9.9937,-3.4,-3.2,42,1019,7.9,191,7189,11,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0816,SHP-0496,Current,In-Transit Position,20.6657,69.1041,32.7,28.9,56,1008,14.2,116,9501,10,Thunderstorm,thunderstorm with rain,2026-01-13 16:01:26
+WX-0817,SHP-0169,Current,In-Transit Position,45.3088,-41.8271,-2.1,-5.9,88,1006,7.8,125,8951,46,Snow,light snow,2026-01-13 16:01:26
+WX-0818,SHP-0275,Destination,"Los Angeles, USA",33.9416,-118.4085,15.2,16.1,72,1017,4.4,185,6567,90,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0819,SHP-0446,Current,In-Transit Position,44.7483,-45.7513,18.7,19.8,71,996,12.8,65,5557,13,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0820,SHP-0383,Source,"Mumbai, India",19.076,72.8777,27.6,24.3,47,1014,2.5,325,8542,28,Clear,clear sky,2026-01-13 16:01:26
+WX-0821,SHP-0185,Source,"New York, USA",40.7128,-74.006,9.6,11.2,62,992,8.7,225,7119,51,Clear,clear sky,2026-01-13 16:01:26
+WX-0822,SHP-0081,Destination,"Rotterdam, Netherlands",51.9225,4.47917,16.9,12.3,42,992,1.4,124,7341,26,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0823,SHP-0412,Destination,"Rotterdam, Netherlands",51.9225,4.47917,6.8,3.9,80,1010,12.9,266,8774,84,Clear,clear sky,2026-01-13 16:01:26
+WX-0824,SHP-0311,Destination,"Rotterdam, Netherlands",51.9225,4.47917,-1.4,-2.8,57,992,7.0,191,5191,22,Clear,clear sky,2026-01-13 16:01:26
+WX-0825,SHP-0255,Destination,"Rotterdam, Netherlands",51.9225,4.47917,9.8,7.7,71,1010,3.5,58,9063,89,Clear,clear sky,2026-01-13 16:01:26
+WX-0826,SHP-0089,Source,Singapore,1.3521,103.8198,23.4,24.7,64,1012,9.5,193,7542,66,Clear,clear sky,2026-01-13 16:01:26
+WX-0827,SHP-0192,Destination,"Rotterdam, Netherlands",51.9225,4.47917,0.8,-0.9,82,1012,6.0,357,5925,75,Snow,light snow,2026-01-13 16:01:26
+WX-0828,SHP-0342,Current,In-Transit Position,39.1835,27.6143,8.3,11.9,87,996,11.2,16,8200,27,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0829,SHP-0116,Source,"Shanghai, China",31.2304,121.4737,22.5,17.8,76,990,6.9,70,7970,37,Clouds,few clouds,2026-01-13 16:01:26
+WX-0830,SHP-0290,Source,"Dubai, UAE",25.2048,55.2708,16.6,17.2,67,990,5.5,348,8021,36,Clouds,few clouds,2026-01-13 16:01:26
+WX-0831,SHP-TCG-008,Source,"Shanghai, China",31.2304,121.4737,17.0,14.6,63,998,2.5,358,5297,14,Clouds,few clouds,2026-01-13 16:01:26
+WX-0832,SHP-0324,Destination,"Rotterdam, Netherlands",51.9225,4.47917,3.8,-0.1,42,998,4.7,15,9154,78,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0833,SHP-0043,Current,In-Transit Position,45.0846,-43.3968,-1.1,-0.2,59,1016,14.3,62,9407,91,Snow,light snow,2026-01-13 16:01:26
+WX-0834,SHP-0362,Current,In-Transit Position,36.3254,40.9563,9.2,10.8,57,1003,9.3,254,5347,63,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0835,SHP-0337,Current,In-Transit Position,32.3729,42.9454,15.3,9.9,83,1001,8.0,75,9066,78,Clouds,few clouds,2026-01-13 16:01:26
+WX-0836,SHP-0193,Destination,"London, UK",51.5074,-0.1278,6.7,5.9,78,1007,8.7,123,9972,25,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0837,SHP-TCG-024,Current,In-Transit Position,49.4564,-12.7876,0.5,4.3,43,1020,13.7,162,7223,45,Snow,light snow,2026-01-13 16:01:26
+WX-0838,SHP-0074,Source,"Mumbai, India",19.076,72.8777,34.0,28.5,59,1015,11.4,154,9303,68,Clouds,few clouds,2026-01-13 16:01:26
+WX-0839,SHP-0281,Source,"Shanghai, China",31.2304,121.4737,11.8,8.5,64,999,7.3,49,8482,41,Rain,moderate rain,2026-01-13 16:01:26
+WX-0840,SHP-0140,Destination,"London, UK",51.5074,-0.1278,-1.8,-6.9,73,1018,3.0,241,5005,62,Rain,heavy rain,2026-01-13 16:01:26
+WX-0841,SHP-0226,Current,In-Transit Position,33.6701,40.0252,11.9,10.6,56,1012,3.3,200,8289,72,Rain,light rain,2026-01-13 16:01:26
+WX-0842,SHP-0362,Source,Singapore,1.3521,103.8198,29.6,27.7,80,1021,9.9,54,7112,35,Clear,clear sky,2026-01-13 16:01:26
+WX-0843,SHP-0444,Destination,"Delhi, India",28.7041,77.1025,22.2,22.2,49,1003,9.5,346,7564,60,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0844,SHP-0451,Current,In-Transit Position,32.342,23.122,22.4,20.3,55,991,3.2,117,6208,42,Rain,moderate rain,2026-01-13 16:01:26
+WX-0845,SHP-0129,Current,In-Transit Position,32.2064,35.1161,8.4,9.7,42,997,6.2,161,7871,2,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0846,SHP-0101,Destination,"Rotterdam, Netherlands",51.9225,4.47917,3.4,2.3,73,1001,1.8,50,5106,23,Clear,clear sky,2026-01-13 16:01:26
+WX-0847,SHP-0069,Destination,"Beijing, China",39.9042,116.4074,13.5,9.1,64,1004,3.9,92,9344,46,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0848,SHP-0161,Current,In-Transit Position,47.2144,-28.4846,7.4,10.9,69,1004,0.3,11,9174,42,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0849,SHP-0112,Destination,"Los Angeles, USA",33.9416,-118.4085,20.6,16.8,80,990,5.7,299,9334,5,Clear,clear sky,2026-01-13 16:01:26
+WX-0850,SHP-0033,Destination,"Los Angeles, USA",33.9416,-118.4085,13.9,10.3,85,1024,9.1,348,5145,39,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0851,SHP-0313,Destination,"Hamburg, Germany",53.5511,9.9937,7.0,6.0,44,1013,0.5,324,5957,16,Clear,clear sky,2026-01-13 16:01:26
+WX-0852,SHP-0175,Destination,"London, UK",51.5074,-0.1278,-0.9,-2.7,61,1014,4.4,146,9702,89,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0853,SHP-TCG-010,Destination,"London, UK",51.5074,-0.1278,-0.4,-1.5,48,1002,6.6,69,5898,4,Clear,clear sky,2026-01-13 16:01:26
+WX-0854,SHP-0138,Source,"Mumbai, India",19.076,72.8777,23.9,26.6,47,999,4.2,60,5882,41,Rain,light rain,2026-01-13 16:01:26
+WX-0855,SHP-0497,Current,In-Transit Position,52.5071,11.8702,-5.3,-8.5,69,1006,3.8,77,6203,38,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0856,SHP-0034,Source,"London, UK",51.5074,-0.1278,9.5,5.4,53,993,6.2,213,5076,39,Clouds,few clouds,2026-01-13 16:01:26
+WX-0857,SHP-0162,Source,"London, UK",51.5074,-0.1278,13.1,11.7,76,1020,8.2,329,5671,84,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0858,SHP-0098,Current,In-Transit Position,41.5026,24.2879,21.9,20.4,53,992,9.9,266,8221,63,Rain,heavy rain,2026-01-13 16:01:26
+WX-0859,SHP-0203,Destination,"Hamburg, Germany",53.5511,9.9937,5.4,8.2,68,1006,1.0,128,5194,13,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0860,SHP-0126,Current,In-Transit Position,45.9941,12.2831,-5.9,-5.3,76,1009,4.3,82,9354,58,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0861,SHP-0302,Current,In-Transit Position,19.9425,73.2579,35.1,33.4,58,1017,6.3,174,9480,91,Clear,clear sky,2026-01-13 16:01:26
+WX-0862,SHP-0499,Current,In-Transit Position,33.7545,39.0175,14.4,10.5,53,1013,7.9,43,6335,55,Clear,clear sky,2026-01-13 16:01:26
+WX-0863,SHP-0102,Source,"Shanghai, China",31.2304,121.4737,21.8,19.9,84,1006,8.1,323,7003,62,Clear,clear sky,2026-01-13 16:01:26
+WX-0864,SHP-0219,Current,In-Transit Position,46.766,-31.624,14.3,15.9,44,1023,5.9,178,7938,28,Clear,clear sky,2026-01-13 16:01:26
+WX-0865,SHP-0473,Destination,"London, UK",51.5074,-0.1278,12.4,9.0,42,1004,8.1,313,8161,66,Snow,light snow,2026-01-13 16:01:26
+WX-0866,SHP-0184,Destination,"Los Angeles, USA",33.9416,-118.4085,12.6,10.2,49,994,4.0,342,6037,66,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0867,SHP-0398,Source,"Mumbai, India",19.076,72.8777,29.5,27.6,63,1021,12.5,172,6793,18,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0868,SHP-0408,Source,"New York, USA",40.7128,-74.006,21.3,23.6,76,1010,5.2,177,6179,58,Clear,clear sky,2026-01-13 16:01:26
+WX-0869,SHP-0045,Current,In-Transit Position,33.9145,-116.0097,16.9,17.7,87,1023,10.5,338,5905,71,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0870,SHP-0040,Destination,"Rotterdam, Netherlands",51.9225,4.47917,-1.1,-3.3,56,1021,5.9,88,8042,95,Snow,light snow,2026-01-13 16:01:26
+WX-0871,SHP-0449,Destination,"Hamburg, Germany",53.5511,9.9937,6.5,6.4,87,995,9.5,96,5711,41,Snow,snow,2026-01-13 16:01:26
+WX-0872,SHP-0337,Source,"Mumbai, India",19.076,72.8777,33.3,30.7,54,1016,7.8,301,8748,30,Rain,light rain,2026-01-13 16:01:26
+WX-0873,SHP-0379,Current,In-Transit Position,23.2161,74.6944,34.1,36.9,63,990,4.8,140,9306,81,Rain,moderate rain,2026-01-13 16:01:26
+WX-0874,SHP-0278,Source,"Shanghai, China",31.2304,121.4737,22.9,25.2,89,1022,9.8,56,5051,67,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0875,SHP-0129,Destination,"Los Angeles, USA",33.9416,-118.4085,9.9,10.9,57,1023,9.4,285,7658,64,Clear,clear sky,2026-01-13 16:01:26
+WX-0876,SHP-0135,Current,In-Transit Position,41.0233,32.512,22.0,19.7,78,1010,14.7,123,6123,28,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0877,SHP-0256,Destination,"Rotterdam, Netherlands",51.9225,4.47917,5.4,6.3,84,1021,13.3,125,6773,74,Snow,light snow,2026-01-13 16:01:26
+WX-0878,SHP-0336,Destination,"Hamburg, Germany",53.5511,9.9937,-3.5,-4.8,79,1020,3.6,345,8489,9,Clear,clear sky,2026-01-13 16:01:26
+WX-0879,SHP-0292,Current,In-Transit Position,32.2064,35.1161,10.8,9.9,80,1018,5.2,235,9346,34,Clouds,few clouds,2026-01-13 16:01:26
+WX-0880,SHP-0499,Destination,"Rotterdam, Netherlands",51.9225,4.47917,3.7,5.3,85,1023,7.2,121,9076,78,Clouds,few clouds,2026-01-13 16:01:26
+WX-0881,SHP-0492,Current,In-Transit Position,50.3531,-6.5088,0.4,2.7,79,996,4.4,353,8918,9,Snow,light snow,2026-01-13 16:01:26
+WX-0882,SHP-0139,Destination,"Hamburg, Germany",53.5511,9.9937,-1.3,-1.9,46,992,10.4,225,7857,29,Rain,heavy rain,2026-01-13 16:01:26
+WX-0883,SHP-TCG-024,Source,"New York, USA",40.7128,-74.006,23.6,21.7,57,1024,10.5,191,7702,88,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-0884,SHP-0190,Source,"New York, USA",40.7128,-74.006,13.1,14.5,72,1023,14.5,102,5214,37,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0885,SHP-0122,Current,In-Transit Position,48.3354,-20.6361,5.7,3.3,56,1024,8.6,19,5943,28,Clear,clear sky,2026-01-13 16:01:26
+WX-0886,SHP-0389,Source,"Mumbai, India",19.076,72.8777,27.2,25.5,68,1010,7.4,273,7054,1,Rain,heavy rain,2026-01-13 16:01:26
+WX-0887,SHP-0172,Current,In-Transit Position,51.2688,0.0954,8.7,4.7,84,1016,2.7,151,6039,99,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0888,SHP-0088,Current,In-Transit Position,33.0198,-36.8486,12.3,14.9,73,1019,0.3,315,9740,9,Clear,clear sky,2026-01-13 16:01:26
+WX-0889,SHP-0489,Destination,"Delhi, India",28.7041,77.1025,13.5,11.9,46,1017,3.0,141,7952,21,Rain,moderate rain,2026-01-13 16:01:26
+WX-0890,SHP-0335,Source,"London, UK",51.5074,-0.1278,12.2,9.3,82,992,7.6,230,6046,48,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0891,SHP-0066,Destination,"Delhi, India",28.7041,77.1025,10.6,13.6,59,1011,12.8,22,5784,84,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0892,SHP-0192,Source,"Dubai, UAE",25.2048,55.2708,13.7,10.8,55,1009,11.2,85,9474,86,Rain,heavy rain,2026-01-13 16:01:26
+WX-0893,SHP-0428,Current,In-Transit Position,44.5241,-47.321,12.1,11.4,54,1021,11.6,75,6452,65,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0894,SHP-0340,Current,In-Transit Position,42.4266,20.3137,12.1,8.5,86,1019,8.6,170,8773,90,Rain,heavy rain,2026-01-13 16:01:26
+WX-0895,SHP-0331,Source,"Los Angeles, USA",33.9416,-118.4085,25.9,23.0,86,1009,10.4,232,9650,5,Clouds,few clouds,2026-01-13 16:01:26
+WX-0896,SHP-0151,Current,In-Transit Position,52.7818,6.6855,4.2,2.6,61,993,4.1,263,6709,47,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0897,SHP-0195,Destination,"Hamburg, Germany",53.5511,9.9937,-2.2,-9.1,87,1007,2.9,93,6114,73,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0898,SHP-0476,Destination,"Hamburg, Germany",53.5511,9.9937,8.3,9.1,59,1024,13.2,219,6019,9,Snow,snow,2026-01-13 16:01:26
+WX-0899,SHP-0313,Source,Singapore,1.3521,103.8198,29.5,31.1,67,994,0.9,182,5416,95,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0900,SHP-0193,Current,In-Transit Position,50.2101,2.7924,-0.4,-0.5,63,1015,10.0,278,9842,96,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0901,SHP-0292,Destination,"Los Angeles, USA",33.9416,-118.4085,8.3,7.0,47,1019,1.5,138,6289,64,Clear,clear sky,2026-01-13 16:01:26
+WX-0902,SHP-0275,Source,"Shanghai, China",31.2304,121.4737,17.6,12.9,62,1000,11.8,272,6138,9,Rain,heavy rain,2026-01-13 16:01:26
+WX-0903,SHP-0356,Destination,"London, UK",51.5074,-0.1278,6.7,4.7,45,1013,5.4,162,7210,10,Clear,clear sky,2026-01-13 16:01:26
+WX-0904,SHP-0074,Current,In-Transit Position,48.5886,6.4427,3.1,1.6,54,997,8.4,105,5527,36,Clear,clear sky,2026-01-13 16:01:26
+WX-0905,SHP-0176,Destination,"Rotterdam, Netherlands",51.9225,4.47917,-4.5,-4.9,46,1015,12.6,55,5426,72,Snow,light snow,2026-01-13 16:01:26
+WX-0906,SHP-0482,Source,"New York, USA",40.7128,-74.006,15.5,13.7,54,993,6.2,203,9518,32,Clear,clear sky,2026-01-13 16:01:26
+WX-0907,SHP-0036,Source,"Mumbai, India",19.076,72.8777,29.0,31.6,77,998,12.5,3,6487,1,Rain,moderate rain,2026-01-13 16:01:26
+WX-0908,SHP-0393,Source,Singapore,1.3521,103.8198,27.0,22.6,53,998,3.0,302,8018,87,Clear,clear sky,2026-01-13 16:01:26
+WX-0909,SHP-0371,Current,In-Transit Position,45.7572,-38.6877,14.7,14.9,55,997,5.1,20,7857,64,Clear,clear sky,2026-01-13 16:01:26
+WX-0910,SHP-0167,Destination,"Delhi, India",28.7041,77.1025,22.2,22.5,40,994,5.4,128,6957,40,Clear,clear sky,2026-01-13 16:01:26
+WX-0911,SHP-0282,Destination,"Rotterdam, Netherlands",51.9225,4.47917,12.0,7.7,76,1003,14.1,168,8661,6,Clear,clear sky,2026-01-13 16:01:26
+WX-0912,SHP-0132,Current,In-Transit Position,41.5026,24.2879,16.7,15.7,87,991,7.4,105,9428,79,Rain,moderate rain,2026-01-13 16:01:26
+WX-0913,SHP-0334,Current,In-Transit Position,41.5026,24.2879,16.6,16.6,77,1015,3.8,138,7994,42,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0914,SHP-0115,Destination,"Hamburg, Germany",53.5511,9.9937,6.4,2.8,88,1008,13.0,125,7215,83,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0915,SHP-0380,Destination,"Rotterdam, Netherlands",51.9225,4.47917,-2.3,-5.2,76,1005,7.3,251,9182,40,Clear,clear sky,2026-01-13 16:01:26
+WX-0916,SHP-0251,Source,"Mumbai, India",19.076,72.8777,33.6,29.5,56,1002,6.2,173,6688,50,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0917,SHP-TCG-017,Destination,"Rotterdam, Netherlands",51.9225,4.47917,13.5,13.9,73,1008,2.6,148,8423,16,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0918,SHP-0160,Destination,"Hamburg, Germany",53.5511,9.9937,10.9,8.7,74,1007,8.0,171,6600,86,Snow,light snow,2026-01-13 16:01:26
+WX-0919,SHP-0312,Source,"Dubai, UAE",25.2048,55.2708,13.6,16.8,76,1017,1.1,139,7224,36,Rain,moderate rain,2026-01-13 16:01:26
+WX-0920,SHP-0420,Destination,"Rotterdam, Netherlands",51.9225,4.47917,6.9,5.0,83,1009,12.0,71,8230,91,Rain,moderate rain,2026-01-13 16:01:26
+WX-0921,SHP-TCG-023,Current,In-Transit Position,24.3197,62.5363,22.8,16.5,64,1024,7.8,202,5528,77,Clear,clear sky,2026-01-13 16:01:26
+WX-0922,SHP-0222,Destination,"Hamburg, Germany",53.5511,9.9937,1.9,-0.8,55,992,6.7,64,6637,82,Rain,light rain,2026-01-13 16:01:26
+WX-0923,SHP-0339,Destination,"Rotterdam, Netherlands",51.9225,4.47917,0.3,1.2,58,1016,5.6,32,5464,66,Rain,moderate rain,2026-01-13 16:01:26
+WX-0924,SHP-0180,Source,"Mumbai, India",19.076,72.8777,30.3,26.9,49,1013,13.8,55,8483,31,Clear,clear sky,2026-01-13 16:01:26
+WX-0925,SHP-0201,Current,In-Transit Position,29.2125,47.6521,20.0,16.8,65,1005,5.5,98,5068,46,Clear,clear sky,2026-01-13 16:01:26
+WX-0926,SHP-0038,Destination,"London, UK",51.5074,-0.1278,0.9,-1.6,75,1002,6.9,170,5111,77,Clear,clear sky,2026-01-13 16:01:26
+WX-0927,SHP-0380,Current,In-Transit Position,27.8766,50.1916,19.0,19.4,77,994,14.3,207,7490,89,Clouds,few clouds,2026-01-13 16:01:26
+WX-0928,SHP-0289,Source,Singapore,1.3521,103.8198,23.9,21.7,43,1022,9.4,212,6359,77,Clear,clear sky,2026-01-13 16:01:26
+WX-0929,SHP-0273,Source,"New York, USA",40.7128,-74.006,13.8,10.1,79,1014,3.2,180,5742,10,Clear,clear sky,2026-01-13 16:01:26
+WX-0930,SHP-0425,Destination,"Rotterdam, Netherlands",51.9225,4.47917,-5.6,-7.2,87,994,0.1,239,8157,52,Clouds,few clouds,2026-01-13 16:01:26
+WX-0931,SHP-0286,Current,In-Transit Position,31.61,87.8902,11.4,12.7,63,1002,14.5,205,8326,84,Clear,clear sky,2026-01-13 16:01:26
+WX-0932,SHP-0394,Current,In-Transit Position,14.4018,80.3633,33.8,36.4,44,1008,1.4,321,7285,18,Rain,light rain,2026-01-13 16:01:26
+WX-0933,SHP-0269,Source,Singapore,1.3521,103.8198,24.9,26.1,56,998,11.8,127,9014,37,Thunderstorm,thunderstorm with rain,2026-01-13 16:01:26
+WX-0934,SHP-0110,Destination,"Los Angeles, USA",33.9416,-118.4085,13.4,9.3,55,996,0.7,289,8687,69,Clouds,few clouds,2026-01-13 16:01:26
+WX-0935,SHP-0345,Destination,"London, UK",51.5074,-0.1278,-5.1,-0.5,43,1002,11.3,229,6377,25,Clear,clear sky,2026-01-13 16:01:26
+WX-0936,SHP-0437,Destination,"Rotterdam, Netherlands",51.9225,4.47917,-1.2,-6.6,61,1002,5.1,345,6907,3,Snow,light snow,2026-01-13 16:01:26
+WX-0937,SHP-0357,Source,"New York, USA",40.7128,-74.006,19.3,13.9,67,993,5.3,2,7792,24,Clear,clear sky,2026-01-13 16:01:26
+WX-0938,SHP-0387,Destination,"Rotterdam, Netherlands",51.9225,4.47917,-2.3,-5.8,49,1016,1.6,262,8166,80,Clear,clear sky,2026-01-13 16:01:26
+WX-0939,SHP-0033,Current,In-Transit Position,32.7216,-10.4615,19.3,15.5,88,991,0.0,352,8476,71,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0940,SHP-0268,Destination,"Rotterdam, Netherlands",51.9225,4.47917,2.7,5.9,81,998,5.1,91,9188,48,Clear,clear sky,2026-01-13 16:01:26
+WX-0941,SHP-0320,Destination,"Los Angeles, USA",33.9416,-118.4085,18.4,16.8,45,999,1.5,327,9659,0,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0942,SHP-0194,Destination,"Los Angeles, USA",33.9416,-118.4085,10.2,12.8,86,990,11.2,320,7635,10,Clear,clear sky,2026-01-13 16:01:26
+WX-0943,SHP-0359,Current,In-Transit Position,22.9678,64.117,37.4,35.5,66,1021,14.1,161,9765,99,Clear,clear sky,2026-01-13 16:01:26
+WX-0944,SHP-0097,Destination,"London, UK",51.5074,-0.1278,6.0,5.7,78,1020,4.9,247,7245,90,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0945,SHP-0390,Source,"New York, USA",40.7128,-74.006,21.6,17.1,71,998,5.8,297,5761,51,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0946,SHP-0062,Destination,"Hamburg, Germany",53.5511,9.9937,12.0,13.7,86,991,1.8,149,8332,54,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0947,SHP-0231,Destination,"Rotterdam, Netherlands",51.9225,4.47917,5.9,1.9,83,1016,0.5,63,7422,29,Clear,clear sky,2026-01-13 16:01:26
+WX-0948,SHP-0055,Destination,"Hamburg, Germany",53.5511,9.9937,8.5,7.6,41,1021,14.9,351,5269,55,Rain,heavy rain,2026-01-13 16:01:26
+WX-0949,SHP-0059,Destination,"Los Angeles, USA",33.9416,-118.4085,12.5,10.9,64,1023,3.5,73,7217,13,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0950,SHP-0476,Source,Singapore,1.3521,103.8198,31.9,24.5,88,1003,1.5,65,5520,72,Clear,clear sky,2026-01-13 16:01:26
+WX-0951,SHP-0211,Source,"Shanghai, China",31.2304,121.4737,16.4,15.9,66,1021,11.3,314,9201,49,Rain,light rain,2026-01-13 16:01:26
+WX-0952,SHP-0298,Current,In-Transit Position,27.9339,76.7645,17.2,15.3,56,990,9.3,188,8218,9,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0953,SHP-0147,Destination,"Rotterdam, Netherlands",51.9225,4.47917,2.6,0.7,67,1011,4.6,346,6485,20,Clouds,few clouds,2026-01-13 16:01:26
+WX-0954,SHP-0254,Current,In-Transit Position,25.238,75.5816,7.7,10.9,85,1024,10.6,222,6779,68,Clear,clear sky,2026-01-13 16:01:26
+WX-0955,SHP-0148,Current,In-Transit Position,45.3454,13.7432,2.6,1.9,65,991,14.0,103,5630,16,Rain,light rain,2026-01-13 16:01:26
+WX-0956,SHP-0366,Source,"Mumbai, India",19.076,72.8777,32.9,28.2,84,1004,4.3,50,7492,37,Clear,clear sky,2026-01-13 16:01:26
+WX-0957,SHP-0377,Destination,"London, UK",51.5074,-0.1278,-2.3,-5.8,41,1013,14.3,75,9335,91,Clear,clear sky,2026-01-13 16:01:26
+WX-0958,SHP-0254,Destination,"Delhi, India",28.7041,77.1025,15.6,13.6,84,999,3.4,300,7515,25,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0959,SHP-0351,Destination,"Paris, France",48.8566,2.3522,1.1,3.7,44,998,7.1,350,6653,48,Rain,heavy rain,2026-01-13 16:01:26
+WX-0960,SHP-0037,Source,"Dubai, UAE",25.2048,55.2708,23.1,21.1,77,990,8.3,333,6974,84,Rain,moderate rain,2026-01-13 16:01:26
+WX-0961,SHP-0426,Source,"London, UK",51.5074,-0.1278,12.6,9.5,89,1019,8.4,43,9939,4,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0962,SHP-0491,Destination,"Los Angeles, USA",33.9416,-118.4085,9.3,10.3,58,998,6.5,272,9307,8,Clouds,few clouds,2026-01-13 16:01:26
+WX-0963,SHP-0027,Source,"Shanghai, China",31.2304,121.4737,13.5,14.0,51,994,3.2,314,6904,20,Clear,clear sky,2026-01-13 16:01:26
+WX-0964,SHP-0410,Destination,"Hamburg, Germany",53.5511,9.9937,-6.1,-7.5,52,1021,9.4,319,5675,52,Snow,light snow,2026-01-13 16:01:26
+WX-0965,SHP-0227,Destination,"Rotterdam, Netherlands",51.9225,4.47917,4.6,3.1,73,999,8.2,198,7498,74,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0966,SHP-0413,Destination,"Rotterdam, Netherlands",51.9225,4.47917,-3.3,0.4,44,1021,2.7,97,8662,73,Clear,clear sky,2026-01-13 16:01:26
+WX-0967,SHP-0248,Destination,"Hamburg, Germany",53.5511,9.9937,0.4,3.6,44,1004,1.1,61,6168,83,Rain,light rain,2026-01-13 16:01:26
+WX-0968,SHP-0107,Destination,"Hamburg, Germany",53.5511,9.9937,11.2,5.5,86,1023,12.9,89,7930,29,Rain,moderate rain,2026-01-13 16:01:26
+WX-0969,SHP-0242,Current,In-Transit Position,15.4458,78.4868,35.0,35.1,82,1015,2.7,303,8153,21,Rain,moderate rain,2026-01-13 16:01:26
+WX-0970,SHP-0119,Source,"Hamburg, Germany",53.5511,9.9937,-2.2,-6.2,42,1012,8.1,45,8095,62,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0971,SHP-TCG-013,Current,In-Transit Position,35.8919,34.9541,18.7,12.8,68,1018,11.8,355,9412,18,Clear,clear sky,2026-01-13 16:01:26
+WX-0972,SHP-0364,Destination,"Rotterdam, Netherlands",51.9225,4.47917,10.8,13.5,79,990,8.3,0,7120,36,Rain,moderate rain,2026-01-13 16:01:26
+WX-0973,SHP-0381,Source,"New York, USA",40.7128,-74.006,16.0,15.1,74,998,14.8,206,9902,52,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0974,SHP-0442,Source,Singapore,1.3521,103.8198,26.9,25.5,40,1021,13.6,66,5459,28,Rain,light rain,2026-01-13 16:01:26
+WX-0975,SHP-0319,Destination,"Rotterdam, Netherlands",51.9225,4.47917,-5.0,-4.1,65,1023,13.8,194,9106,81,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0976,SHP-0235,Source,"Shanghai, China",31.2304,121.4737,10.7,7.0,84,1000,4.0,167,5903,39,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0977,SHP-0418,Current,In-Transit Position,31.3499,43.5887,21.0,23.6,46,1001,13.7,230,8470,25,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0978,SHP-0134,Destination,"Hamburg, Germany",53.5511,9.9937,6.0,5.8,81,1015,2.6,182,9121,97,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0979,SHP-0414,Destination,"Hamburg, Germany",53.5511,9.9937,11.7,11.4,61,993,12.5,137,6583,85,Rain,moderate rain,2026-01-13 16:01:26
+WX-0980,SHP-0383,Current,In-Transit Position,28.4811,51.7061,17.1,12.5,48,998,0.3,120,9497,1,Clear,clear sky,2026-01-13 16:01:26
+WX-0981,SHP-0163,Destination,"Hamburg, Germany",53.5511,9.9937,0.3,-4.2,65,994,5.6,301,5868,38,Rain,heavy rain,2026-01-13 16:01:26
+WX-0982,SHP-0486,Source,"Mumbai, India",19.076,72.8777,32.1,29.4,63,1016,11.2,267,5422,46,Rain,heavy rain,2026-01-13 16:01:26
+WX-0983,SHP-0452,Current,In-Transit Position,32.0486,43.6755,16.4,15.6,51,1022,14.2,288,5832,23,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0984,SHP-0316,Current,In-Transit Position,30.1027,48.0558,19.0,18.8,73,994,3.5,147,7533,89,Rain,moderate rain,2026-01-13 16:01:26
+WX-0985,SHP-0280,Source,"New York, USA",40.7128,-74.006,21.0,24.1,42,994,8.6,115,8290,89,Clear,clear sky,2026-01-13 16:01:26
+WX-0986,SHP-0109,Current,In-Transit Position,50.241,-7.2936,13.4,9.9,47,1021,6.0,131,6373,66,Clouds,few clouds,2026-01-13 16:01:26
+WX-0987,SHP-0461,Destination,"Los Angeles, USA",33.9416,-118.4085,26.7,22.9,73,1010,7.0,176,9639,45,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-0988,SHP-0046,Source,"Mumbai, India",19.076,72.8777,29.8,25.7,49,1017,12.3,60,6370,15,Clear,clear sky,2026-01-13 16:01:26
+WX-0989,SHP-0334,Destination,"Rotterdam, Netherlands",51.9225,4.47917,7.2,1.1,82,1009,0.3,274,5159,73,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0990,SHP-0298,Source,"Mumbai, India",19.076,72.8777,31.3,29.9,88,1007,0.3,286,6462,97,Clear,clear sky,2026-01-13 16:01:26
+WX-0991,SHP-0441,Destination,"Hamburg, Germany",53.5511,9.9937,1.0,-0.9,69,991,6.6,306,6863,76,Clear,clear sky,2026-01-13 16:01:26
+WX-0992,SHP-0316,Destination,"London, UK",51.5074,-0.1278,12.3,5.9,88,1001,11.7,193,6894,30,Clouds,few clouds,2026-01-13 16:01:26
+WX-0993,SHP-0228,Current,In-Transit Position,45.1967,-42.6119,-2.3,-1.7,67,1020,0.1,229,7759,23,Clear,clear sky,2026-01-13 16:01:26
+WX-0994,SHP-0446,Source,"New York, USA",40.7128,-74.006,17.7,10.7,60,1004,12.7,324,7128,0,Rain,heavy rain,2026-01-13 16:01:26
+WX-0995,SHP-0096,Current,In-Transit Position,16.4898,76.6102,27.1,24.3,58,1016,11.0,67,5757,30,Clouds,few clouds,2026-01-13 16:01:26
+WX-0996,SHP-0230,Destination,"Los Angeles, USA",33.9416,-118.4085,14.4,11.0,58,1017,9.2,294,6672,48,Clear,clear sky,2026-01-13 16:01:26
+WX-0997,SHP-0153,Source,"New York, USA",40.7128,-74.006,26.5,19.6,54,996,8.8,340,6380,88,Clouds,broken clouds,2026-01-13 16:01:26
+WX-0998,SHP-0391,Current,In-Transit Position,31.5557,92.6878,10.6,11.7,89,1020,8.3,150,7614,80,Rain,moderate rain,2026-01-13 16:01:26
+WX-0999,SHP-0159,Source,"Mumbai, India",19.076,72.8777,28.5,29.2,88,1007,10.5,285,5684,92,Rain,moderate rain,2026-01-13 16:01:26
+WX-1000,SHP-0479,Destination,"Hamburg, Germany",53.5511,9.9937,-3.5,-2.0,70,1002,9.4,182,8367,86,Clear,clear sky,2026-01-13 16:01:26
+WX-1001,SHP-0261,Source,"Mumbai, India",19.076,72.8777,32.9,31.6,80,1003,3.3,77,8203,86,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1002,SHP-0031,Current,In-Transit Position,31.8811,63.902,21.4,19.6,55,1007,7.7,5,9332,35,Rain,moderate rain,2026-01-13 16:01:26
+WX-1003,SHP-0188,Destination,"London, UK",51.5074,-0.1278,-2.1,-5.3,60,1006,3.6,163,6647,28,Clouds,few clouds,2026-01-13 16:01:26
+WX-1004,SHP-0043,Destination,"Rotterdam, Netherlands",51.9225,4.47917,-0.9,-5.7,85,1019,6.5,322,9898,72,Clear,clear sky,2026-01-13 16:01:26
+WX-1005,SHP-0433,Source,"Shanghai, China",31.2304,121.4737,20.6,23.6,63,1013,13.1,312,9869,83,Clear,clear sky,2026-01-13 16:01:26
+WX-1006,SHP-0208,Destination,"Amsterdam, Netherlands",52.3676,4.9041,3.0,1.5,47,1004,6.9,316,9299,53,Clear,clear sky,2026-01-13 16:01:26
+WX-1007,SHP-0329,Source,"New York, USA",40.7128,-74.006,13.5,9.5,89,1000,7.6,338,9687,23,Clear,clear sky,2026-01-13 16:01:26
+WX-1008,SHP-0187,Source,"Shanghai, China",31.2304,121.4737,16.8,15.5,60,990,13.1,248,7366,10,Clear,clear sky,2026-01-13 16:01:26
+WX-1009,SHP-0299,Destination,"Seattle, USA",47.6062,-122.3321,5.8,3.9,57,1013,0.9,188,8511,33,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1010,SHP-0496,Destination,"Hamburg, Germany",53.5511,9.9937,-2.1,-4.1,77,1007,2.2,89,9568,57,Snow,snow,2026-01-13 16:01:26
+WX-1011,SHP-0460,Current,In-Transit Position,27.9736,55.9685,24.9,22.6,51,1018,10.8,271,7112,8,Clear,clear sky,2026-01-13 16:01:26
+WX-1012,SHP-0262,Destination,"Hamburg, Germany",53.5511,9.9937,9.8,3.2,45,994,11.9,31,9150,93,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1013,SHP-0469,Destination,"London, UK",51.5074,-0.1278,-2.5,-5.3,58,1012,13.2,161,7808,66,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1014,SHP-0155,Current,In-Transit Position,19.75,73.1734,33.4,29.1,52,1002,0.7,295,6691,42,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1015,SHP-0376,Destination,"Hamburg, Germany",53.5511,9.9937,-1.6,-2.2,50,1008,3.8,71,9722,57,Clear,clear sky,2026-01-13 16:01:26
+WX-1016,SHP-0074,Destination,"London, UK",51.5074,-0.1278,-0.9,-2.4,73,1012,11.3,226,5014,3,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1017,SHP-0104,Source,"Shanghai, China",31.2304,121.4737,16.8,18.8,48,995,14.5,126,5848,39,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-1018,SHP-0149,Source,"Shanghai, China",31.2304,121.4737,19.6,16.3,83,1004,5.0,127,9849,27,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-1019,SHP-0445,Current,In-Transit Position,37.5619,31.2646,9.6,8.8,70,1015,0.4,132,5820,72,Clear,clear sky,2026-01-13 16:01:26
+WX-1020,SHP-0398,Current,In-Transit Position,35.616,35.6449,13.1,9.9,41,1001,7.7,178,9065,69,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-1021,SHP-0235,Destination,"Los Angeles, USA",33.9416,-118.4085,22.5,21.0,82,1014,12.8,39,7178,70,Clear,clear sky,2026-01-13 16:01:26
+WX-1022,SHP-0269,Current,In-Transit Position,34.7595,43.7711,20.8,13.7,51,1012,6.4,150,9970,79,Rain,heavy rain,2026-01-13 16:01:26
+WX-1023,SHP-0221,Source,"Hamburg, Germany",53.5511,9.9937,-4.2,-5.8,74,1004,0.4,5,8666,55,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1024,SHP-0274,Destination,"London, UK",51.5074,-0.1278,7.6,0.6,45,1018,6.8,301,8444,39,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1025,SHP-0060,Source,"Mumbai, India",19.076,72.8777,34.7,30.3,45,1019,5.3,60,5670,10,Clear,clear sky,2026-01-13 16:01:26
+WX-1026,SHP-0053,Source,"Los Angeles, USA",33.9416,-118.4085,15.6,14.6,49,1021,5.7,274,5075,58,Clear,clear sky,2026-01-13 16:01:26
+WX-1027,SHP-0134,Source,Singapore,1.3521,103.8198,32.8,33.6,40,1006,9.2,112,9208,56,Rain,heavy rain,2026-01-13 16:01:26
+WX-1028,SHP-0305,Source,"Hamburg, Germany",53.5511,9.9937,8.9,10.6,45,997,4.9,245,7046,21,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1029,SHP-0216,Source,"New York, USA",40.7128,-74.006,13.6,11.5,75,1000,5.9,81,7325,25,Clear,clear sky,2026-01-13 16:01:26
+WX-1030,SHP-0051,Current,In-Transit Position,49.2507,9.5583,9.4,10.0,41,1012,10.4,92,6887,54,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1031,SHP-0358,Destination,"Amsterdam, Netherlands",52.3676,4.9041,1.7,0.6,76,1017,7.6,295,6839,37,Clouds,few clouds,2026-01-13 16:01:26
+WX-1032,SHP-0063,Current,In-Transit Position,17.0118,75.672,29.4,25.7,75,1013,5.1,252,9821,26,Clear,clear sky,2026-01-13 16:01:26
+WX-1033,SHP-0196,Current,In-Transit Position,41.6096,-67.7272,14.4,12.3,59,1013,3.1,255,9528,32,Clear,clear sky,2026-01-13 16:01:26
+WX-1034,SHP-0225,Current,In-Transit Position,53.0895,8.0088,12.8,12.0,81,992,2.0,43,8060,79,Clear,clear sky,2026-01-13 16:01:26
+WX-1035,SHP-0084,Destination,"Rotterdam, Netherlands",51.9225,4.47917,14.2,11.1,71,991,11.6,135,9565,79,Clouds,few clouds,2026-01-13 16:01:26
+WX-1036,SHP-TCG-014,Source,Singapore,1.3521,103.8198,28.7,30.0,83,1023,9.8,142,9098,36,Rain,moderate rain,2026-01-13 16:01:26
+WX-1037,SHP-0408,Destination,"Rotterdam, Netherlands",51.9225,4.47917,2.1,1.0,49,994,14.3,242,7504,37,Clear,clear sky,2026-01-13 16:01:26
+WX-1038,SHP-0365,Destination,"Seattle, USA",47.6062,-122.3321,2.4,-0.6,60,1015,10.2,75,7962,52,Snow,snow,2026-01-13 16:01:26
+WX-1039,SHP-0207,Destination,"Los Angeles, USA",33.9416,-118.4085,26.4,19.2,84,1007,10.4,247,6893,63,Rain,light rain,2026-01-13 16:01:26
+WX-1040,SHP-0106,Destination,"Rotterdam, Netherlands",51.9225,4.47917,4.4,6.1,59,994,14.7,165,5552,10,Clouds,few clouds,2026-01-13 16:01:26
+WX-1041,SHP-0201,Source,"Dubai, UAE",25.2048,55.2708,12.9,11.6,70,996,10.0,193,6984,46,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1042,SHP-0210,Destination,"Paris, France",48.8566,2.3522,1.6,-2.9,42,1012,7.6,294,5589,6,Clear,clear sky,2026-01-13 16:01:26
+WX-1043,SHP-0418,Destination,"Rotterdam, Netherlands",51.9225,4.47917,-1.6,-0.9,80,990,5.0,49,7254,43,Clouds,few clouds,2026-01-13 16:01:26
+WX-1044,SHP-0121,Current,In-Transit Position,42.4266,20.3137,12.8,13.4,54,1007,7.2,37,9282,28,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-1045,SHP-0144,Destination,"Rotterdam, Netherlands",51.9225,4.47917,-1.8,-3.9,82,1023,1.3,111,7326,81,Rain,light rain,2026-01-13 16:01:26
+WX-1046,SHP-0088,Source,"Shanghai, China",31.2304,121.4737,11.8,12.4,66,1005,8.2,83,5560,90,Rain,light rain,2026-01-13 16:01:26
+WX-1047,SHP-0449,Source,Singapore,1.3521,103.8198,26.3,21.9,51,1022,6.4,295,6915,38,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1048,SHP-0448,Current,In-Transit Position,50.8538,6.5108,9.2,7.8,76,990,3.7,284,7396,67,Clear,clear sky,2026-01-13 16:01:26
+WX-1049,SHP-0226,Destination,"London, UK",51.5074,-0.1278,-0.9,1.0,67,993,5.1,182,9262,7,Snow,snow,2026-01-13 16:01:26
+WX-1050,SHP-0120,Source,"Dubai, UAE",25.2048,55.2708,13.6,9.6,50,1009,8.5,300,9150,4,Clouds,few clouds,2026-01-13 16:01:26
+WX-1051,SHP-0301,Source,"Shanghai, China",31.2304,121.4737,10.4,10.4,57,993,13.1,232,7989,61,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1052,SHP-0199,Source,Singapore,1.3521,103.8198,37.2,32.3,40,1010,1.3,347,6577,67,Rain,moderate rain,2026-01-13 16:01:26
+WX-1053,SHP-0336,Source,Singapore,1.3521,103.8198,34.3,32.5,71,990,1.3,110,5300,35,Clear,clear sky,2026-01-13 16:01:26
+WX-1054,SHP-0038,Source,"Mumbai, India",19.076,72.8777,31.7,28.3,82,1009,11.2,292,9913,83,Rain,moderate rain,2026-01-13 16:01:26
+WX-1055,SHP-TCG-024,Destination,"Rotterdam, Netherlands",51.9225,4.47917,-6.2,-3.1,71,1010,6.2,256,6552,53,Clear,clear sky,2026-01-13 16:01:26
+WX-1056,SHP-0190,Destination,"Rotterdam, Netherlands",51.9225,4.47917,5.7,0.1,74,1000,2.8,71,6183,67,Clear,clear sky,2026-01-13 16:01:26
+WX-1057,SHP-0246,Current,In-Transit Position,46.6539,-32.4089,15.0,13.6,77,1019,7.7,230,7954,35,Snow,snow,2026-01-13 16:01:26
+WX-1058,SHP-0349,Source,"Dubai, UAE",25.2048,55.2708,12.9,11.5,66,995,1.8,286,9721,23,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-1059,SHP-0455,Source,Singapore,1.3521,103.8198,27.8,24.6,40,1003,0.8,231,9597,86,Clear,clear sky,2026-01-13 16:01:26
+WX-1060,SHP-0416,Source,"Shanghai, China",31.2304,121.4737,19.5,18.0,68,1007,5.0,272,6756,98,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-1061,SHP-0463,Destination,"Rotterdam, Netherlands",51.9225,4.47917,-1.8,-5.6,69,997,4.6,250,8022,69,Snow,snow,2026-01-13 16:01:26
+WX-1062,SHP-0220,Destination,"Hamburg, Germany",53.5511,9.9937,7.5,1.7,47,1024,2.2,55,8898,81,Clear,clear sky,2026-01-13 16:01:26
+WX-1063,SHP-0216,Current,In-Transit Position,43.6273,-53.5999,20.1,15.5,60,1005,4.0,322,8790,55,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-1064,SHP-0230,Current,In-Transit Position,32.6673,-5.6639,9.6,12.0,77,1010,11.1,206,5185,86,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1065,SHP-0097,Source,"Mumbai, India",19.076,72.8777,32.2,26.7,88,1023,8.3,245,5510,44,Clear,clear sky,2026-01-13 16:01:26
+WX-1066,SHP-0047,Destination,"Hamburg, Germany",53.5511,9.9937,14.8,9.4,74,1015,4.1,46,7308,94,Clear,clear sky,2026-01-13 16:01:26
+WX-1067,SHP-0498,Source,"New York, USA",40.7128,-74.006,21.7,17.3,59,1016,13.6,296,8487,70,Clouds,few clouds,2026-01-13 16:01:26
+WX-1068,SHP-0050,Current,In-Transit Position,33.8874,-113.6109,13.6,13.1,75,1022,0.8,56,5388,16,Rain,moderate rain,2026-01-13 16:01:26
+WX-1069,SHP-0453,Source,"New York, USA",40.7128,-74.006,23.5,18.5,78,998,7.1,200,9630,55,Rain,light rain,2026-01-13 16:01:26
+WX-1070,SHP-0213,Destination,"London, UK",51.5074,-0.1278,6.9,2.7,75,1013,11.3,344,9961,4,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1071,SHP-0250,Source,Singapore,1.3521,103.8198,31.0,26.9,69,996,10.7,141,7315,65,Clear,clear sky,2026-01-13 16:01:26
+WX-1072,SHP-0367,Destination,"Hamburg, Germany",53.5511,9.9937,12.6,10.1,70,1024,0.4,133,8018,98,Snow,light snow,2026-01-13 16:01:26
+WX-1073,SHP-0436,Destination,"Hamburg, Germany",53.5511,9.9937,4.1,-0.1,45,1004,8.8,93,5204,5,Clear,clear sky,2026-01-13 16:01:26
+WX-1074,SHP-0332,Destination,"Rotterdam, Netherlands",51.9225,4.47917,-4.4,-5.5,55,1015,5.1,296,9745,23,Snow,light snow,2026-01-13 16:01:26
+WX-1075,SHP-0306,Destination,"Los Angeles, USA",33.9416,-118.4085,16.2,13.0,41,1010,11.7,311,7429,68,Rain,light rain,2026-01-13 16:01:26
+WX-1076,SHP-0304,Current,In-Transit Position,29.1297,50.246,22.7,21.6,53,1004,1.9,218,9277,86,Rain,heavy rain,2026-01-13 16:01:26
+WX-1077,SHP-0247,Source,"London, UK",51.5074,-0.1278,7.6,8.2,89,1016,14.6,335,7094,26,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1078,SHP-0294,Source,"Shanghai, China",31.2304,121.4737,22.9,24.6,55,997,11.6,29,9730,85,Clouds,few clouds,2026-01-13 16:01:26
+WX-1079,SHP-TCG-022,Current,In-Transit Position,48.8532,18.438,-3.2,-5.9,60,1011,7.8,1,6881,8,Rain,moderate rain,2026-01-13 16:01:26
+WX-1080,SHP-0130,Current,In-Transit Position,17.5338,74.7337,32.5,25.9,46,994,10.1,231,6942,74,Clouds,few clouds,2026-01-13 16:01:26
+WX-1081,SHP-0500,Current,In-Transit Position,44.1553,26.8824,11.0,12.6,66,991,1.4,187,8285,38,Rain,light rain,2026-01-13 16:01:26
+WX-1082,SHP-0314,Current,In-Transit Position,21.7719,74.0606,29.3,27.7,51,1010,8.1,224,9121,46,Rain,heavy rain,2026-01-13 16:01:26
+WX-1083,SHP-0456,Current,In-Transit Position,17.0118,75.672,35.5,31.2,59,1010,5.0,170,8211,91,Clouds,few clouds,2026-01-13 16:01:26
+WX-1084,SHP-0045,Destination,"Los Angeles, USA",33.9416,-118.4085,15.6,10.7,52,994,0.1,87,7856,17,Clear,clear sky,2026-01-13 16:01:26
+WX-1085,SHP-0265,Destination,"Hamburg, Germany",53.5511,9.9937,0.8,-6.1,77,1019,7.9,225,9698,46,Clear,clear sky,2026-01-13 16:01:26
+WX-1086,SHP-0277,Destination,"Rotterdam, Netherlands",51.9225,4.47917,9.7,9.1,59,1002,7.2,189,7080,33,Clouds,few clouds,2026-01-13 16:01:26
+WX-1087,SHP-0406,Source,"Shanghai, China",31.2304,121.4737,13.4,17.7,74,995,3.5,333,6455,0,Rain,moderate rain,2026-01-13 16:01:26
+WX-1088,SHP-0145,Current,In-Transit Position,31.7998,71.0984,11.1,11.6,49,999,10.1,235,8107,62,Clear,clear sky,2026-01-13 16:01:26
+WX-1089,SHP-0252,Current,In-Transit Position,37.2376,31.9946,24.5,17.6,50,993,13.4,77,6005,83,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1090,SHP-0086,Current,In-Transit Position,29.7468,46.6362,26.3,23.4,50,1005,8.0,294,6944,13,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1091,SHP-0053,Destination,"Seattle, USA",47.6062,-122.3321,1.8,1.2,70,1020,10.1,90,8418,86,Clear,clear sky,2026-01-13 16:01:26
+WX-1092,SHP-0409,Source,"New York, USA",40.7128,-74.006,13.1,13.0,69,995,6.7,232,5579,59,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1093,SHP-0039,Source,"Dubai, UAE",25.2048,55.2708,22.4,16.8,43,1018,14.7,110,5755,24,Rain,light rain,2026-01-13 16:01:26
+WX-1094,SHP-0494,Source,"Dubai, UAE",25.2048,55.2708,20.5,20.1,43,1023,1.2,67,5213,40,Rain,heavy rain,2026-01-13 16:01:26
+WX-1095,SHP-0209,Destination,"London, UK",51.5074,-0.1278,-2.9,-9.0,64,1021,10.0,259,5901,90,Snow,light snow,2026-01-13 16:01:26
+WX-1096,SHP-0126,Destination,"London, UK",51.5074,-0.1278,6.4,2.4,54,1024,12.3,192,6375,64,Clear,clear sky,2026-01-13 16:01:26
+WX-1097,SHP-0401,Source,"Shanghai, China",31.2304,121.4737,22.9,15.9,44,994,6.8,354,9949,74,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1098,SHP-0108,Source,"London, UK",51.5074,-0.1278,0.1,-0.7,64,1008,10.6,294,7701,71,Clear,clear sky,2026-01-13 16:01:26
+WX-1099,SHP-0087,Source,"New York, USA",40.7128,-74.006,15.9,15.5,83,1003,5.3,217,6764,45,Rain,light rain,2026-01-13 16:01:26
+WX-1100,SHP-0321,Source,"Shanghai, China",31.2304,121.4737,17.9,20.6,65,1013,7.1,168,8672,94,Clear,clear sky,2026-01-13 16:01:26
+WX-1101,SHP-0088,Destination,"Los Angeles, USA",33.9416,-118.4085,20.1,23.2,48,1015,1.9,197,5564,58,Clear,clear sky,2026-01-13 16:01:26
+WX-1102,SHP-0419,Destination,"Seattle, USA",47.6062,-122.3321,5.2,0.3,60,1020,0.8,306,5273,15,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1103,SHP-0293,Current,In-Transit Position,27.9736,55.9685,16.0,15.3,64,996,7.9,60,7107,64,Rain,heavy rain,2026-01-13 16:01:26
+WX-1104,SHP-0059,Source,"Shanghai, China",31.2304,121.4737,16.1,17.6,86,1021,5.8,241,6678,45,Rain,moderate rain,2026-01-13 16:01:26
+WX-1105,SHP-0222,Source,Singapore,1.3521,103.8198,34.2,29.9,64,1024,14.7,274,5300,51,Clouds,few clouds,2026-01-13 16:01:26
+WX-1106,SHP-0389,Current,In-Transit Position,31.0756,45.8657,15.0,18.6,43,997,8.0,183,6295,46,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1107,SHP-0100,Source,"New York, USA",40.7128,-74.006,13.2,12.4,45,1013,6.4,356,9129,56,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1108,SHP-0416,Destination,"Los Angeles, USA",33.9416,-118.4085,21.1,23.8,88,1001,9.9,317,9744,42,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1109,SHP-0101,Current,In-Transit Position,45.0846,-43.3968,-2.4,-6.2,79,1018,0.5,134,6784,12,Snow,light snow,2026-01-13 16:01:26
+WX-1110,SHP-TCG-010,Source,"Mumbai, India",19.076,72.8777,33.3,29.6,84,1022,13.1,14,6998,86,Clear,clear sky,2026-01-13 16:01:26
+WX-1111,SHP-0047,Current,In-Transit Position,22.2317,66.2894,35.6,29.3,64,998,6.0,300,9401,71,Rain,moderate rain,2026-01-13 16:01:26
+WX-1112,SHP-0462,Destination,"Los Angeles, USA",33.9416,-118.4085,10.0,13.5,62,1004,8.5,211,9767,70,Clear,clear sky,2026-01-13 16:01:26
+WX-1113,SHP-0500,Destination,"Hamburg, Germany",53.5511,9.9937,7.5,8.3,86,990,13.5,220,5712,58,Snow,light snow,2026-01-13 16:01:26
+WX-1114,SHP-0180,Destination,"London, UK",51.5074,-0.1278,10.9,13.1,66,997,12.3,243,7597,65,Clouds,few clouds,2026-01-13 16:01:26
+WX-1115,SHP-0264,Source,"Shanghai, China",31.2304,121.4737,20.7,23.5,68,1016,7.0,345,5893,65,Rain,moderate rain,2026-01-13 16:01:26
+WX-1116,SHP-0169,Destination,"Rotterdam, Netherlands",51.9225,4.47917,3.0,-0.2,76,1007,3.7,66,7791,95,Clouds,few clouds,2026-01-13 16:01:26
+WX-1117,SHP-0166,Current,In-Transit Position,41.7698,23.78,19.0,15.3,67,1015,12.8,181,8684,15,Rain,heavy rain,2026-01-13 16:01:26
+WX-1118,SHP-0201,Destination,"Rotterdam, Netherlands",51.9225,4.47917,7.4,4.7,77,991,7.4,120,8407,40,Clouds,few clouds,2026-01-13 16:01:26
+WX-1119,SHP-0473,Source,"Mumbai, India",19.076,72.8777,32.5,29.7,72,1012,12.4,144,9578,81,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1120,SHP-0083,Current,In-Transit Position,23.7977,63.4746,10.2,12.4,49,1011,14.7,85,8841,73,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1121,SHP-0430,Current,In-Transit Position,46.3118,15.1454,5.9,3.7,56,1014,14.7,285,8959,40,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1122,SHP-0116,Destination,"Los Angeles, USA",33.9416,-118.4085,15.1,14.7,57,1024,8.5,314,7384,27,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1123,SHP-0370,Source,"Shanghai, China",31.2304,121.4737,19.5,20.8,64,1008,11.0,109,8571,6,Clouds,few clouds,2026-01-13 16:01:26
+WX-1124,SHP-0093,Source,"New York, USA",40.7128,-74.006,16.5,10.5,86,1024,8.6,305,7074,78,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-1125,SHP-0092,Destination,"Rotterdam, Netherlands",51.9225,4.47917,15.7,14.6,80,1011,10.8,201,7714,61,Clouds,few clouds,2026-01-13 16:01:26
+WX-1126,SHP-0120,Destination,"Rotterdam, Netherlands",51.9225,4.47917,1.9,0.8,42,1004,3.7,26,9118,0,Snow,snow,2026-01-13 16:01:26
+WX-1127,SHP-0353,Source,"Shanghai, China",31.2304,121.4737,21.2,16.1,44,1006,11.2,59,8663,3,Clouds,few clouds,2026-01-13 16:01:26
+WX-1128,SHP-0221,Destination,"Amsterdam, Netherlands",52.3676,4.9041,5.2,6.5,58,1006,0.4,154,9381,67,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1129,SHP-0346,Destination,"Seattle, USA",47.6062,-122.3321,15.0,13.5,87,1003,0.8,226,6597,10,Clear,clear sky,2026-01-13 16:01:26
+WX-1130,SHP-0243,Destination,"Rotterdam, Netherlands",51.9225,4.47917,6.9,4.1,57,1022,9.7,176,7300,93,Rain,light rain,2026-01-13 16:01:26
+WX-1131,SHP-0447,Current,In-Transit Position,37.3578,-119.3894,13.8,13.1,55,996,10.8,62,8551,35,Rain,heavy rain,2026-01-13 16:01:26
+WX-1132,SHP-0449,Current,In-Transit Position,9.182,89.7459,28.5,29.4,62,999,10.4,124,9632,96,Thunderstorm,thunderstorm with rain,2026-01-13 16:01:26
+WX-1133,SHP-0161,Source,"New York, USA",40.7128,-74.006,13.6,12.0,83,997,5.8,345,7576,22,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1134,SHP-0351,Source,"London, UK",51.5074,-0.1278,10.7,11.3,77,993,4.3,170,8365,6,Rain,moderate rain,2026-01-13 16:01:26
+WX-1135,SHP-0040,Current,In-Transit Position,42.058,-64.5878,10.7,13.7,78,995,4.2,120,5649,88,Clouds,few clouds,2026-01-13 16:01:26
+WX-1136,SHP-0245,Destination,"Delhi, India",28.7041,77.1025,16.6,14.8,48,996,8.6,268,7221,60,Clear,clear sky,2026-01-13 16:01:26
+WX-1137,SHP-0390,Destination,"Rotterdam, Netherlands",51.9225,4.47917,-3.1,-5.5,69,1007,4.9,133,5975,75,Clear,clear sky,2026-01-13 16:01:26
+WX-1138,SHP-0464,Source,"Shanghai, China",31.2304,121.4737,10.5,10.2,71,1001,7.8,323,5804,59,Clear,clear sky,2026-01-13 16:01:26
+WX-1139,SHP-0281,Destination,"Los Angeles, USA",33.9416,-118.4085,16.6,15.2,56,992,4.3,73,5225,38,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1140,SHP-0183,Source,"Dubai, UAE",25.2048,55.2708,17.7,21.0,64,995,3.0,215,5205,17,Rain,light rain,2026-01-13 16:01:26
+WX-1141,SHP-0179,Current,In-Transit Position,42.5713,22.2562,19.1,18.8,44,1017,5.0,68,8179,9,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1142,SHP-0299,Current,In-Transit Position,42.1404,-120.7627,17.5,17.0,78,1022,1.9,42,7383,84,Clear,clear sky,2026-01-13 16:01:26
+WX-1143,SHP-0165,Source,"Shanghai, China",31.2304,121.4737,21.7,24.6,46,1000,13.6,269,6173,11,Rain,light rain,2026-01-13 16:01:26
+WX-1144,SHP-0244,Destination,"Hamburg, Germany",53.5511,9.9937,1.5,3.1,61,1011,14.3,81,6168,76,Rain,moderate rain,2026-01-13 16:01:26
+WX-1145,SHP-0076,Source,"New York, USA",40.7128,-74.006,20.3,22.9,78,1009,13.4,226,9475,42,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1146,SHP-0429,Destination,"Hamburg, Germany",53.5511,9.9937,7.5,7.9,42,999,4.8,276,6716,73,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1147,SHP-0237,Current,In-Transit Position,11.7919,85.0546,37.0,32.8,72,1020,3.1,288,7579,15,Clear,clear sky,2026-01-13 16:01:26
+WX-1148,SHP-0305,Destination,"Amsterdam, Netherlands",52.3676,4.9041,-2.1,-1.4,46,1004,7.4,140,7504,92,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1149,SHP-0152,Source,"Shanghai, China",31.2304,121.4737,21.8,23.8,81,1010,2.5,34,7353,31,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-1150,SHP-0376,Current,In-Transit Position,48.8532,18.438,-1.6,-8.4,70,993,11.5,88,8303,33,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1151,SHP-0114,Current,In-Transit Position,32.6972,42.2154,22.1,17.4,83,1010,8.2,324,9509,65,Rain,light rain,2026-01-13 16:01:26
+WX-1152,SHP-0303,Current,In-Transit Position,50.0523,8.0346,4.9,3.2,88,997,7.3,45,6211,34,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1153,SHP-0403,Destination,"London, UK",51.5074,-0.1278,10.9,10.7,65,991,8.1,130,8174,77,Rain,heavy rain,2026-01-13 16:01:26
+WX-1154,SHP-0252,Source,"Mumbai, India",19.076,72.8777,32.1,32.6,57,1014,11.9,195,9515,70,Clouds,few clouds,2026-01-13 16:01:26
+WX-1155,SHP-0426,Current,In-Transit Position,50.7652,0.5666,-3.6,-2.8,78,990,7.1,88,9089,98,Rain,light rain,2026-01-13 16:01:26
+WX-1156,SHP-0472,Current,In-Transit Position,52.9594,7.4489,6.9,10.7,69,1008,6.1,112,7842,92,Clear,clear sky,2026-01-13 16:01:26
+WX-1157,SHP-0178,Current,In-Transit Position,32.5318,6.3302,16.6,17.7,74,1005,10.3,68,8579,37,Clouds,few clouds,2026-01-13 16:01:26
+WX-1158,SHP-0148,Destination,"London, UK",51.5074,-0.1278,3.8,0.6,89,1020,14.3,76,6877,19,Rain,light rain,2026-01-13 16:01:26
+WX-1159,SHP-0475,Current,In-Transit Position,25.5623,58.2766,13.0,8.6,82,1000,7.1,45,7498,38,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1160,SHP-0143,Destination,"Paris, France",48.8566,2.3522,-0.1,-7.3,73,1019,12.3,215,9605,51,Clear,clear sky,2026-01-13 16:01:26
+WX-1161,SHP-0253,Source,"Mumbai, India",19.076,72.8777,27.5,29.3,56,1013,10.2,82,7834,34,Thunderstorm,thunderstorm with rain,2026-01-13 16:01:26
+WX-1162,SHP-0279,Destination,"London, UK",51.5074,-0.1278,11.1,5.1,83,1009,3.9,146,5031,90,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1163,SHP-0155,Source,"Mumbai, India",19.076,72.8777,27.2,26.4,47,1004,0.0,6,5830,44,Rain,heavy rain,2026-01-13 16:01:26
+WX-1164,SHP-0277,Source,"Dubai, UAE",25.2048,55.2708,17.1,14.4,58,1023,8.5,115,8491,58,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1165,SHP-0056,Current,In-Transit Position,33.2367,-56.0391,14.9,17.0,81,1021,13.9,236,9834,2,Clear,clear sky,2026-01-13 16:01:26
+WX-1166,SHP-0248,Source,Singapore,1.3521,103.8198,27.4,26.0,84,997,10.1,306,5516,91,Clear,clear sky,2026-01-13 16:01:26
+WX-1167,SHP-0307,Current,In-Transit Position,44.6968,15.2034,14.7,14.7,89,991,7.9,38,9298,61,Clear,clear sky,2026-01-13 16:01:26
+WX-1168,SHP-0271,Source,"Dubai, UAE",25.2048,55.2708,12.0,14.2,57,1018,1.9,359,6339,19,Clear,clear sky,2026-01-13 16:01:26
+WX-1169,SHP-0345,Current,In-Transit Position,25.5623,58.2766,15.7,11.2,59,1023,5.8,183,6155,81,Clouds,few clouds,2026-01-13 16:01:26
+WX-1170,SHP-0400,Source,"Shanghai, China",31.2304,121.4737,7.8,7.9,43,991,10.2,217,9978,12,Clear,clear sky,2026-01-13 16:01:26
+WX-1171,SHP-0274,Source,"Mumbai, India",19.076,72.8777,33.4,33.9,62,1003,7.2,14,9422,89,Rain,moderate rain,2026-01-13 16:01:26
+WX-1172,SHP-0061,Source,"Shanghai, China",31.2304,121.4737,25.2,22.0,82,1006,0.9,158,5769,97,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-1173,SHP-0242,Destination,"Hamburg, Germany",53.5511,9.9937,7.7,5.1,71,1008,8.9,335,8157,12,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1174,SHP-0214,Source,Singapore,1.3521,103.8198,27.9,25.7,44,996,7.4,196,8036,50,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1175,SHP-0245,Current,In-Transit Position,23.6012,74.8634,16.6,18.9,57,1024,14.0,64,7345,28,Rain,moderate rain,2026-01-13 16:01:26
+WX-1176,SHP-0381,Destination,"Rotterdam, Netherlands",51.9225,4.47917,3.2,-2.1,74,1019,1.8,62,6665,49,Snow,snow,2026-01-13 16:01:26
+WX-1177,SHP-0113,Current,In-Transit Position,46.2056,-35.5483,17.8,11.4,45,1002,3.6,129,6964,67,Clouds,few clouds,2026-01-13 16:01:26
+WX-1178,SHP-0041,Destination,"Hamburg, Germany",53.5511,9.9937,9.7,9.8,53,1018,6.3,340,8629,32,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1179,SHP-0358,Current,In-Transit Position,53.0304,7.7543,10.5,10.0,52,1002,3.0,155,7092,98,Clouds,few clouds,2026-01-13 16:01:26
+WX-1180,SHP-0105,Destination,"Paris, France",48.8566,2.3522,15.1,12.2,85,999,13.9,66,7202,18,Clear,clear sky,2026-01-13 16:01:26
+WX-1181,SHP-0470,Current,In-Transit Position,32.011,121.0177,12.5,8.4,67,1002,10.1,57,7579,52,Clear,clear sky,2026-01-13 16:01:26
+WX-1182,SHP-0206,Destination,"Beijing, China",39.9042,116.4074,23.1,23.1,51,1012,8.7,209,9255,96,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1183,SHP-0257,Current,In-Transit Position,50.4652,-5.7239,6.8,8.1,83,1018,8.4,170,7297,75,Snow,snow,2026-01-13 16:01:26
+WX-1184,SHP-0336,Current,In-Transit Position,25.3636,60.6598,16.6,11.2,45,1014,4.9,338,8335,26,Clouds,few clouds,2026-01-13 16:01:26
+WX-1185,SHP-0457,Source,"London, UK",51.5074,-0.1278,-0.7,-3.0,61,1016,12.7,155,9894,36,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1186,SHP-0278,Current,In-Transit Position,33.2909,-60.8368,15.3,14.0,72,1018,4.4,309,7023,68,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1187,SHP-0163,Source,Singapore,1.3521,103.8198,28.2,27.0,58,1023,0.5,234,6398,66,Rain,heavy rain,2026-01-13 16:01:26
+WX-1188,SHP-0048,Destination,"London, UK",51.5074,-0.1278,-4.6,-2.2,49,1002,11.5,327,8663,58,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1189,SHP-0295,Destination,"Hamburg, Germany",53.5511,9.9937,8.4,4.1,62,1022,1.6,340,8344,31,Clear,clear sky,2026-01-13 16:01:26
+WX-1190,SHP-0408,Current,In-Transit Position,51.2499,-0.2299,-5.6,-4.6,65,1013,10.4,312,7571,28,Clear,clear sky,2026-01-13 16:01:26
+WX-1191,SHP-0031,Destination,"Los Angeles, USA",33.9416,-118.4085,23.0,19.8,59,997,10.1,62,7825,61,Clear,clear sky,2026-01-13 16:01:26
+WX-1192,SHP-0422,Destination,"Paris, France",48.8566,2.3522,9.0,2.7,70,996,10.8,341,6244,87,Snow,light snow,2026-01-13 16:01:26
+WX-1193,SHP-TCG-006,Source,"Dubai, UAE",25.2048,55.2708,10.0,9.1,84,1010,4.2,166,8111,60,Clear,clear sky,2026-01-13 16:01:26
+WX-1194,SHP-0492,Source,"New York, USA",40.7128,-74.006,12.8,7.8,89,1005,4.0,287,6533,35,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-1195,SHP-0211,Current,In-Transit Position,32.6673,-5.6639,16.9,13.0,88,1023,12.4,285,7599,71,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-1196,SHP-0486,Destination,"London, UK",51.5074,-0.1278,3.1,1.3,72,1000,9.3,101,8985,78,Clear,clear sky,2026-01-13 16:01:26
+WX-1197,SHP-0137,Source,"Dubai, UAE",25.2048,55.2708,20.9,20.8,56,1009,0.1,354,8208,50,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1198,SHP-0241,Current,In-Transit Position,52.6043,5.922,0.9,-2.8,83,1015,4.8,1,8350,57,Clear,clear sky,2026-01-13 16:01:26
+WX-1199,SHP-0285,Source,"Dubai, UAE",25.2048,55.2708,14.2,13.9,62,1000,1.0,280,6904,81,Rain,moderate rain,2026-01-13 16:01:26
+WX-1200,SHP-0050,Destination,"Los Angeles, USA",33.9416,-118.4085,8.5,6.7,41,1021,13.8,195,6445,4,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1201,SHP-0441,Source,Singapore,1.3521,103.8198,32.8,31.1,75,1014,5.8,208,5114,6,Clear,clear sky,2026-01-13 16:01:26
+WX-1202,SHP-0143,Source,"London, UK",51.5074,-0.1278,5.2,-1.3,87,1021,11.1,51,7427,16,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1203,SHP-0410,Current,In-Transit Position,24.8417,61.5981,11.4,7.6,66,1000,5.9,162,6462,12,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-1204,SHP-0054,Current,In-Transit Position,33.318,-63.2356,22.5,16.0,45,1021,7.5,146,6732,18,Clear,clear sky,2026-01-13 16:01:26
+WX-1205,SHP-0480,Source,Singapore,1.3521,103.8198,27.7,28.9,41,1011,7.7,113,9156,84,Clear,clear sky,2026-01-13 16:01:26
+WX-1206,SHP-0446,Destination,"Rotterdam, Netherlands",51.9225,4.47917,1.0,1.9,81,990,13.4,177,9038,86,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1207,SHP-0052,Destination,"Los Angeles, USA",33.9416,-118.4085,21.4,19.8,57,1022,6.0,106,7164,39,Clear,clear sky,2026-01-13 16:01:26
+WX-1208,SHP-0046,Destination,"London, UK",51.5074,-0.1278,11.2,9.8,64,1018,1.6,104,6516,50,Clouds,few clouds,2026-01-13 16:01:26
+WX-1209,SHP-0064,Source,"New York, USA",40.7128,-74.006,13.3,10.7,50,1017,15.0,129,5770,60,Rain,light rain,2026-01-13 16:01:26
+WX-1210,SHP-0153,Destination,"Rotterdam, Netherlands",51.9225,4.47917,4.3,5.6,73,1011,9.7,139,5938,9,Snow,light snow,2026-01-13 16:01:26
+WX-1211,SHP-0219,Source,"New York, USA",40.7128,-74.006,15.1,10.3,56,1023,3.0,347,6178,33,Clear,clear sky,2026-01-13 16:01:26
+WX-1212,SHP-0479,Source,Singapore,1.3521,103.8198,32.1,30.7,76,1017,7.4,26,5447,81,Clouds,few clouds,2026-01-13 16:01:26
+WX-1213,SHP-0158,Destination,"London, UK",51.5074,-0.1278,4.6,2.4,89,990,5.2,184,9764,12,Clouds,few clouds,2026-01-13 16:01:26
+WX-1214,SHP-0267,Source,Singapore,1.3521,103.8198,32.1,33.5,67,1007,11.1,9,8966,92,Rain,heavy rain,2026-01-13 16:01:26
+WX-1215,SHP-0374,Source,"New York, USA",40.7128,-74.006,21.5,22.1,56,999,13.2,4,6481,16,Rain,light rain,2026-01-13 16:01:26
+WX-1216,SHP-0468,Source,Singapore,1.3521,103.8198,24.8,21.6,85,1014,1.5,268,9423,28,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1217,SHP-0348,Current,In-Transit Position,44.0757,-50.4604,17.7,19.1,67,999,12.2,245,5353,68,Rain,light rain,2026-01-13 16:01:26
+WX-1218,SHP-0068,Destination,"London, UK",51.5074,-0.1278,-2.3,-6.2,75,1010,10.8,225,9795,36,Clear,clear sky,2026-01-13 16:01:26
+WX-1219,SHP-0029,Destination,"Hamburg, Germany",53.5511,9.9937,7.0,7.6,44,1021,2.7,35,5052,66,Clouds,few clouds,2026-01-13 16:01:26
+WX-1220,SHP-0329,Destination,"Rotterdam, Netherlands",51.9225,4.47917,6.8,9.0,84,994,7.8,114,7270,17,Clear,clear sky,2026-01-13 16:01:26
+WX-1221,SHP-TCG-013,Source,"Dubai, UAE",25.2048,55.2708,23.5,19.8,72,1002,12.5,354,6285,64,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1222,SHP-0345,Source,"Mumbai, India",19.076,72.8777,34.3,27.9,40,993,12.1,351,6985,54,Rain,moderate rain,2026-01-13 16:01:26
+WX-1223,SHP-0055,Current,In-Transit Position,33.7155,45.6476,21.8,18.2,61,997,2.1,251,9353,35,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1224,SHP-0159,Destination,"London, UK",51.5074,-0.1278,9.5,5.5,67,990,2.6,80,9230,38,Clouds,few clouds,2026-01-13 16:01:26
+WX-1225,SHP-0323,Source,"Los Angeles, USA",33.9416,-118.4085,14.6,13.8,78,1024,5.1,149,8734,97,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-1226,SHP-0311,Source,"Dubai, UAE",25.2048,55.2708,23.3,19.4,64,1016,2.5,167,8749,86,Clouds,few clouds,2026-01-13 16:01:26
+WX-1227,SHP-0207,Source,"Shanghai, China",31.2304,121.4737,14.4,14.9,88,999,4.0,113,5687,99,Clouds,few clouds,2026-01-13 16:01:26
+WX-1228,SHP-0183,Destination,"Rotterdam, Netherlands",51.9225,4.47917,2.8,-4.4,44,1006,9.9,348,7910,93,Clear,clear sky,2026-01-13 16:01:26
+WX-1229,SHP-0204,Current,In-Transit Position,36.1591,34.4462,18.2,16.1,65,1017,11.9,180,5490,27,Rain,moderate rain,2026-01-13 16:01:26
+WX-1230,SHP-0058,Destination,"Los Angeles, USA",33.9416,-118.4085,12.5,11.7,43,1010,3.6,63,7673,53,Clear,clear sky,2026-01-13 16:01:26
+WX-1231,SHP-0321,Destination,"Beijing, China",39.9042,116.4074,22.9,25.5,44,1019,8.3,213,9569,25,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1232,SHP-0324,Source,"Dubai, UAE",25.2048,55.2708,10.4,10.4,60,992,13.6,10,7681,69,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1233,SHP-0146,Destination,"Beijing, China",39.9042,116.4074,19.2,18.5,48,992,11.2,256,8585,36,Rain,moderate rain,2026-01-13 16:01:26
+WX-1234,SHP-0438,Current,In-Transit Position,33.3722,-68.0332,13.7,16.8,70,1018,3.3,164,8040,74,Clear,clear sky,2026-01-13 16:01:26
+WX-1235,SHP-0198,Destination,"Rotterdam, Netherlands",51.9225,4.47917,0.6,-1.5,64,1015,0.5,83,6082,97,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1236,SHP-0057,Current,In-Transit Position,23.2757,64.4128,29.9,30.1,76,994,14.4,239,7815,23,Clear,clear sky,2026-01-13 16:01:26
+WX-1237,SHP-0290,Destination,"Rotterdam, Netherlands",51.9225,4.47917,5.3,5.4,78,997,9.8,20,9253,76,Snow,snow,2026-01-13 16:01:26
+WX-1238,SHP-0073,Current,In-Transit Position,47.6477,12.6058,2.4,1.8,89,996,6.9,319,7997,22,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1239,SHP-0272,Source,"Shanghai, China",31.2304,121.4737,25.8,25.2,84,1018,8.3,332,5884,61,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1240,SHP-0422,Source,"London, UK",51.5074,-0.1278,3.2,4.4,69,1019,5.6,187,7613,59,Clouds,few clouds,2026-01-13 16:01:26
+WX-1241,SHP-0160,Current,In-Transit Position,5.006,97.252,30.5,27.1,80,998,11.8,316,5275,87,Rain,moderate rain,2026-01-13 16:01:26
+WX-1242,SHP-TCG-004,Source,"Mumbai, India",19.076,72.8777,29.6,32.2,79,1005,3.3,61,7597,89,Rain,heavy rain,2026-01-13 16:01:26
+WX-1243,SHP-0390,Current,In-Transit Position,47.7749,-24.5603,3.8,1.9,48,1022,6.4,321,9973,50,Clear,clear sky,2026-01-13 16:01:26
+WX-1244,SHP-0093,Current,In-Transit Position,46.6539,-32.4089,-6.9,-7.9,69,998,2.3,259,5175,3,Snow,light snow,2026-01-13 16:01:26
+WX-1245,SHP-0123,Current,In-Transit Position,41.4537,22.5039,26.6,25.6,59,997,14.8,139,6743,83,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1246,SHP-0216,Destination,"Rotterdam, Netherlands",51.9225,4.47917,-0.5,-0.9,49,1004,12.1,164,6369,52,Snow,light snow,2026-01-13 16:01:26
+WX-1247,SHP-0423,Current,In-Transit Position,21.3462,67.7673,32.2,28.2,47,1009,12.6,67,7242,61,Clear,clear sky,2026-01-13 16:01:26
+WX-1248,SHP-0046,Current,In-Transit Position,31.0756,45.8657,16.1,11.2,58,990,12.0,46,9741,4,Clouds,few clouds,2026-01-13 16:01:26
+WX-1249,SHP-0142,Current,In-Transit Position,43.7239,17.3935,18.6,15.1,49,1024,1.3,314,9477,41,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-1250,SHP-0295,Source,Singapore,1.3521,103.8198,30.9,32.3,50,1024,12.8,238,7297,59,Rain,light rain,2026-01-13 16:01:26
+WX-1251,SHP-0136,Source,"New York, USA",40.7128,-74.006,13.2,11.2,82,1020,9.6,239,8887,37,Clouds,few clouds,2026-01-13 16:01:26
+WX-1252,SHP-0237,Destination,"Hamburg, Germany",53.5511,9.9937,13.6,12.0,63,1003,5.0,162,8252,90,Snow,snow,2026-01-13 16:01:26
+WX-1253,SHP-0455,Current,In-Transit Position,24.8417,61.5981,15.4,12.2,62,1002,11.8,273,7706,53,Clouds,few clouds,2026-01-13 16:01:26
+WX-1254,SHP-0192,Current,In-Transit Position,30.014,46.1283,17.0,16.5,84,1021,4.9,342,5040,56,Clouds,few clouds,2026-01-13 16:01:26
+WX-1255,SHP-0236,Source,"Los Angeles, USA",33.9416,-118.4085,14.8,11.5,43,1014,8.2,355,7461,5,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1256,SHP-0199,Current,In-Transit Position,40.5013,33.4502,12.1,12.4,79,1019,0.4,74,9159,19,Clouds,few clouds,2026-01-13 16:01:26
+WX-1257,SHP-0481,Current,In-Transit Position,50.8015,-3.3693,5.2,1.9,89,994,6.2,279,5595,10,Snow,snow,2026-01-13 16:01:26
+WX-1258,SHP-0133,Current,In-Transit Position,32.6972,42.2154,19.8,12.1,89,1005,2.1,90,6431,19,Clear,clear sky,2026-01-13 16:01:26
+WX-1259,SHP-0243,Current,In-Transit Position,50.5866,7.0188,9.5,7.1,57,999,7.1,258,9059,51,Clouds,few clouds,2026-01-13 16:01:26
+WX-1260,SHP-0447,Source,"Los Angeles, USA",33.9416,-118.4085,15.4,11.6,80,1001,9.4,315,9769,62,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1261,SHP-0259,Current,In-Transit Position,32.6715,47.5241,10.3,8.8,55,998,12.1,18,9921,69,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1262,SHP-0133,Source,"Mumbai, India",19.076,72.8777,35.9,34.0,74,1017,7.1,175,7591,3,Clear,clear sky,2026-01-13 16:01:26
+WX-1263,SHP-0485,Destination,"Hamburg, Germany",53.5511,9.9937,6.5,8.4,70,1024,12.6,279,6406,71,Snow,snow,2026-01-13 16:01:26
+WX-1264,SHP-0479,Current,In-Transit Position,31.1055,50.3389,20.3,13.4,43,1009,13.2,270,8007,94,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1265,SHP-0273,Current,In-Transit Position,42.1701,-63.8029,23.6,21.2,41,1022,8.2,238,6557,68,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1266,SHP-0452,Destination,"London, UK",51.5074,-0.1278,-1.4,-2.3,48,1002,7.8,3,6919,14,Clouds,few clouds,2026-01-13 16:01:26
+WX-1267,SHP-TCG-009,Source,"Mumbai, India",19.076,72.8777,36.0,32.6,52,994,11.8,228,9074,26,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1268,SHP-0067,Destination,"Rotterdam, Netherlands",51.9225,4.47917,11.6,10.0,44,1008,10.3,181,7533,39,Snow,snow,2026-01-13 16:01:26
+WX-1269,SHP-0361,Current,In-Transit Position,32.358,120.8151,18.5,17.2,65,1007,13.0,44,5013,15,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1270,SHP-0436,Current,In-Transit Position,32.6715,47.5241,23.2,18.5,47,1020,4.0,329,9616,2,Clear,clear sky,2026-01-13 16:01:26
+WX-1271,SHP-0325,Current,In-Transit Position,44.7087,18.1929,25.1,20.6,43,1004,6.2,62,7377,16,Rain,moderate rain,2026-01-13 16:01:26
+WX-1272,SHP-0156,Current,In-Transit Position,48.182,11.59,1.6,-0.1,40,1009,9.1,280,7584,57,Snow,snow,2026-01-13 16:01:26
+WX-1273,SHP-0182,Source,"Dubai, UAE",25.2048,55.2708,26.9,21.0,48,991,12.1,207,7004,48,Clouds,few clouds,2026-01-13 16:01:26
+WX-1274,SHP-0466,Current,In-Transit Position,23.4086,74.7789,33.4,31.6,41,1021,6.3,181,6259,38,Rain,heavy rain,2026-01-13 16:01:26
+WX-1275,SHP-0454,Source,"Dubai, UAE",25.2048,55.2708,15.6,13.7,88,1017,2.3,66,8298,19,Rain,moderate rain,2026-01-13 16:01:26
+WX-1276,SHP-0379,Destination,"Delhi, India",28.7041,77.1025,15.0,8.6,60,1019,1.1,74,9947,5,Clear,clear sky,2026-01-13 16:01:26
+WX-1277,SHP-0416,Current,In-Transit Position,32.6131,-0.8662,17.4,16.7,74,1013,2.4,304,9118,48,Clear,clear sky,2026-01-13 16:01:26
+WX-1278,SHP-0333,Destination,"Los Angeles, USA",33.9416,-118.4085,15.6,19.9,71,1021,5.0,194,5032,32,Rain,moderate rain,2026-01-13 16:01:26
+WX-1279,SHP-0080,Destination,"Hamburg, Germany",53.5511,9.9937,2.4,0.1,73,1003,1.4,277,9538,4,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1280,SHP-0231,Current,In-Transit Position,44.7483,-45.7513,21.8,17.1,77,1014,6.5,290,7875,82,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1281,SHP-0368,Destination,"Hamburg, Germany",53.5511,9.9937,1.1,3.1,57,997,6.1,28,6998,71,Snow,snow,2026-01-13 16:01:26
+WX-1282,SHP-0170,Destination,"Rotterdam, Netherlands",51.9225,4.47917,12.9,11.8,60,999,10.6,22,8662,96,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1283,SHP-0293,Source,Singapore,1.3521,103.8198,30.3,24.8,67,1024,5.8,223,8140,8,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1284,SHP-0137,Destination,"Rotterdam, Netherlands",51.9225,4.47917,4.8,5.5,47,994,2.6,35,7351,50,Clear,clear sky,2026-01-13 16:01:26
+WX-1285,SHP-0112,Source,"Shanghai, China",31.2304,121.4737,13.5,15.6,52,1011,11.3,92,5940,27,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-1286,SHP-0128,Source,"Mumbai, India",19.076,72.8777,28.6,29.5,62,1008,9.8,59,9713,0,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1287,SHP-0498,Destination,"Rotterdam, Netherlands",51.9225,4.47917,12.6,11.2,86,1018,9.7,229,9588,13,Snow,snow,2026-01-13 16:01:26
+WX-1288,SHP-0294,Current,In-Transit Position,32.586,1.5326,20.5,16.7,74,1007,2.9,16,9045,26,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-1289,SHP-0330,Current,In-Transit Position,32.1522,39.9138,20.7,17.4,69,1005,1.1,246,7631,30,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-1290,SHP-0325,Destination,"Rotterdam, Netherlands",51.9225,4.47917,12.1,9.7,62,1010,0.9,323,7682,12,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1291,SHP-0453,Destination,"Rotterdam, Netherlands",51.9225,4.47917,14.8,10.9,80,1017,9.7,243,7226,7,Clouds,few clouds,2026-01-13 16:01:26
+WX-1292,SHP-0431,Destination,"London, UK",51.5074,-0.1278,0.5,-1.3,83,1019,15.0,102,8652,30,Clear,clear sky,2026-01-13 16:01:26
+WX-1293,SHP-0451,Destination,"Los Angeles, USA",33.9416,-118.4085,12.6,8.8,48,1009,6.2,201,8512,72,Clouds,few clouds,2026-01-13 16:01:26
+WX-1294,SHP-0056,Source,"Shanghai, China",31.2304,121.4737,12.8,7.2,43,1016,10.9,135,8443,55,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-1295,SHP-0027,Destination,"Los Angeles, USA",33.9416,-118.4085,10.5,11.5,69,1019,2.7,44,8898,5,Clear,clear sky,2026-01-13 16:01:26
+WX-1296,SHP-0086,Source,"Dubai, UAE",25.2048,55.2708,24.7,26.1,67,1024,12.8,248,6773,85,Clear,clear sky,2026-01-13 16:01:26
+WX-1297,SHP-0097,Current,In-Transit Position,37.8862,30.5345,14.0,12.0,86,1003,7.1,148,6702,2,Rain,moderate rain,2026-01-13 16:01:26
+WX-1298,SHP-TCG-013,Destination,"Rotterdam, Netherlands",51.9225,4.47917,3.4,3.4,75,991,10.6,146,6126,12,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1299,SHP-0184,Source,"Shanghai, China",31.2304,121.4737,17.6,13.6,85,995,1.0,40,8227,91,Clouds,few clouds,2026-01-13 16:01:26
+WX-1300,SHP-0319,Current,In-Transit Position,47.5507,-26.13,-0.6,-4.0,41,1015,5.3,212,8936,83,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1301,SHP-0103,Source,"New York, USA",40.7128,-74.006,22.1,21.5,81,1018,9.7,151,7730,73,Clear,clear sky,2026-01-13 16:01:26
+WX-1302,SHP-0297,Source,Singapore,1.3521,103.8198,28.4,24.4,71,995,8.1,68,6913,39,Clouds,few clouds,2026-01-13 16:01:26
+WX-1303,SHP-0394,Source,Singapore,1.3521,103.8198,29.5,22.8,52,991,7.9,240,5290,59,Rain,moderate rain,2026-01-13 16:01:26
+WX-1304,SHP-0497,Destination,"Hamburg, Germany",53.5511,9.9937,-0.7,-1.6,80,1023,14.4,11,6382,19,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1305,SHP-0300,Current,In-Transit Position,19.0998,71.9189,29.9,31.8,81,1004,8.9,146,6132,19,Rain,heavy rain,2026-01-13 16:01:26
+WX-1306,SHP-TCG-018,Current,In-Transit Position,53.4446,9.5356,6.3,4.1,57,1019,7.6,152,6326,10,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1307,SHP-0409,Destination,"Rotterdam, Netherlands",51.9225,4.47917,6.7,4.1,43,1008,9.5,306,5384,23,Rain,moderate rain,2026-01-13 16:01:26
+WX-1308,SHP-0182,Current,In-Transit Position,47.1133,13.6217,2.1,4.9,48,1001,14.2,65,5722,99,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1309,SHP-0096,Source,Singapore,1.3521,103.8198,29.9,32.8,65,1017,0.4,17,8456,31,Rain,moderate rain,2026-01-13 16:01:26
+WX-1310,SHP-0148,Source,"Mumbai, India",19.076,72.8777,28.7,29.7,53,1013,11.1,255,5289,89,Clouds,few clouds,2026-01-13 16:01:26
+WX-1311,SHP-0129,Source,"Shanghai, China",31.2304,121.4737,10.0,6.4,72,1024,12.3,281,9063,91,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1312,SHP-0084,Current,In-Transit Position,32.9529,40.5412,18.7,14.7,80,997,5.6,250,7674,1,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1313,SHP-0287,Destination,"Los Angeles, USA",33.9416,-118.4085,15.9,9.7,80,1020,0.4,39,6726,23,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1314,SHP-0163,Current,In-Transit Position,51.4631,13.7467,-4.3,-3.3,79,1008,11.8,306,9924,29,Clouds,few clouds,2026-01-13 16:01:26
+WX-1315,SHP-0260,Current,In-Transit Position,14.4018,80.3633,30.9,31.3,62,993,8.9,22,9974,72,Clear,clear sky,2026-01-13 16:01:26
+WX-1316,SHP-0246,Source,"New York, USA",40.7128,-74.006,13.2,9.5,50,997,3.9,320,9808,73,Rain,light rain,2026-01-13 16:01:26
+WX-1317,SHP-0355,Destination,"Hamburg, Germany",53.5511,9.9937,17.2,14.2,67,1020,4.9,59,7722,34,Clouds,few clouds,2026-01-13 16:01:26
+WX-1318,SHP-0176,Source,"Dubai, UAE",25.2048,55.2708,20.8,18.2,50,995,6.2,117,8575,97,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1319,SHP-0485,Source,Singapore,1.3521,103.8198,31.2,28.7,62,994,5.1,225,7602,86,Clear,clear sky,2026-01-13 16:01:26
+WX-1320,SHP-0443,Source,"New York, USA",40.7128,-74.006,12.3,10.7,73,1013,7.1,48,8010,53,Rain,heavy rain,2026-01-13 16:01:26
+WX-1321,SHP-0117,Current,In-Transit Position,50.5345,2.0624,-1.1,-4.0,86,1002,9.3,278,6000,50,Clouds,few clouds,2026-01-13 16:01:26
+WX-1322,SHP-0364,Current,In-Transit Position,44.1878,-49.6756,10.4,5.5,62,1016,11.8,255,8655,90,Clear,clear sky,2026-01-13 16:01:26
+WX-1323,SHP-TCG-020,Source,"New York, USA",40.7128,-74.006,12.8,12.1,89,992,13.7,248,8181,29,Clear,clear sky,2026-01-13 16:01:26
+WX-1324,SHP-0100,Destination,"Rotterdam, Netherlands",51.9225,4.47917,15.5,12.0,72,1018,3.2,351,9244,15,Rain,heavy rain,2026-01-13 16:01:26
+WX-1325,SHP-0044,Current,In-Transit Position,31.7726,73.4973,18.8,15.3,43,1013,0.3,134,7148,93,Clear,clear sky,2026-01-13 16:01:26
+WX-1326,SHP-0070,Current,In-Transit Position,35.6247,35.4621,12.4,11.9,40,997,3.0,233,8391,58,Rain,heavy rain,2026-01-13 16:01:26
+WX-1327,SHP-0066,Current,In-Transit Position,22.9272,74.5676,24.4,23.9,40,1018,8.5,265,7446,51,Clear,clear sky,2026-01-13 16:01:26
+WX-1328,SHP-0224,Destination,"London, UK",51.5074,-0.1278,6.2,2.3,75,1021,9.5,275,6040,48,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1329,SHP-0380,Source,"Dubai, UAE",25.2048,55.2708,17.2,11.1,75,1018,10.3,260,8570,24,Clear,clear sky,2026-01-13 16:01:26
+WX-1330,SHP-0415,Destination,"Hamburg, Germany",53.5511,9.9937,2.8,6.7,44,1022,12.1,19,5232,59,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1331,SHP-0075,Current,In-Transit Position,46.2432,23.1294,12.0,13.4,73,998,7.6,75,6940,50,Clear,clear sky,2026-01-13 16:01:26
+WX-1332,SHP-0457,Current,In-Transit Position,49.9434,1.3354,10.5,6.9,50,999,6.9,359,8034,19,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1333,SHP-0172,Destination,"Paris, France",48.8566,2.3522,15.6,8.8,84,1019,2.4,9,7077,45,Clear,clear sky,2026-01-13 16:01:26
+WX-1334,SHP-0209,Current,In-Transit Position,37.2376,31.9946,23.9,18.6,75,994,5.2,41,9146,37,Clear,clear sky,2026-01-13 16:01:26
+WX-1335,SHP-0419,Source,"Los Angeles, USA",33.9416,-118.4085,13.1,15.7,75,995,3.6,349,7402,40,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1336,SHP-TCG-009,Current,In-Transit Position,20.4239,73.4692,33.7,34.5,70,1024,5.3,269,8588,67,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1337,SHP-TCG-025,Current,In-Transit Position,33.0469,-39.2474,13.3,11.2,56,1017,0.0,348,9255,79,Clouds,few clouds,2026-01-13 16:01:26
+WX-1338,SHP-0339,Current,In-Transit Position,29.4796,47.1441,10.3,13.7,60,993,2.3,168,8355,88,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1339,SHP-0427,Source,Singapore,1.3521,103.8198,29.4,29.6,51,1017,13.8,314,9704,80,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1340,SHP-0048,Source,"Mumbai, India",19.076,72.8777,32.2,29.6,61,999,11.7,170,9127,15,Clear,clear sky,2026-01-13 16:01:26
+WX-1341,SHP-0310,Current,In-Transit Position,48.9836,10.0662,10.2,4.8,76,1003,7.2,0,5917,83,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1342,SHP-0127,Current,In-Transit Position,32.586,1.5326,25.2,22.9,71,1017,5.2,80,5080,85,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-1343,SHP-0402,Destination,"Seattle, USA",47.6062,-122.3321,6.1,0.3,61,1003,7.5,150,6435,46,Clouds,few clouds,2026-01-13 16:01:26
+WX-1344,SHP-0339,Source,"Dubai, UAE",25.2048,55.2708,21.5,15.9,40,1006,12.9,36,6522,95,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-1345,SHP-0343,Source,"Mumbai, India",19.076,72.8777,33.2,28.6,55,1022,5.1,88,5546,52,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1346,SHP-0108,Current,In-Transit Position,50.4206,0.889,13.7,11.0,58,1003,2.6,2,7328,48,Snow,snow,2026-01-13 16:01:26
+WX-1347,SHP-0338,Destination,"London, UK",51.5074,-0.1278,1.9,4.0,74,1020,5.6,125,8797,15,Snow,light snow,2026-01-13 16:01:26
+WX-1348,SHP-0292,Source,"Shanghai, China",31.2304,121.4737,8.7,7.0,89,1015,0.4,58,8965,89,Rain,moderate rain,2026-01-13 16:01:26
+WX-1349,SHP-0198,Current,In-Transit Position,40.7011,25.8117,11.5,8.8,85,1001,6.8,88,5565,0,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1350,SHP-0094,Source,"Dubai, UAE",25.2048,55.2708,12.3,14.0,79,1002,5.0,80,6162,83,Clear,clear sky,2026-01-13 16:01:26
+WX-1351,SHP-0161,Destination,"Rotterdam, Netherlands",51.9225,4.47917,0.0,-4.0,44,1024,10.7,0,6696,35,Clear,clear sky,2026-01-13 16:01:26
+WX-1352,SHP-0182,Destination,"Rotterdam, Netherlands",51.9225,4.47917,-1.9,-3.2,85,993,13.7,256,6086,98,Snow,snow,2026-01-13 16:01:26
+WX-1353,SHP-0063,Destination,"Hamburg, Germany",53.5511,9.9937,3.2,0.2,59,1001,6.1,10,5522,34,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1354,SHP-0131,Destination,"Paris, France",48.8566,2.3522,0.9,3.2,73,1005,10.4,352,6615,10,Clear,clear sky,2026-01-13 16:01:26
+WX-1355,SHP-0140,Current,In-Transit Position,32.6972,42.2154,17.6,12.1,43,992,1.6,191,6770,57,Rain,light rain,2026-01-13 16:01:26
+WX-1356,SHP-0254,Source,"Mumbai, India",19.076,72.8777,36.5,30.4,63,1023,5.3,284,7475,85,Rain,light rain,2026-01-13 16:01:26
+WX-1357,SHP-TCG-016,Source,Singapore,1.3521,103.8198,33.4,30.9,85,1010,13.2,54,8043,11,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1358,SHP-0454,Destination,"Rotterdam, Netherlands",51.9225,4.47917,2.7,6.8,45,993,1.9,196,9532,20,Clear,clear sky,2026-01-13 16:01:26
+WX-1359,SHP-0105,Current,In-Transit Position,49.3868,1.8562,8.9,6.2,58,1012,4.7,252,8552,9,Clouds,few clouds,2026-01-13 16:01:26
+WX-1360,SHP-0484,Source,"Shanghai, China",31.2304,121.4737,15.0,8.2,68,1015,14.0,192,7106,76,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1361,SHP-0226,Source,"Mumbai, India",19.076,72.8777,32.0,34.5,49,1015,7.5,90,9765,59,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1362,SHP-0171,Source,Singapore,1.3521,103.8198,30.8,25.6,56,1013,3.9,343,6905,52,Rain,moderate rain,2026-01-13 16:01:26
+WX-1363,SHP-0076,Destination,"Rotterdam, Netherlands",51.9225,4.47917,6.7,3.9,45,1003,2.9,325,6886,28,Rain,heavy rain,2026-01-13 16:01:26
+WX-1364,SHP-0244,Source,Singapore,1.3521,103.8198,31.2,32.2,49,1020,10.5,59,8097,69,Rain,light rain,2026-01-13 16:01:26
+WX-1365,SHP-0158,Source,"Mumbai, India",19.076,72.8777,27.7,29.5,75,997,9.2,126,7034,52,Clear,clear sky,2026-01-13 16:01:26
+WX-1366,SHP-0190,Current,In-Transit Position,42.058,-64.5878,18.2,20.6,46,996,6.4,292,8081,75,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1367,SHP-0404,Destination,"Hamburg, Germany",53.5511,9.9937,11.0,7.4,67,1009,8.4,244,5457,94,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1368,SHP-0149,Destination,"Los Angeles, USA",33.9416,-118.4085,21.5,16.9,48,1002,1.1,322,9726,58,Clear,clear sky,2026-01-13 16:01:26
+WX-1369,SHP-0325,Source,"Dubai, UAE",25.2048,55.2708,11.3,8.0,66,996,6.6,97,8414,41,Rain,moderate rain,2026-01-13 16:01:26
+WX-1370,SHP-0263,Source,"Shanghai, China",31.2304,121.4737,27.4,24.9,83,1012,3.7,77,7243,21,Clouds,few clouds,2026-01-13 16:01:26
+WX-1371,SHP-0464,Current,In-Transit Position,31.9353,59.1043,25.3,19.2,86,1003,1.5,217,7475,5,Clouds,few clouds,2026-01-13 16:01:26
+WX-1372,SHP-0141,Destination,"Paris, France",48.8566,2.3522,4.0,0.1,63,1014,7.9,315,7343,60,Snow,snow,2026-01-13 16:01:26
+WX-1373,SHP-0068,Source,"Mumbai, India",19.076,72.8777,37.5,32.4,67,1003,7.1,304,9731,53,Clouds,few clouds,2026-01-13 16:01:26
+WX-1374,SHP-0389,Destination,"London, UK",51.5074,-0.1278,2.6,-0.5,63,1001,0.6,143,9451,9,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1375,SHP-0109,Destination,"Rotterdam, Netherlands",51.9225,4.47917,4.8,8.0,65,1019,14.3,121,8830,35,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1376,SHP-0484,Current,In-Transit Position,38.4297,117.2687,16.7,13.7,64,1013,8.7,2,7707,75,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1377,SHP-0344,Current,In-Transit Position,31.4744,99.8843,15.6,17.0,84,1015,12.8,141,7635,1,Clear,clear sky,2026-01-13 16:01:26
+WX-1378,SHP-0435,Source,"Dubai, UAE",25.2048,55.2708,21.3,18.3,73,1015,0.3,178,5051,71,Rain,light rain,2026-01-13 16:01:26
+WX-1379,SHP-TCG-018,Source,"Hamburg, Germany",53.5511,9.9937,1.0,-2.1,80,1000,3.2,346,7467,14,Clouds,few clouds,2026-01-13 16:01:26
+WX-1380,SHP-TCG-005,Current,In-Transit Position,30.0616,52.2154,13.1,9.9,81,1007,8.8,148,6438,28,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1381,SHP-0159,Current,In-Transit Position,26.2109,56.8165,19.3,19.6,81,1004,11.4,98,8179,72,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1382,SHP-0288,Source,"Mumbai, India",19.076,72.8777,26.0,26.7,68,1004,3.1,137,5229,3,Clear,clear sky,2026-01-13 16:01:26
+WX-1383,SHP-0333,Source,"Shanghai, China",31.2304,121.4737,21.6,21.1,77,1013,13.8,146,5709,75,Clear,clear sky,2026-01-13 16:01:26
+WX-1384,SHP-0072,Destination,"Rotterdam, Netherlands",51.9225,4.47917,-2.4,-3.8,43,1020,14.7,4,7082,78,Clear,clear sky,2026-01-13 16:01:26
+WX-1385,SHP-0180,Current,In-Transit Position,32.3729,42.9454,21.1,20.1,61,1000,8.6,192,6339,25,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1386,SHP-0185,Current,In-Transit Position,50.5773,-4.9391,10.4,9.1,44,1007,12.8,54,9661,74,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1387,SHP-0079,Current,In-Transit Position,32.9385,-29.6521,22.8,24.0,76,1010,2.4,86,8483,29,Clear,clear sky,2026-01-13 16:01:26
+WX-1388,SHP-0465,Destination,"Hamburg, Germany",53.5511,9.9937,10.8,4.9,81,1012,10.7,359,7242,91,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1389,SHP-0086,Destination,"Rotterdam, Netherlands",51.9225,4.47917,0.9,-0.0,85,991,5.9,97,7474,55,Snow,light snow,2026-01-13 16:01:26
+WX-1390,SHP-0039,Current,In-Transit Position,49.5179,9.0504,16.6,15.4,63,1012,1.3,62,8809,46,Clear,clear sky,2026-01-13 16:01:26
+WX-1391,SHP-TCG-016,Current,In-Transit Position,10.2259,87.8694,35.2,34.1,76,996,4.9,214,5685,9,Clear,clear sky,2026-01-13 16:01:26
+WX-1392,SHP-0138,Destination,"Delhi, India",28.7041,77.1025,26.3,22.4,67,1023,4.8,336,7929,31,Rain,moderate rain,2026-01-13 16:01:26
+WX-1393,SHP-0242,Source,Singapore,1.3521,103.8198,23.9,27.6,55,1002,6.5,78,8310,78,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1394,SHP-0253,Destination,"London, UK",51.5074,-0.1278,-2.7,-7.5,80,997,12.6,133,5940,4,Clear,clear sky,2026-01-13 16:01:26
+WX-1395,SHP-0196,Destination,"Rotterdam, Netherlands",51.9225,4.47917,-5.7,-5.2,41,1009,11.5,235,5448,47,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1396,SHP-0222,Current,In-Transit Position,14.4018,80.3633,30.3,28.1,51,1015,8.0,273,5809,47,Rain,moderate rain,2026-01-13 16:01:26
+WX-1397,SHP-0110,Source,"Shanghai, China",31.2304,121.4737,17.6,16.1,41,992,13.5,267,6815,50,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1398,SHP-0382,Destination,"Paris, France",48.8566,2.3522,2.6,2.5,63,1012,8.1,339,5400,84,Clouds,few clouds,2026-01-13 16:01:26
+WX-1399,SHP-0284,Destination,"Hamburg, Germany",53.5511,9.9937,0.4,-0.6,85,999,5.1,173,6131,32,Snow,snow,2026-01-13 16:01:26
+WX-1400,SHP-0480,Current,In-Transit Position,10.2259,87.8694,30.9,31.7,60,1016,4.6,84,6506,28,Clouds,few clouds,2026-01-13 16:01:26
+WX-1401,SHP-0405,Source,"Hamburg, Germany",53.5511,9.9937,6.7,6.6,77,1009,5.8,2,8602,58,Clear,clear sky,2026-01-13 16:01:26
+WX-1402,SHP-0320,Source,"Shanghai, China",31.2304,121.4737,14.8,12.7,52,1021,6.9,353,7360,43,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1403,SHP-0194,Source,"Shanghai, China",31.2304,121.4737,12.3,11.3,63,997,5.2,249,9475,90,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1404,SHP-0300,Destination,"Hamburg, Germany",53.5511,9.9937,-1.5,-6.0,74,1002,5.1,254,7793,15,Snow,snow,2026-01-13 16:01:26
+WX-1405,SHP-0245,Source,"Mumbai, India",19.076,72.8777,32.3,31.7,77,1015,4.2,358,6273,82,Clear,clear sky,2026-01-13 16:01:26
+WX-1406,SHP-0413,Current,In-Transit Position,45.6451,-39.4725,5.8,6.8,78,994,7.4,297,6254,28,Clear,clear sky,2026-01-13 16:01:26
+WX-1407,SHP-0439,Destination,"Hamburg, Germany",53.5511,9.9937,8.7,7.2,61,1019,14.5,355,5714,88,Clouds,few clouds,2026-01-13 16:01:26
+WX-1408,SHP-0314,Source,"Mumbai, India",19.076,72.8777,27.7,24.4,62,991,4.4,194,6620,27,Clear,clear sky,2026-01-13 16:01:26
+WX-1409,SHP-0189,Source,"Dubai, UAE",25.2048,55.2708,12.2,7.4,75,1012,6.1,262,9087,96,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1410,SHP-0360,Current,In-Transit Position,27.3422,51.2075,11.8,11.2,69,1022,9.5,48,8522,69,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1411,SHP-0232,Destination,"Los Angeles, USA",33.9416,-118.4085,13.7,8.7,43,998,2.6,150,5468,97,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-1412,SHP-0233,Destination,"Amsterdam, Netherlands",52.3676,4.9041,16.4,10.1,55,1008,1.6,1,7386,2,Rain,moderate rain,2026-01-13 16:01:26
+WX-1413,SHP-0456,Destination,"Hamburg, Germany",53.5511,9.9937,6.4,2.8,45,1007,10.9,95,6894,57,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1414,SHP-0203,Source,Singapore,1.3521,103.8198,29.8,29.1,75,1001,5.6,296,9477,72,Rain,heavy rain,2026-01-13 16:01:26
+WX-1415,SHP-TCG-007,Current,In-Transit Position,33.8874,-113.6109,19.8,22.2,82,1018,2.2,160,6829,98,Clear,clear sky,2026-01-13 16:01:26
+WX-1416,SHP-0492,Destination,"Rotterdam, Netherlands",51.9225,4.47917,12.7,11.6,52,1016,14.1,356,9794,43,Clouds,few clouds,2026-01-13 16:01:26
+WX-1417,SHP-0261,Current,In-Transit Position,46.3184,11.5531,15.0,10.9,73,1008,2.0,28,9907,7,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1418,SHP-0164,Source,"Shanghai, China",31.2304,121.4737,18.2,22.8,64,1005,0.5,333,6214,84,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1419,SHP-0468,Current,In-Transit Position,40.5013,33.4502,16.2,17.1,72,1014,4.0,69,6940,68,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1420,SHP-0463,Current,In-Transit Position,42.6184,-60.6635,15.3,14.4,54,1013,11.7,359,6706,14,Clear,clear sky,2026-01-13 16:01:26
+WX-1421,SHP-0128,Current,In-Transit Position,23.2161,74.6944,32.2,29.5,71,1021,8.6,153,7265,16,Clear,clear sky,2026-01-13 16:01:26
+WX-1422,SHP-0170,Current,In-Transit Position,47.887,-23.7755,15.6,12.6,88,1022,12.0,328,6168,47,Clouds,few clouds,2026-01-13 16:01:26
+WX-1423,SHP-0491,Source,"Shanghai, China",31.2304,121.4737,14.0,15.7,51,997,3.4,27,7281,82,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1424,SHP-0219,Destination,"Rotterdam, Netherlands",51.9225,4.47917,8.4,5.1,64,1001,1.9,300,8852,13,Snow,snow,2026-01-13 16:01:26
+WX-1425,SHP-0404,Source,Singapore,1.3521,103.8198,36.1,30.3,53,1017,10.8,293,7616,36,Clear,clear sky,2026-01-13 16:01:26
+WX-1426,SHP-0488,Destination,"Hamburg, Germany",53.5511,9.9937,-3.0,-7.9,68,998,5.2,269,6343,61,Snow,light snow,2026-01-13 16:01:26
+WX-1427,SHP-0239,Destination,"Hamburg, Germany",53.5511,9.9937,12.7,9.8,41,1004,10.5,99,5330,94,Clear,clear sky,2026-01-13 16:01:26
+WX-1428,SHP-0202,Destination,"Los Angeles, USA",33.9416,-118.4085,23.4,20.2,70,1018,10.9,86,6029,65,Rain,heavy rain,2026-01-13 16:01:26
+WX-1429,SHP-0241,Source,"Hamburg, Germany",53.5511,9.9937,14.7,10.4,88,1008,0.1,108,7779,16,Snow,light snow,2026-01-13 16:01:26
+WX-1430,SHP-TCG-021,Destination,"Delhi, India",28.7041,77.1025,21.5,15.8,44,995,2.0,21,5138,97,Clear,clear sky,2026-01-13 16:01:26
+WX-1431,SHP-0487,Current,In-Transit Position,33.3994,-70.4321,17.4,17.0,47,1004,6.0,10,8449,28,Clear,clear sky,2026-01-13 16:01:26
+WX-1432,SHP-0365,Source,"Los Angeles, USA",33.9416,-118.4085,18.7,20.2,63,1023,5.2,279,5926,83,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1433,SHP-0200,Destination,"Hamburg, Germany",53.5511,9.9937,7.0,2.8,66,1021,12.4,300,5410,37,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1434,SHP-0139,Source,Singapore,1.3521,103.8198,28.2,26.3,42,990,8.7,328,5431,55,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1435,SHP-0334,Source,"Dubai, UAE",25.2048,55.2708,21.2,14.9,42,1014,5.2,175,5932,30,Clear,clear sky,2026-01-13 16:01:26
+WX-1436,SHP-0094,Destination,"Rotterdam, Netherlands",51.9225,4.47917,0.2,-2.7,54,990,2.8,140,6062,98,Rain,moderate rain,2026-01-13 16:01:26
+WX-1437,SHP-0296,Source,"Dubai, UAE",25.2048,55.2708,17.6,17.0,85,999,9.0,340,6695,7,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-1438,SHP-0327,Current,In-Transit Position,33.0215,41.4853,24.2,19.9,82,993,8.0,210,9692,27,Clouds,few clouds,2026-01-13 16:01:26
+WX-1439,SHP-0393,Current,In-Transit Position,9.7039,88.8076,32.5,34.3,50,1007,10.8,112,5615,48,Clear,clear sky,2026-01-13 16:01:26
+WX-1440,SHP-0234,Destination,"Los Angeles, USA",33.9416,-118.4085,19.1,16.9,40,996,12.1,171,5211,96,Clear,clear sky,2026-01-13 16:01:26
+WX-1441,SHP-0392,Source,"Mumbai, India",19.076,72.8777,31.8,31.8,80,990,6.6,69,5088,69,Clouds,few clouds,2026-01-13 16:01:26
+WX-1442,SHP-0369,Destination,"London, UK",51.5074,-0.1278,10.6,7.9,78,1010,9.0,72,5169,8,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1443,SHP-0399,Current,In-Transit Position,31.8842,42.5729,17.4,20.0,54,1012,1.9,337,5288,74,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1444,SHP-0135,Destination,"Hamburg, Germany",53.5511,9.9937,-4.1,-2.6,53,992,13.6,238,8496,89,Clouds,few clouds,2026-01-13 16:01:26
+WX-1445,SHP-0073,Source,"Dubai, UAE",25.2048,55.2708,23.0,22.9,87,1021,10.6,187,8788,59,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-1446,SHP-0051,Source,"Dubai, UAE",25.2048,55.2708,11.5,12.9,70,999,6.3,308,6033,70,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1447,SHP-0414,Current,In-Transit Position,9.7039,88.8076,25.0,21.9,41,1023,10.8,305,9378,19,Clear,clear sky,2026-01-13 16:01:26
+WX-1448,SHP-0041,Current,In-Transit Position,34.2375,44.7094,16.4,12.9,71,1004,13.4,256,9970,74,Rain,heavy rain,2026-01-13 16:01:26
+WX-1449,SHP-TCG-005,Destination,"Hamburg, Germany",53.5511,9.9937,3.9,1.7,63,998,3.1,117,5825,40,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1450,SHP-0259,Destination,"Hamburg, Germany",53.5511,9.9937,8.4,7.1,72,1008,4.6,24,7638,43,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1451,SHP-0396,Current,In-Transit Position,50.241,-7.2936,14.0,13.5,72,998,8.5,35,6899,76,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1452,SHP-0309,Destination,"Beijing, China",39.9042,116.4074,13.2,8.2,50,1010,6.2,71,5475,57,Clouds,few clouds,2026-01-13 16:01:26
+WX-1453,SHP-0301,Current,In-Transit Position,31.5557,92.6878,15.0,15.5,72,1003,9.9,189,6498,82,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-1454,SHP-0119,Current,In-Transit Position,53.0895,8.0088,-4.8,-4.0,82,1006,5.3,12,8495,34,Clear,clear sky,2026-01-13 16:01:26
+WX-1455,SHP-0397,Current,In-Transit Position,50.9136,-2.5845,9.4,7.7,88,1007,1.4,350,6920,16,Clear,clear sky,2026-01-13 16:01:26
+WX-1456,SHP-0435,Destination,"Rotterdam, Netherlands",51.9225,4.47917,14.8,8.0,52,1022,6.4,205,9186,72,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1457,SHP-0078,Current,In-Transit Position,44.6773,25.9441,15.8,12.0,72,1024,13.5,2,9207,51,Rain,light rain,2026-01-13 16:01:26
+WX-1458,SHP-0282,Source,"New York, USA",40.7128,-74.006,12.7,14.6,71,994,14.9,99,8197,63,Rain,light rain,2026-01-13 16:01:26
+WX-1459,SHP-0284,Source,Singapore,1.3521,103.8198,32.3,34.8,71,1011,6.1,196,5111,10,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1460,SHP-0481,Source,"New York, USA",40.7128,-74.006,21.3,20.3,76,1022,14.7,7,5329,77,Clear,clear sky,2026-01-13 16:01:26
+WX-1461,SHP-0307,Destination,"London, UK",51.5074,-0.1278,1.0,0.9,53,1015,6.3,7,9585,43,Snow,light snow,2026-01-13 16:01:26
+WX-1462,SHP-0489,Current,In-Transit Position,27.9339,76.7645,22.4,22.8,86,1016,4.5,105,5287,38,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1463,SHP-0195,Source,Singapore,1.3521,103.8198,24.7,23.7,84,1017,14.1,33,5981,96,Thunderstorm,thunderstorm with rain,2026-01-13 16:01:26
+WX-1464,SHP-0244,Current,In-Transit Position,15.4458,78.4868,25.9,25.0,76,999,12.3,275,5589,21,Rain,moderate rain,2026-01-13 16:01:26
+WX-1465,SHP-0197,Destination,"Los Angeles, USA",33.9416,-118.4085,17.4,15.1,65,1023,4.2,104,6568,35,Clouds,few clouds,2026-01-13 16:01:26
+WX-1466,SHP-0461,Source,"Shanghai, China",31.2304,121.4737,25.6,21.9,87,1005,10.0,71,5432,67,Clear,clear sky,2026-01-13 16:01:26
+WX-1467,SHP-0187,Current,In-Transit Position,31.366,109.4796,20.0,17.0,79,1018,10.9,151,6278,15,Clear,clear sky,2026-01-13 16:01:26
+WX-1468,SHP-0421,Destination,"Hamburg, Germany",53.5511,9.9937,2.6,1.1,69,1017,1.2,278,5837,42,Clear,clear sky,2026-01-13 16:01:26
+WX-1469,SHP-0403,Source,"Mumbai, India",19.076,72.8777,33.2,34.8,62,1023,5.3,220,5196,75,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1470,SHP-0168,Source,"Dubai, UAE",25.2048,55.2708,20.7,19.3,51,1000,5.9,73,5544,50,Drizzle,light drizzle,2026-01-13 16:01:26
+WX-1471,SHP-0166,Source,"Dubai, UAE",25.2048,55.2708,11.8,7.7,64,992,0.8,20,5387,91,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1472,SHP-0498,Current,In-Transit Position,45.3088,-41.8271,3.6,4.2,62,1018,0.4,322,5518,26,Clear,clear sky,2026-01-13 16:01:26
+WX-1473,SHP-0136,Destination,"Rotterdam, Netherlands",51.9225,4.47917,4.0,0.3,67,1002,2.0,81,8961,58,Snow,light snow,2026-01-13 16:01:26
+WX-1474,SHP-0370,Current,In-Transit Position,33.7789,-104.0156,21.9,20.9,62,1017,14.2,4,7260,5,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1475,SHP-0458,Destination,"Rotterdam, Netherlands",51.9225,4.47917,-1.8,-3.2,84,994,4.2,45,6905,5,Clear,clear sky,2026-01-13 16:01:26
+WX-1476,SHP-0424,Destination,"Hamburg, Germany",53.5511,9.9937,7.3,1.1,46,1004,9.5,257,6266,29,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1477,SHP-0279,Source,"Mumbai, India",19.076,72.8777,32.5,32.0,65,1024,14.3,10,6351,28,Clouds,few clouds,2026-01-13 16:01:26
+WX-1478,SHP-0409,Current,In-Transit Position,47.2144,-28.4846,6.2,4.3,71,992,12.5,97,6625,68,Clouds,broken clouds,2026-01-13 16:01:26
+WX-1479,SHP-0263,Current,In-Transit Position,32.7487,-12.8603,15.5,12.8,48,991,1.2,66,6949,36,Clouds,scattered clouds,2026-01-13 16:01:26
+WX-1480,SHP-0230,Source,"Shanghai, China",31.2304,121.4737,25.7,21.9,66,1020,3.9,213,5140,18,Clear,clear sky,2026-01-13 16:01:26
+WX-1481,SHP-0473,Current,In-Transit Position,44.6968,15.2034,11.0,11.0,87,1022,2.7,309,6383,17,Rain,light rain,2026-01-13 16:01:26
+WX-1482,SHP-0115,Source,Singapore,1.3521,103.8198,27.5,24.9,67,991,5.9,233,9055,81,Thunderstorm,thunderstorm with rain,2026-01-13 16:01:26

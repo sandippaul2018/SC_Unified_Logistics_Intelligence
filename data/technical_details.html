@@ -246,7 +246,7 @@
     <div class="container">
         <div class="header">
             <h1>⚙️ Technical Architecture & Design</h1>
-            <p>Comprehensive System Documentation | Version 1.0 | December 2025</p>
+            <p>Comprehensive System Documentation | Version 1.1 | January 13, 2026 | 5 Tabs | World Dashboard</p>
         </div>
         
         <div class="content">
@@ -256,21 +256,31 @@
                 
                 <div class="arch-diagram">┌──────────────────────────────────────────────────────────────────────────┐
 │                          USER INTERFACE LAYER                             │
-│                         (Streamlit Web Application)                       │
-│  ┌────────────────┐  ┌────────────────┐  ┌────────────────┐             │
-│  │  Map Dashboard │  │  AI Copilot    │  │  Data Tables   │             │
-│  │   (Folium)     │  │  (Chat UI)     │  │   (Pandas)     │             │
-│  │                │  │                │  │                │             │
-│  │ • 500+ markers │  │ • NL queries   │  │ • Filtering    │             │
-│  │ • Real-time    │  │ • RAG search   │  │ • Sorting      │             │
-│  │ • Risk zones   │  │ • Smart reply  │  │ • CSV export   │             │
-│  └────────────────┘  └────────────────┘  └────────────────┘             │
+│                         (Streamlit Web Application - 5 Tabs)              │
+│  ┌───────────────┐  ┌───────────────┐  ┌───────────────┐                 │
+│  │ Shipping      │  │ World         │  │ AI Copilot    │                 │
+│  │ Dashboard     │  │ Dashboard     │  │ (Chat UI)     │                 │
+│  │ Tab 1         │  │ Tab 2 (NEW)   │  │ Tab 3         │                 │
+│  │ (Folium)      │  │ (Folium)      │  │               │                 │
+│  │ • 500+ ships  │  │ • 1,482+      │  │ • NL queries  │                 │
+│  │ • Risk zones  │  │   weather     │  │ • RAG search  │                 │
+│  │ • Routes      │  │ • Risk zones  │  │ • Smart reply │                 │
+│  │ • Reroute     │  │ • UPDATE btns │  │               │                 │
+│  └───────────────┘  └───────────────┘  └───────────────┘                 │
+│  ┌───────────────┐  ┌───────────────┐                                    │
+│  │ Analytics     │  │ Simulations   │                                    │
+│  │ Tab 4         │  │ Tab 5         │                                    │
+│  │ (Plotly)      │  │ (Digital Twin)│                                    │
+│  │ • KPIs        │  │ • Time ctrl   │                                    │
+│  │ • Charts      │  │ • Chaos       │                                    │
+│  │ • Export      │  │ • Scenarios   │                                    │
+│  └───────────────┘  └───────────────┘                                    │
 └──────────────────────────────────────────────────────────────────────────┘
                                     │
                                     ▼
 ┌──────────────────────────────────────────────────────────────────────────┐
 │                        APPLICATION LOGIC LAYER                            │
-│                              (app.py - 1492 lines)                        │
+│                              (app.py - 3297 lines)                        │
 │  ┌────────────────────────────────────────────────────────────────────┐  │
 │  │  Core Business Logic                                               │  │
 │  │  • Session State Management (st.session_state)                     │  │
@@ -280,6 +290,8 @@
 │  │  • Reroute Recommendation Engine                                   │  │
 │  │  • ETA Calculation & Time Simulation                               │  │
 │  │  • Approval Workflow Management                                    │  │
+│  │  • Update Weather Function (OpenWeatherMap + synthetic fallback)  │  │
+│  │  • Update Risk Function (synthetic scenario generation)            │  │
 │  └────────────────────────────────────────────────────────────────────┘  │
 └──────────────────────────────────────────────────────────────────────────┘
                                     │
@@ -289,7 +301,7 @@
 │                              (src/)                                       │
 │  ┌──────────────┐   ┌──────────────┐   ┌──────────────┐                 │
 │  │  RAG Engine  │   │   Utils      │   │   Agents     │                 │
-│  │  (ChromaDB)  │   │ (Generators) │   │  (Future)    │                 │
+│  │  (ChromaDB)  │   │ (Generators) │   │  (LangGraph) │                 │
 │  │              │   │              │   │              │                 │
 │  │ • Embedding  │   │ • Data Gen   │   │ • Multi-     │                 │
 │  │ • Search     │   │ • Doc Gen    │   │   agent      │                 │
@@ -388,7 +400,7 @@
                             <td><strong>Web Framework</strong></td>
                             <td>Streamlit</td>
                             <td>1.40.0</td>
-                            <td>Interactive web application with 4 tabs</td>
+                            <td>Interactive web application with 5 tabs</td>
                         </tr>
                         <tr>
                             <td><strong>Multi-Agent Framework</strong></td>
@@ -1174,8 +1186,8 @@ Run: docker run -p 8502:8502 -v ./data:/app/data logistics-intelligence</div>
         </div>
         
         <div class="footer">
-            <p><strong>Unified Logistics Intelligence Platform</strong> | Technical Documentation v1.0</p>
-            <p>Built with open-source technologies | December 2025</p>
+            <p><strong>Unified Logistics Intelligence Platform</strong> | Technical Documentation v1.1</p>
+            <p>Built with open-source technologies | January 13, 2026</p>
             <p>For questions or contributions, contact the development team</p>
         </div>
     </div>
