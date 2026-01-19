@@ -26,6 +26,7 @@ from datetime import datetime, timedelta
 from src.agents.graph import run_agent
 import plotly.express as px
 import plotly.graph_objects as go
+import json
 
 
 # ===================================================================
@@ -33,12 +34,97 @@ import plotly.graph_objects as go
 # ===================================================================
 
 st.set_page_config(
-    page_title="Logistics Control Tower - AI Enhanced with Time Simulation",
+    page_title="Logistics Control Tower",
     page_icon="🌍",
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
+
+# ===================================================================
+# TIMESTAMP PERSISTENCE FUNCTIONS
+# ===================================================================
+
+def get_timestamps_file_path():
+    """Get the path to the timestamps storage file."""
+    return os.path.join('data', 'synthetic', 'timestamps.json')
+
+def load_persisted_timestamps():
+    """Load timestamps from persistent storage (JSON file)."""
+    timestamps_file = get_timestamps_file_path()
+    
+    default_timestamps = {
+        'shipping_refresh': None,
+        'weather_update': None,
+        'risk_update': None
+    }
+    
+    try:
+        if os.path.exists(timestamps_file):
+            with open(timestamps_file, 'r', encoding='utf-8') as f:
+                data = json.load(f)
+                # Convert string timestamps back to datetime objects
+                for key in data:
+                    if data[key]:
+                        data[key] = datetime.fromisoformat(data[key])
+                return data
+    except Exception as e:
+        st.warning(f"⚠️ Could not load persisted timestamps: {e}")
+    
+    return default_timestamps
+
+def save_persisted_timestamps(timestamps_dict):
+    """Save timestamps to persistent storage (JSON file)."""
+    timestamps_file = get_timestamps_file_path()
+    
+    try:
+        # Ensure directory exists
+        os.makedirs(os.path.dirname(timestamps_file), exist_ok=True)
+        
+        # Convert datetime objects to ISO format strings
+        serializable_dict = {}
+        for key, value in timestamps_dict.items():
+            if value and isinstance(value, datetime):
+                serializable_dict[key] = value.isoformat()
+            else:
+                serializable_dict[key] = None
+        
+        with open(timestamps_file, 'w', encoding='utf-8') as f:
+            json.dump(serializable_dict, f, indent=2)
+            
+        return True
+    except Exception as e:
+        st.error(f"❌ Could not save timestamps: {e}")
+        return False
+
+def update_timestamp(event_type):
+    """Update a specific timestamp in persistent storage and session state."""
+    timestamp = datetime.now()
+    
+    # Update session state
+    if event_type == 'shipping_refresh':
+        st.session_state.last_data_refresh = timestamp
+    elif event_type == 'weather_update':
+        st.session_state.last_world_weather_update = timestamp
+    elif event_type == 'risk_update':
+        st.session_state.last_world_risk_update = timestamp
+    
+    # Update and save to persistent storage
+    persisted_timestamps = {
+        'shipping_refresh': st.session_state.get('persisted_shipping_refresh'),
+        'weather_update': st.session_state.get('persisted_weather_update'),
+        'risk_update': st.session_state.get('persisted_risk_update')
+    }
+    
+    persisted_timestamps[event_type] = timestamp
+    
+    # Save to file
+    save_persisted_timestamps(persisted_timestamps)
+    
+    # Update session state with persisted values
+    st.session_state.persisted_shipping_refresh = persisted_timestamps['shipping_refresh']
+    st.session_state.persisted_weather_update = persisted_timestamps['weather_update']
+    st.session_state.persisted_risk_update = persisted_timestamps['risk_update']
 
 # ===================================================================
 # SESSION STATE INITIALIZATION
@@ -69,6 +155,30 @@ def initialize_session_state():
     # NEW: Track simulation events
     if 'simulation_log' not in st.session_state:
         st.session_state.simulation_log = []
+    
+    # NEW: Track last data refresh timestamp
+    if 'last_data_refresh' not in st.session_state:
+        st.session_state.last_data_refresh = None
+    
+    # NEW: Track last World Dashboard update timestamps (separate for Weather and Risk)
+    if 'last_world_weather_update' not in st.session_state:
+        st.session_state.last_world_weather_update = None
+    
+    if 'last_world_risk_update' not in st.session_state:
+        st.session_state.last_world_risk_update = None
+    
+    # Load persisted timestamps from storage
+    if 'persisted_timestamps_loaded' not in st.session_state:
+        persisted = load_persisted_timestamps()
+        st.session_state.persisted_shipping_refresh = persisted.get('shipping_refresh')
+        st.session_state.persisted_weather_update = persisted.get('weather_update')
+        st.session_state.persisted_risk_update = persisted.get('risk_update')
+        st.session_state.persisted_timestamps_loaded = True
+        
+        # Initialize session timestamps from persisted values
+        st.session_state.last_data_refresh = persisted.get('shipping_refresh')
+        st.session_state.last_world_weather_update = persisted.get('weather_update')
+        st.session_state.last_world_risk_update = persisted.get('risk_update')
     
     # Chat interface messages
     if 'messages' not in st.session_state:
@@ -117,13 +227,16 @@ def load_shipments():
     # Merge with risks to get risk type information
     if os.path.exists(risks_path):
         risks_df = pd.read_csv(risks_path)
-        # Select only RiskID and Type columns for merging
-        risks_lookup = risks_df[['RiskID', 'Type', 'Severity']].copy()
-        risks_lookup.columns = ['Risk_Zone', 'Risk_Type', 'Risk_Severity']
+        # Select RiskID, Type, Severity, and Risk_Factor columns for merging
+        risks_lookup = risks_df[['RiskID', 'Type', 'Severity', 'Risk_Factor']].copy()
+        risks_lookup.columns = ['Risk_Zone', 'Risk_Type', 'Risk_Severity', 'Risk_Factor']
         df = df.merge(risks_lookup, on='Risk_Zone', how='left')
         # Fill NaN values for shipments without risk zones
         df['Risk_Type'] = df['Risk_Type'].fillna('No Risk')
         df['Risk_Severity'] = df['Risk_Severity'].fillna('-')
+        # Update Risk_Factor_Log with Risk_Factor where Risk_Zone is not empty
+        df.loc[df['Risk_Zone'].notna(), 'Risk_Factor_Log'] = df.loc[df['Risk_Zone'].notna(), 'Risk_Factor']
+        df = df.drop('Risk_Factor', axis=1)  # Drop temporary Risk_Factor column
     else:
         df['Risk_Type'] = 'No Risk'
         df['Risk_Severity'] = '-'
@@ -360,7 +473,16 @@ def refresh_all_data():
         shipment_customers = orders_df.groupby('ShipmentID')['CustomerName'].first().reset_index()
         shipments_df = shipments_df.merge(shipment_customers, on='ShipmentID', how='left')
     
+    # Load risks and sync Risk_Factor_Log with Risk_Factor
     risks_df = load_risks()
+    if not risks_df.empty and 'Risk_Zone' in shipments_df.columns:
+        # Create lookup of Risk_Factor by RiskID
+        risk_factor_lookup = risks_df[['RiskID', 'Risk_Factor']].copy()
+        risk_factor_lookup.columns = ['Risk_Zone', 'Risk_Factor']
+        # Update Risk_Factor_Log where Risk_Zone exists
+        shipments_df = shipments_df.merge(risk_factor_lookup, on='Risk_Zone', how='left')
+        shipments_df.loc[shipments_df['Risk_Factor'].notna(), 'Risk_Factor_Log'] = shipments_df.loc[shipments_df['Risk_Factor'].notna(), 'Risk_Factor']
+        shipments_df = shipments_df.drop('Risk_Factor', axis=1)
     
     return shipments_df, orders_df, risks_df, refresh_summary
 
@@ -974,7 +1096,7 @@ def main():
     initialize_session_state()
     
     # Header
-    st.title("🌍 Logistics Control Tower - AI Enhanced with Time Simulation")
+    st.title("🌍 Logistics Control Tower")
     st.markdown("**Smart Route Monitoring, AI-Powered Risk Mitigation & Time-Based Simulation Engine**")
     st.divider()
     
@@ -1957,6 +2079,9 @@ def render_map_dashboard(shipments_df, risks_df):
                 # Update session state
                 st.session_state.shipments_data = new_shipments_df
                 
+                # Update and persist timestamp
+                update_timestamp('shipping_refresh')
+                
                 # Clear cache to reload fresh data
                 st.cache_data.clear()
                 
@@ -1972,6 +2097,13 @@ def render_map_dashboard(shipments_df, risks_df):
                 
                 # Rerun to show updated data
                 st.rerun()
+        
+        # Display last refresh timestamp (from persistent storage)
+        if st.session_state.persisted_shipping_refresh:
+            last_refresh = st.session_state.persisted_shipping_refresh.strftime('%Y-%m-%d %H:%M:%S')
+            st.markdown(f"<small>📅 Last refreshed: **{last_refresh}**</small>", unsafe_allow_html=True)
+        else:
+            st.markdown("<small>📅 No refresh yet</small>", unsafe_allow_html=True)
 
 
 def extract_shipment_id(query: str) -> str:
@@ -2440,6 +2572,8 @@ def render_world_dashboard(risks_df):
                 success, message = update_weather_data()
                 if success:
                     st.success(message)
+                    # Update and persist timestamp for weather
+                    update_timestamp('weather_update')
                     # Clear cache to reload data
                     load_weather.clear()
                     st.rerun()
@@ -2452,10 +2586,30 @@ def render_world_dashboard(risks_df):
                 success, message = update_risk_data()
                 if success:
                     st.success(message)
+                    # Update and persist timestamp for risks
+                    update_timestamp('risk_update')
                     # Clear cache to force reload
                     st.rerun()
                 else:
                     st.error(message)
+    
+    # Display last update timestamps (from persistent storage)
+    st.markdown("**Last Updates:**", unsafe_allow_html=False)
+    col_weather, col_risk = st.columns(2)
+    
+    with col_weather:
+        if st.session_state.persisted_weather_update:
+            last_weather = st.session_state.persisted_weather_update.strftime('%Y-%m-%d %H:%M:%S')
+            st.markdown(f"<small>🌦️ Weather: **{last_weather}**</small>", unsafe_allow_html=True)
+        else:
+            st.markdown("<small>🌦️ Weather: Not updated yet</small>", unsafe_allow_html=True)
+    
+    with col_risk:
+        if st.session_state.persisted_risk_update:
+            last_risk = st.session_state.persisted_risk_update.strftime('%Y-%m-%d %H:%M:%S')
+            st.markdown(f"<small>⚠️ Risks: **{last_risk}**</small>", unsafe_allow_html=True)
+        else:
+            st.markdown("<small>⚠️ Risks: Not updated yet</small>", unsafe_allow_html=True)
     
     st.caption("💡 **Update Weather:** Fetches latest weather data from OpenWeatherMap API. **Update Risks:** Regenerates synthetic risk scenarios.")
 

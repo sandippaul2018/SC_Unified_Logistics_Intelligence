@@ -1,7 +1,11 @@
 RiskID,Type,Description,Severity,Lat,Long,Radius_km,Risk_Factor
-RISK-001,Port Strike,Dockworkers strike at Mediterranean ports - indefinite duration,HIGH,38.46392018172931,11.918488873313692,109,Port Strike
-RISK-002,Earthquake,Major earthquake strikes Middle East - 7.1 on Richter scale,CRITICAL,24.515696009557505,53.803823610388775,327,Earthquake Impact
-RISK-003,Tsunami,Major tsunami threat to Pacific Ring of Fire coastline,CRITICAL,34.699034241633846,139.06380860489756,817,Tsunami Warning
-RISK-004,Tsunami,Tsunami warning in effect for South America coastal regions,CRITICAL,-23.564331840060433,-45.34158457538031,594,Tsunami Warning
-RISK-005,Earthquake,Seismic activity detected in Southeast Asia - 6.1 magnitude,CRITICAL,2.5394976716835,105.42139723521318,433,Earthquake Impact
-RISK-006,Tsunami,Major tsunami threat to Gulf of Bengal coastline,CRITICAL,21.725454146642786,89.51535121745509,741,Tsunami Warning
+RISK-001,Pandemic Restriction,Quarantine measures affecting cargo operations in Mediterranean,MEDIUM,34.89964687274369,8.480204664603876,238,Health Restrictions
+RISK-002,Cyclone,Category 5 cyclone approaching US West Coast,CRITICAL,35.51881599063711,-118.24876707727063,615,Cyclone
+RISK-003,Civil Unrest,Mass demonstrations blocking logistics corridors in Middle East,MEDIUM,26.491772539717346,53.58775602444868,347,Civil Unrest
+RISK-004,Tsunami,Major tsunami threat to Gulf of Bengal coastline,CRITICAL,21.147101923334414,87.5109200375925,899,Tsunami Warning
+RISK-005,Cyclone,Category 4 cyclone approaching South China Sea,HIGH,11.972537696866702,111.8171207393865,661,Cyclone
+RISK-006,Earthquake,Magnitude 8.5 earthquake in Pacific Ring of Fire - aftershocks expected,HIGH,36.75579301957197,140.40460414063847,365,Earthquake Impact
+RISK-007,Port Strike,Labor unrest causing port delays in South America,HIGH,-23.755913678322308,-46.819827394561706,112,Port Strike
+RISK-008,Port Strike,Dockworkers strike at European ports ports - indefinite duration,HIGH,51.739614707887014,11.746910344942588,89,Port Strike
+RISK-009,Civil Unrest,Political protests and civil unrest in Caribbean,MEDIUM,16.562512347696643,-77.25480073486516,324,Civil Unrest
+RISK-010,Port Strike,Dockworkers strike at North Atlantic ports - indefinite duration,MEDIUM,41.72232751645548,-30.501046490398036,62,Port Strike
