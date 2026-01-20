@@ -298,7 +298,15 @@
                     </div>
                     
                     <div class="feature-card">
-                        <h4>🌱 Green Logistics & Sustainability</h4>
+                        <h4>� World Dashboard - Global Monitoring</h4>
+                        <p>Global visualization of weather conditions (1,482+ weather stations worldwide) and active risk zones across major shipping hubs. Real-time data refresh capabilities with OpenWeatherMap API integration and synthetic weather generation fallback.</p>
+                        <p><strong>Features:</strong> Interactive Folium world map, weather & risk markers, statistics charts, data tables, update buttons for live refresh.</p>
+                        <p><strong>Update Buttons:</strong> 🌦️ Update Weather (OpenWeatherMap or synthetic) and ⚠️ Update Risks (generates new scenarios).</p>
+                        <p><strong>Technology:</strong> Folium mapping, OpenWeatherMap API, synthetic data generation, real-time CSV updates.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h4>�🌱 Green Logistics & Sustainability</h4>
                         <p>CO2 emissions tracking by transport mode (Air/Sea/Road), weight-based carbon calculations, sustainability dashboard with mode comparison, and green reroute recommendations.</p>
                         <p><strong>Technology:</strong> Emission factor calculations (Air: 0.50, Road: 0.06, Sea: 0.01 kg per ton-km).</p>
                     </div>
@@ -310,9 +318,10 @@
                     </div>
                     
                     <div class="feature-card">
-                        <h4>💰 Quote Generation & Sales Agent</h4>
-                        <p>Automated shipping quote generation from rates.csv with origin/destination/mode intelligence, multi-carrier comparison, and AI-powered sales responses.</p>
-                        <p><strong>Technology:</strong> CSV-based pricing engine with natural language query understanding.</p>
+                        <h4>💰 Dynamic Quote Generation with AI Pricing</h4>
+                        <p>Intelligent shipping quote generation with dynamic pricing, automatic surcharges (capacity 10%, urgency 15%, congestion 20%), and revenue optimization. Supports multiple weight units (kg, tons, tonnes with decimals). Implicit preference detection: "fastest quote" → Air mode, "cheapest quote" → Sea mode.</p>
+                        <p><strong>Features:</strong> Multi-carrier comparison, preference-based mode selection, revenue uplift tracking (5-15%), incomplete query handling with conversation history.</p>
+                        <p><strong>Technology:</strong> PricingEngine class with lane utilization metrics and dynamic surcharge calculations.</p>
                     </div>
                 </div>
             </div>
@@ -351,7 +360,7 @@
                 <ul style="margin-left: 40px;">
                     <li><code>lookup_shipment_status(shipment_id)</code>: Queries CSV data for real-time shipment tracking</li>
                     <li><code>consult_policy_documents(question)</code>: Performs semantic search using RAG engine</li>
-                    <li><code>calculate_quote(origin, destination, weight_kg)</code>: Generates shipping quotes from rates database</li>
+                    <li><code>calculate_quote(origin, destination, weight_kg, mode)</code>: Generates shipping quotes with dynamic pricing, surcharges, and implicit preference detection</li>
                 </ul>
                 <div class="component-box">
                     <h4>Multi-Agent Orchestration System</h4>
@@ -366,7 +375,15 @@
                         <li><code>sales_node()</code> - Quote generation agent (lines 220-280)</li>
                         <li><code>general_chat_node()</code> - Fallback help agent (lines 285-310)</li>
                     </ul>
-                    <p><strong>Tools Location:</strong> <span class="highlight">src/agents/tools.py</span> (325 lines)</p>
+                    <p><strong>Tools Location:</strong> <span class="highlight">src/agents/tools.py</span> (591 lines)</p>
+                    <p><strong>Key Tool Enhancements:</strong></p>
+                    <ul>
+                        <li>Weight unit conversion (kg, tons, tonnes with decimals and 1:1000 ratio)</li>
+                        <li>Implicit preference detection (fastest→Air, cheapest→Sea)</li>
+                        <li>Conversation history search for incomplete query context</li>
+                        <li>Dynamic pricing with capacity/urgency/congestion surcharges</li>
+                        <li>Multi-carrier comparison with preference messaging</li>
+                    </ul>
                     <p><strong>Integration:</strong> <span class="highlight">app.py</span> render_ai_copilot() function (line 1689)</p>
                 </div>
                 

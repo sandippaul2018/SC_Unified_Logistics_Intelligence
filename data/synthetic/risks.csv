@@ -1,4 +1,11 @@
 RiskID,Type,Description,Severity,Lat,Long,Radius_km,Risk_Factor
-RISK-001,Hurricane,Hurricane Zeta - Category 4 storm in North Atlantic,CRITICAL,28.5,-65.0,600,Hurricane Warning
-RISK-002,Port Strike,Dockworkers strike at European ports - indefinite duration,HIGH,53.5511,9.9937,80,Port Strike
-RISK-003,Geopolitical,Maritime security threat in Red Sea shipping lane,HIGH,15.5,42.0,500,Customs Hold
+RISK-001,Pandemic Restriction,Quarantine measures affecting cargo operations in Mediterranean,MEDIUM,34.89964687274369,8.480204664603876,238,Health Restrictions
+RISK-002,Cyclone,Category 5 cyclone approaching US West Coast,CRITICAL,35.51881599063711,-118.24876707727063,615,Cyclone
+RISK-003,Civil Unrest,Mass demonstrations blocking logistics corridors in Middle East,MEDIUM,26.491772539717346,53.58775602444868,347,Civil Unrest
+RISK-004,Tsunami,Major tsunami threat to Gulf of Bengal coastline,CRITICAL,21.147101923334414,87.5109200375925,899,Tsunami Warning
+RISK-005,Cyclone,Category 4 cyclone approaching South China Sea,HIGH,11.972537696866702,111.8171207393865,661,Cyclone
+RISK-006,Earthquake,Magnitude 8.5 earthquake in Pacific Ring of Fire - aftershocks expected,HIGH,36.75579301957197,140.40460414063847,365,Earthquake Impact
+RISK-007,Port Strike,Labor unrest causing port delays in South America,HIGH,-23.755913678322308,-46.819827394561706,112,Port Strike
+RISK-008,Port Strike,Dockworkers strike at European ports ports - indefinite duration,HIGH,51.739614707887014,11.746910344942588,89,Port Strike
+RISK-009,Civil Unrest,Political protests and civil unrest in Caribbean,MEDIUM,16.562512347696643,-77.25480073486516,324,Civil Unrest
+RISK-010,Port Strike,Dockworkers strike at North Atlantic ports - indefinite duration,MEDIUM,41.72232751645548,-30.501046490398036,62,Port Strike

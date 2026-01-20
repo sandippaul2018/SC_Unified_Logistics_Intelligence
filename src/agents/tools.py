@@ -20,6 +20,9 @@ from typing import Optional
 from langchain_core.tools import tool
 import logging
 
+# Import the new PricingEngine
+from src.utils.pricing_engine import PricingEngine
+
 # Configure logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -300,30 +303,33 @@ Please run the document ingestion process first:
 @tool
 def calculate_quote(query: str) -> str:
     """
-    Generate a price quote for shipping based on route, mode, and weight.
+    Generate a dynamic price quote for shipping with intelligent surcharges.
+    
+    Uses the PricingEngine to apply:
+    - Capacity surcharge (10% if lane utilization > 80%)
+    - Urgency surcharge (15% for express/priority requests)
+    - Congestion surcharge (20% if delayed shipments exist on route)
     
     Use this tool when a customer needs a shipping quote or wants to know pricing.
-    The tool will calculate the quote with a 15% margin added to the base rate.
     
     Args:
         query: A natural language query containing origin, destination, mode, and weight.
                Example: "Quote Shanghai to LA Air 500kg"
-               Example: "How much to ship 1000kg from Mumbai to London by Sea?"
+               Example: "Express shipment: 1000kg from Mumbai to London by Sea"
     
     Returns:
-        A formatted quote string with price, carrier, and transit time.
+        A formatted quote string with dynamic pricing breakdown and surcharge details.
         
     Example:
-        >>> calculate_quote("Quote Shanghai to LA Air 500kg")
-        "Generated Quote: $2,866.25 USD
+        >>> calculate_quote("Express quote Shanghai to LA Air 500kg")
+        "Generated Dynamic Quote: $3,432.75 USD
+        
+        Base Price: $2,875.00
+        Urgency Surcharge (15%): $431.25
+        Final Price: $3,306.25
         
         Carrier: DHL Express
-        Transit Time: 3 days
-        Base Rate: $5.27/kg
-        Weight: 500 kg
-        
-        Route: Shanghai, China to Los Angeles, USA
-        Mode: Air"
+        Transit Time: 2 days"
     """
     try:
         import re
@@ -343,31 +349,53 @@ def calculate_quote(query: str) -> str:
         # Extract query components using regex and keyword matching
         query_lower = query.lower()
         
-        # Extract weight (look for patterns like "500kg", "1000 kg", "250 kilograms")
+        # Extract weight (look for patterns like "500kg", "1000 kg", "250 kilograms", "2.5 tons", "3 tonnes")
+        # First try kg pattern
         weight_match = re.search(r'(\d+(?:\.\d+)?)\s*(?:kg|kilograms?|kgs?)', query_lower)
+        
+        # If not found, try tons/tonnes pattern
         if not weight_match:
-            return """❌ **Invalid Query**
+            weight_match = re.search(r'(\d+(?:\.\d+)?)\s*(?:ton(?:ne)?s?)', query_lower)
+            if weight_match:
+                # Convert tons to kg (1 ton = 1000 kg)
+                weight = float(weight_match.group(1)) * 1000
+                logger.info(f"Extracted weight: {weight_match.group(1)} tons = {weight} kg (converted)")
+            else:
+                return """❌ **Invalid Query**
 
-I couldn't find the weight in your query. Please include the weight in kg.
+I couldn't find the weight in your query. Please include the weight in kg or tons.
 
 **Examples:**
 • "Quote Shanghai to LA Air 500kg"
 • "How much for 1000kg from Mumbai to London by Sea?"
-• "Price for 250kg Road shipment Bangkok to Singapore"
+• "Express price for 2.5 tons Road shipment Bangkok to Singapore"
+• "Air freight quote 3 tonnes from Shanghai to LA"
 
 Please try again with the weight specified."""
-        
-        weight = float(weight_match.group(1))
-        logger.info(f"Extracted weight: {weight} kg")
+        else:
+            weight = float(weight_match.group(1))
+            logger.info(f"Extracted weight: {weight} kg")
         
         # Extract transport mode
-        mode = None
-        if "air" in query_lower:
+        # First check for implicit preferences (fastest/cheapest)
+        mode_preference = None
+        if "fastest" in query_lower or "quickest" in query_lower or "urgent" in query_lower:
             mode = "Air"
-        elif "sea" in query_lower or "ocean" in query_lower:
+            mode_preference = "fastest"
+            logger.info(f"Detected preference: {mode_preference} -> Setting mode to {mode}")
+        elif "cheapest" in query_lower or "economical" in query_lower or "budget" in query_lower or "lowest" in query_lower:
             mode = "Sea"
-        elif "road" in query_lower or "truck" in query_lower:
-            mode = "Road"
+            mode_preference = "cheapest"
+            logger.info(f"Detected preference: {mode_preference} -> Setting mode to {mode}")
+        else:
+            # Standard mode extraction
+            mode = None
+            if "air" in query_lower:
+                mode = "Air"
+            elif "sea" in query_lower or "ocean" in query_lower:
+                mode = "Sea"
+            elif "road" in query_lower or "truck" in query_lower:
+                mode = "Road"
         
         if not mode:
             return """❌ **Missing Transport Mode**
@@ -395,7 +423,8 @@ Please try again with a transport mode."""
             "shanghai", "los angeles", "la", "mumbai", "london", 
             "new york", "rotterdam", "singapore", "hamburg",
             "bangkok", "kuala lumpur", "ho chi minh", "manila",
-            "jakarta"
+            "jakarta", "beijing", "delhi", "amsterdam", "paris",
+            "seattle", "dubai"
         ]
         
         for city in city_patterns:
@@ -419,6 +448,13 @@ No {mode} rates available in our system.
 Please try with a different transport mode."""
         
         # Try to match origin/destination from extracted cities
+        found_route = False
+        base_rate = None
+        carrier = None
+        transit = None
+        origin = None
+        destination = None
+        
         if len(cities) >= 2:
             # Try to find a route that contains these cities
             for _, route in matched_routes.iterrows():
@@ -431,70 +467,63 @@ Please try with a different transport mode."""
                     transit = route['Transit_Time_Days']
                     origin = route['Origin']
                     destination = route['Destination']
-                    
-                    # Calculate quote with 15% margin
-                    price = weight * base_rate * 1.15
-                    
-                    logger.info(f"Generated quote: ${price:.2f} for {weight}kg {mode} from {origin} to {destination}")
-                    
-                    return f"""✅ **Generated Quote**
+                    found_route = True
+                    break
+        
+        # If no specific route matched, use the best rate for that mode
+        if not found_route:
+            best_rate = matched_routes.nsmallest(1, 'Base_Rate_Per_Kg').iloc[0]
+            base_rate = best_rate['Base_Rate_Per_Kg']
+            carrier = best_rate['Carrier']
+            transit = best_rate['Transit_Time_Days']
+            origin = best_rate['Origin']
+            destination = best_rate['Destination']
+        
+        # Initialize the PricingEngine
+        pricing_engine = PricingEngine()
+        
+        # Calculate dynamic price
+        pricing = pricing_engine.calculate_dynamic_price(
+            base_rate=base_rate,
+            weight=weight,
+            origin=origin,
+            destination=destination,
+            mode=mode,
+            query=query,
+            carrier=carrier,
+            transit_days=transit
+        )
+        
+        # Format the response with pricing table
+        pricing_table = pricing_engine.format_pricing_table(pricing)
+        
+        # Build preference message if applicable
+        preference_message = ""
+        if mode_preference == "fastest":
+            preference_message = f"\n**Based on your request for the fastest delivery, I have quoted this via {mode} mode.**\n\n"
+        elif mode_preference == "cheapest":
+            preference_message = f"\n**Based on your request for the most economical option, I have quoted this via {mode} mode.**\n\n"
+        
+        response = f"""✅ **Dynamic Price Quote**
 
-💰 **Total Price: ${price:,.2f} USD**
+💰 **FINAL PRICE: ${pricing['final_price']:,.2f} USD**
 
-📋 **Quote Details:**
-• **Carrier:** {carrier}
-• **Transit Time:** {transit} days
-• **Base Rate:** ${base_rate:.2f}/kg
-• **Weight:** {weight:,.0f} kg
-• **Margin:** 15% included
+**Price Breakdown:**
 
-🌍 **Route Information:**
-• **Origin:** {origin}
-• **Destination:** {destination}
-• **Transport Mode:** {mode}
-
+{pricing_table}
+{preference_message}
 ---
-*Quote valid for 7 days. Final price subject to fuel surcharges and additional services.*"""
+*Quote valid for 7 days. Final price subject to additional services and regulatory fees.*"""
         
-        # If no specific route matched, return the best rate for that mode
-        best_rate = matched_routes.nsmallest(1, 'Base_Rate_Per_Kg').iloc[0]
-        base_rate = best_rate['Base_Rate_Per_Kg']
-        carrier = best_rate['Carrier']
-        transit = best_rate['Transit_Time_Days']
-        origin = best_rate['Origin']
-        destination = best_rate['Destination']
+        logger.info(f"Generated dynamic quote: ${pricing['final_price']:.2f} for {weight}kg {mode} from {origin} to {destination}")
         
-        # Calculate quote with 15% margin
-        price = weight * base_rate * 1.15
-        
-        logger.info(f"Generated quote (best rate): ${price:.2f} for {weight}kg {mode}")
-        
-        return f"""✅ **Sample Quote Generated**
-
-💰 **Estimated Price: ${price:,.2f} USD**
-
-📋 **Quote Details:**
-• **Carrier:** {carrier}
-• **Transit Time:** {transit} days
-• **Base Rate:** ${base_rate:.2f}/kg
-• **Weight:** {weight:,.0f} kg
-• **Margin:** 15% included
-
-🌍 **Sample Route ({mode}):**
-• **Origin:** {origin}
-• **Destination:** {destination}
-• **Transport Mode:** {mode}
-
-⚠️ *Note: I couldn't identify your exact route from the query. This is a sample quote for a {mode} shipment. For accurate pricing, please specify both origin and destination cities.*
-
-**Example:** "Quote from Mumbai to London by {mode} {int(weight)}kg"
-
----
-*Quote valid for 7 days. Final price subject to fuel surcharges and additional services.*"""
+        return response
         
     except Exception as e:
         error_msg = f"Error calculating quote: {str(e)}"
         logger.error(error_msg)
+        import traceback
+        traceback.print_exc()
         return f"""❌ **Quote Calculation Error**
 
 I encountered an error while calculating your quote: {str(e)}

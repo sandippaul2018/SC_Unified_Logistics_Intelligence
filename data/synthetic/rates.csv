@@ -1,63 +1,66 @@
 Origin,Destination,Mode,Carrier,Base_Rate_Per_Kg,Transit_Time_Days
-"Shanghai, China","Los Angeles, USA",Sea,DHL Express,0.42,25
-"Shanghai, China","Los Angeles, USA",Sea,Evergreen,0.34,26
-"Shanghai, China","Los Angeles, USA",Sea,Global Freight,0.69,32
-"Shanghai, China","Los Angeles, USA",Air,DHL Express,5.27,3
-"Shanghai, China","Los Angeles, USA",Air,Global Freight,4.57,3
-"Shanghai, China","Los Angeles, USA",Air,Maersk Line,4.96,2
-"Mumbai, India","London, UK",Sea,Evergreen,0.6,28
-"Mumbai, India","London, UK",Sea,DHL Express,0.68,28
-"Mumbai, India","London, UK",Air,Global Freight,4.01,4
-"Mumbai, India","London, UK",Air,DHL Express,3.93,4
-"Mumbai, India","London, UK",Air,Titanium Logistics,4.99,3
-"New York, USA","Rotterdam, Netherlands",Sea,Titanium Logistics,0.55,29
-"New York, USA","Rotterdam, Netherlands",Sea,Evergreen,0.38,25
-"New York, USA","Rotterdam, Netherlands",Air,DHL Express,5.12,4
-"New York, USA","Rotterdam, Netherlands",Air,Global Freight,4.95,2
-"New York, USA","Rotterdam, Netherlands",Air,Maersk Line,5.2,4
-Singapore,"Hamburg, Germany",Sea,Evergreen,0.55,28
-Singapore,"Hamburg, Germany",Sea,Global Freight,0.62,30
-Singapore,"Hamburg, Germany",Sea,Titanium Logistics,0.46,25
-Singapore,"Hamburg, Germany",Air,Titanium Logistics,5.0,3
-Singapore,"Hamburg, Germany",Air,Evergreen,4.77,4
-"Dubai, UAE","Rotterdam, Netherlands",Sea,Titanium Logistics,0.42,34
-"Dubai, UAE","Rotterdam, Netherlands",Sea,DHL Express,0.31,28
-"Dubai, UAE","Rotterdam, Netherlands",Air,DHL Express,5.41,3
-"Dubai, UAE","Rotterdam, Netherlands",Air,Global Freight,5.11,2
-"London, UK","Paris, France",Sea,DHL Express,0.55,10
-"London, UK","Paris, France",Sea,Evergreen,0.48,6
-"London, UK","Paris, France",Sea,Titanium Logistics,0.5,8
-"London, UK","Paris, France",Air,Maersk Line,3.98,1
-"London, UK","Paris, France",Air,Evergreen,4.28,2
-"London, UK","Paris, France",Air,Titanium Logistics,4.6,2
-"London, UK","Paris, France",Road,Maersk Line,1.31,3
-"London, UK","Paris, France",Road,Titanium Logistics,1.4,3
-"London, UK","Paris, France",Road,DHL Express,1.2,3
-"Hamburg, Germany","Amsterdam, Netherlands",Sea,Evergreen,0.66,10
-"Hamburg, Germany","Amsterdam, Netherlands",Sea,Titanium Logistics,0.34,8
-"Hamburg, Germany","Amsterdam, Netherlands",Sea,Maersk Line,0.63,10
-"Hamburg, Germany","Amsterdam, Netherlands",Air,Titanium Logistics,5.21,2
-"Hamburg, Germany","Amsterdam, Netherlands",Air,Global Freight,3.91,1
-"Hamburg, Germany","Amsterdam, Netherlands",Road,Global Freight,1.28,4
-"Hamburg, Germany","Amsterdam, Netherlands",Road,Titanium Logistics,1.1,3
-"Los Angeles, USA","Seattle, USA",Sea,Global Freight,0.36,10
-"Los Angeles, USA","Seattle, USA",Sea,Evergreen,0.38,9
-"Los Angeles, USA","Seattle, USA",Air,Maersk Line,5.22,2
-"Los Angeles, USA","Seattle, USA",Air,Global Freight,4.98,1
-"Los Angeles, USA","Seattle, USA",Air,Evergreen,5.41,2
-"Los Angeles, USA","Seattle, USA",Road,Titanium Logistics,1.17,3
-"Los Angeles, USA","Seattle, USA",Road,DHL Express,1.31,2
-"Los Angeles, USA","Seattle, USA",Road,Evergreen,1.35,4
-"Shanghai, China","Beijing, China",Sea,DHL Express,0.37,6
-"Shanghai, China","Beijing, China",Sea,Global Freight,0.45,10
-"Shanghai, China","Beijing, China",Air,DHL Express,5.35,1
-"Shanghai, China","Beijing, China",Air,Evergreen,4.94,2
-"Shanghai, China","Beijing, China",Road,Global Freight,0.82,5
-"Shanghai, China","Beijing, China",Road,Titanium Logistics,1.14,5
-"Shanghai, China","Beijing, China",Road,Maersk Line,1.0,5
-"Mumbai, India","Delhi, India",Sea,Evergreen,0.4,8
-"Mumbai, India","Delhi, India",Sea,DHL Express,0.33,8
-"Mumbai, India","Delhi, India",Air,Evergreen,3.77,2
-"Mumbai, India","Delhi, India",Air,Maersk Line,5.37,2
-"Mumbai, India","Delhi, India",Road,Maersk Line,1.39,2
-"Mumbai, India","Delhi, India",Road,Evergreen,1.13,5
+"Shanghai, China","Los Angeles, USA",Sea,Evergreen,0.46,31
+"Shanghai, China","Los Angeles, USA",Sea,Maersk Line,0.68,29
+"Shanghai, China","Los Angeles, USA",Sea,DHL Express,0.42,29
+"Shanghai, China","Los Angeles, USA",Air,Titanium Logistics,4.46,2
+"Shanghai, China","Los Angeles, USA",Air,Global Freight,3.62,4
+"Mumbai, India","London, UK",Sea,Maersk Line,0.4,33
+"Mumbai, India","London, UK",Sea,DHL Express,0.44,35
+"Mumbai, India","London, UK",Sea,Titanium Logistics,0.31,30
+"Mumbai, India","London, UK",Air,Maersk Line,4.82,4
+"Mumbai, India","London, UK",Air,Titanium Logistics,3.87,3
+"Mumbai, India","London, UK",Air,Evergreen,5.02,2
+"New York, USA","Rotterdam, Netherlands",Sea,Global Freight,0.62,26
+"New York, USA","Rotterdam, Netherlands",Sea,Evergreen,0.52,26
+"New York, USA","Rotterdam, Netherlands",Air,Evergreen,5.32,2
+"New York, USA","Rotterdam, Netherlands",Air,Maersk Line,4.67,4
+Singapore,"Hamburg, Germany",Sea,Global Freight,0.47,29
+Singapore,"Hamburg, Germany",Sea,DHL Express,0.55,33
+Singapore,"Hamburg, Germany",Sea,Maersk Line,0.53,29
+Singapore,"Hamburg, Germany",Air,DHL Express,3.71,3
+Singapore,"Hamburg, Germany",Air,Evergreen,4.57,4
+"Dubai, UAE","Rotterdam, Netherlands",Sea,Titanium Logistics,0.63,33
+"Dubai, UAE","Rotterdam, Netherlands",Sea,Maersk Line,0.56,25
+"Dubai, UAE","Rotterdam, Netherlands",Sea,Global Freight,0.47,32
+"Dubai, UAE","Rotterdam, Netherlands",Air,Global Freight,4.73,2
+"Dubai, UAE","Rotterdam, Netherlands",Air,Maersk Line,4.23,2
+"Dubai, UAE","Rotterdam, Netherlands",Air,Evergreen,4.64,3
+"London, UK","Paris, France",Sea,Evergreen,0.59,10
+"London, UK","Paris, France",Sea,Global Freight,0.66,6
+"London, UK","Paris, France",Air,Titanium Logistics,4.48,2
+"London, UK","Paris, France",Air,Maersk Line,5.21,1
+"London, UK","Paris, France",Air,Global Freight,4.28,2
+"London, UK","Paris, France",Road,Maersk Line,1.28,5
+"London, UK","Paris, France",Road,DHL Express,0.91,5
+"London, UK","Paris, France",Road,Titanium Logistics,1.29,5
+"Hamburg, Germany","Amsterdam, Netherlands",Sea,Evergreen,0.43,10
+"Hamburg, Germany","Amsterdam, Netherlands",Sea,Maersk Line,0.34,10
+"Hamburg, Germany","Amsterdam, Netherlands",Sea,Global Freight,0.44,7
+"Hamburg, Germany","Amsterdam, Netherlands",Air,Global Freight,4.36,1
+"Hamburg, Germany","Amsterdam, Netherlands",Air,Evergreen,3.96,1
+"Hamburg, Germany","Amsterdam, Netherlands",Air,DHL Express,4.53,1
+"Hamburg, Germany","Amsterdam, Netherlands",Road,DHL Express,1.37,4
+"Hamburg, Germany","Amsterdam, Netherlands",Road,Evergreen,0.94,4
+"Los Angeles, USA","Seattle, USA",Sea,DHL Express,0.55,8
+"Los Angeles, USA","Seattle, USA",Sea,Global Freight,0.53,9
+"Los Angeles, USA","Seattle, USA",Sea,Evergreen,0.45,9
+"Los Angeles, USA","Seattle, USA",Air,Maersk Line,3.85,1
+"Los Angeles, USA","Seattle, USA",Air,Titanium Logistics,5.32,1
+"Los Angeles, USA","Seattle, USA",Road,Maersk Line,1.44,3
+"Los Angeles, USA","Seattle, USA",Road,Evergreen,1.07,2
+"Los Angeles, USA","Seattle, USA",Road,Titanium Logistics,1.08,3
+"Shanghai, China","Beijing, China",Sea,Global Freight,0.31,5
+"Shanghai, China","Beijing, China",Sea,DHL Express,0.67,7
+"Shanghai, China","Beijing, China",Sea,Titanium Logistics,0.41,9
+"Shanghai, China","Beijing, China",Air,Evergreen,5.32,1
+"Shanghai, China","Beijing, China",Air,Maersk Line,4.98,2
+"Shanghai, China","Beijing, China",Air,Global Freight,3.64,2
+"Shanghai, China","Beijing, China",Road,Titanium Logistics,1.17,2
+"Shanghai, China","Beijing, China",Road,Maersk Line,1.35,4
+"Shanghai, China","Beijing, China",Road,Global Freight,0.93,4
+"Mumbai, India","Delhi, India",Sea,Global Freight,0.42,5
+"Mumbai, India","Delhi, India",Sea,Maersk Line,0.32,9
+"Mumbai, India","Delhi, India",Air,Titanium Logistics,4.23,1
+"Mumbai, India","Delhi, India",Air,Maersk Line,3.62,2
+"Mumbai, India","Delhi, India",Road,Global Freight,1.12,5
+"Mumbai, India","Delhi, India",Road,Evergreen,0.81,4
