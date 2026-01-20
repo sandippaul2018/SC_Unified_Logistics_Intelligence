@@ -53,8 +53,10 @@ class AgentState(TypedDict):
     
     Contains:
         messages: List of conversation messages (user and AI)
+        is_priority: Boolean flag indicating urgent/priority request (for revenue mode)
     """
     messages: Sequence[BaseMessage]
+    is_priority: bool
 
 
 # ============================================================================
@@ -91,12 +93,17 @@ def supervisor_node(state: AgentState) -> str:
     Supervisor node that routes queries to appropriate specialized agents.
     
     Uses keyword-based routing for fast, reliable local execution without LLM.
+    Performance: Sub-100ms routing decisions (keyword-based, no LLM calls).
     
     Routing Logic:
     - Contains "quote", "price", "cost" -> "sales"
     - Contains "SHP-" or "shipment" or "where" -> "tracker"
     - Contains "policy", "rules", "customs", "why" -> "knowledge_base"
     - Otherwise -> "general_chat"
+    
+    Urgency Detection:
+    - Detects urgency keywords: "fast", "urgent", "emergency", "asap", "rush", "priority"
+    - Sets is_priority=True in state for revenue mode activation
     
     Args:
         state: Current agent state with messages
@@ -110,15 +117,33 @@ def supervisor_node(state: AgentState) -> str:
     
     logger.info(f"[SUPERVISOR] Routing query: '{last_message[:100]}'")
     
-    # Routing keywords
+    # ========================================================================
+    # URGENCY DETECTION (Keyword-based, sub-100ms)
+    # ========================================================================
+    urgency_keywords = ["fast", "urgent", "emergency", "asap", "rush", "priority", "express"]
+    
+    is_priority = False
+    for keyword in urgency_keywords:
+        if keyword in last_message:
+            is_priority = True
+            logger.info(f"[SUPERVISOR] Urgency detected ('{keyword}') -> is_priority=True")
+            break
+    
+    # Update state with priority flag
+    state["is_priority"] = is_priority
+    
+    # ========================================================================
+    # ROUTING KEYWORDS
+    # ========================================================================
     tracker_keywords = ["shp-", "shipment", "where", "status", "track", "location"]
     knowledge_keywords = ["policy", "rules", "customs", "why", "procedure", "sop", "hurricane", "strike"]
-    sales_keywords = ["quote", "price", "cost", "how much", "pricing", "rate", "buy"]
+    sales_keywords = ["quote", "price", "cost", "how much", "pricing", "rate", "buy", "fastest", "cheapest", "quickest", "economical", "budget"]
     
     # Check for sales/quote queries (highest priority for commercial queries)
     for keyword in sales_keywords:
         if keyword in last_message:
-            logger.info(f"[SUPERVISOR] -> Routing to SALES (matched: '{keyword}')")
+            priority_label = " [PRIORITY MODE]" if is_priority else ""
+            logger.info(f"[SUPERVISOR] -> Routing to SALES (matched: '{keyword}'){priority_label}")
             return "sales"
     
     # Check for shipment tracking queries
@@ -155,6 +180,7 @@ def tracker_node(state: AgentState) -> AgentState:
         Updated state with tracker's response
     """
     messages = state["messages"]
+    is_priority = state.get("is_priority", False)
     last_message = messages[-1].content
     
     logger.info("[TRACKER] Processing shipment query...")
@@ -180,9 +206,10 @@ Example: "What is the status of SHP-TCG-001?"
             response = f"Error looking up shipment {shipment_id}: {str(e)}"
             logger.error(f"[TRACKER] Error: {str(e)}")
     
-    # Add AI response to messages
+    # Add AI response to messages, preserve is_priority
     return {
-        "messages": messages + [AIMessage(content=response)]
+        "messages": messages + [AIMessage(content=response)],
+        "is_priority": is_priority
     }
 
 
@@ -199,6 +226,7 @@ def knowledge_base_node(state: AgentState) -> AgentState:
         Updated state with knowledge base's response
     """
     messages = state["messages"]
+    is_priority = state.get("is_priority", False)
     last_message = messages[-1].content
     
     logger.info("[KNOWLEDGE_BASE] Processing policy query...")
@@ -212,9 +240,10 @@ def knowledge_base_node(state: AgentState) -> AgentState:
         response = f"I encountered an error accessing policy documents: {str(e)}"
         logger.error(f"[KNOWLEDGE_BASE] Error: {str(e)}")
     
-    # Add AI response to messages
+    # Add AI response to messages, preserve is_priority
     return {
-        "messages": messages + [AIMessage(content=response)]
+        "messages": messages + [AIMessage(content=response)],
+        "is_priority": is_priority
     }
 
 
@@ -231,6 +260,7 @@ def general_chat_node(state: AgentState) -> AgentState:
         Updated state with general chat response
     """
     messages = state["messages"]
+    is_priority = state.get("is_priority", False)
     
     logger.info("[GENERAL_CHAT] Processing general query...")
     
@@ -264,9 +294,10 @@ What would you like to know?"""
     
     logger.info("[GENERAL_CHAT] Provided help menu")
     
-    # Add AI response to messages
+    # Add AI response to messages, preserve is_priority
     return {
-        "messages": messages + [AIMessage(content=response)]
+        "messages": messages + [AIMessage(content=response)],
+        "is_priority": is_priority
     }
 
 
@@ -277,29 +308,138 @@ def sales_agent_node(state: AgentState) -> AgentState:
     Processes customer requests for shipping quotes by extracting
     route details and calculating pricing with margin.
     
+    Enhanced Features:
+    - Handles incomplete queries (e.g., "to Dallas" without source)
+    - Checks conversation history for recent shipments
+    - Auto-extracts Source and Weight from previous shipments
+    - Falls back to user prompt if no history available
+    
+    Activates revenue mode when is_priority=True (urgency detected).
+    
     Args:
-        state: Current agent state
+        state: Current agent state with is_priority flag
         
     Returns:
         Updated state with quote response
     """
     messages = state["messages"]
+    is_priority = state.get("is_priority", False)
     user_query = messages[-1].content if messages else ""
+    
+    # Log priority mode activation
+    if is_priority:
+        logger.info("[SALES] *** PRIORITY/REVENUE MODE ACTIVATED ***")
     
     logger.info("[SALES] Processing quote request...")
     
+    # ========================================================================
+    # HANDLE INCOMPLETE QUERIES
+    # ========================================================================
+    
+    # Check if query is potentially incomplete (has destination but no origin/weight)
+    query_lower = user_query.lower()
+    has_mode = any(mode in query_lower for mode in ["air", "sea", "road", "ocean", "truck"])
+    has_weight = re.search(r'(\d+(?:\.\d+)?)\s*(?:kg|tons?|tonnes?|kilograms?)', query_lower)
+    has_origin = re.search(r'\bfrom\s+\w+', query_lower) or re.search(r'(shanghai|mumbai|london|los angeles|rotterdam|singapore|hamburg|bangkok|kuala lumpur|new york|dubai|chicago|dallas|seattle|amsterdam|paris|delhi|beijing|jakarta)', query_lower)
+    has_destination = re.search(r'\bto\s+\w+', query_lower) or re.search(r'(shanghai|mumbai|london|los angeles|rotterdam|singapore|hamburg|bangkok|kuala lumpur|new york|dubai|chicago|dallas|seattle|amsterdam|paris|delhi|beijing|jakarta)', query_lower)
+    
+    # Query is incomplete if it matches these patterns:
+    # 1. Only has "to <dest>" without source (e.g., "to Dallas Air")
+    # 2. Has mode but no weight (e.g., "Air route to LA")
+    # Both conditions must be true AND we need origin/weight
+    is_only_destination = re.search(r'^\s*(?:quote\s+)?to\s+\w+', query_lower) is not None
+    is_vague_query = has_mode and not has_weight and not has_origin and len(query_lower) < 30
+    
+    incomplete_indicators = [
+        is_only_destination,
+        is_vague_query,
+    ]
+    
+    enhanced_query = user_query
+    
+    if any(incomplete_indicators):
+        logger.info("[SALES] Incomplete query detected - checking conversation history...")
+        
+        # Search for recent shipment IDs in conversation history
+        last_shipment_id = None
+        last_shipment_source = None
+        last_shipment_weight = None
+        
+        for msg in reversed(messages[:-1]):  # Check all messages except current query
+            msg_content = msg.content.upper()
+            shipment_match = re.search(r'(SHP-[A-Z0-9-]+)', msg_content)
+            
+            if shipment_match:
+                last_shipment_id = shipment_match.group(1)
+                logger.info(f"[SALES] Found recent shipment in history: {last_shipment_id}")
+                
+                # Try to load shipment details from CSV
+                try:
+                    import pandas as pd
+                    csv_path = os.path.join("data", "synthetic", "shipments.csv")
+                    if os.path.exists(csv_path):
+                        df = pd.read_csv(csv_path)
+                        shipment = df[df['ShipmentID'].str.upper() == last_shipment_id.upper()]
+                        
+                        if not shipment.empty:
+                            ship = shipment.iloc[0]
+                            last_shipment_source = ship['Source']
+                            last_shipment_weight = ship['Weight_Kg']
+                            logger.info(f"[SALES] Extracted source='{last_shipment_source}', weight={last_shipment_weight}kg from {last_shipment_id}")
+                            break
+                except Exception as e:
+                    logger.warning(f"[SALES] Could not retrieve shipment details: {str(e)}")
+        
+        # If we found a previous shipment, enhance the query
+        if last_shipment_source and last_shipment_weight:
+            enhanced_query = f"{user_query} from {last_shipment_source} {last_shipment_weight}kg"
+            logger.info(f"[SALES] Enhanced incomplete query: '{enhanced_query}'")
+        elif any(incomplete_indicators):
+            # Query still incomplete and no history found
+            logger.warning("[SALES] Query incomplete and no shipment history found")
+            response = """❌ **Incomplete Quote Request**
+
+I couldn't find all the details needed for your quote. You're missing:
+
+"""
+            if not has_weight:
+                response += "• **Weight** (e.g., 500kg, 2.5 tons)\n"
+            if "from" not in query_lower:
+                response += "• **Origin/Source** city or location\n"
+            
+            response += """
+**Suggestions:**
+
+1. **Complete the quote details:**
+   Example: "Quote from Shanghai to Dallas Air 500kg"
+
+2. **Reference a recent shipment:**
+   If you mentioned a shipment ID earlier (e.g., SHP-0034), I can automatically use its source and weight!
+
+Please provide the missing information or reference a previous shipment."""
+            
+            return {
+                "messages": messages + [AIMessage(content=response)],
+                "is_priority": is_priority
+            }
+    
+    # ========================================================================
+    # GENERATE QUOTE
+    # ========================================================================
+    
     try:
-        # Invoke the calculate_quote tool
-        result = calculate_quote.invoke({"query": user_query})
+        # Invoke the calculate_quote tool with original or enhanced query
+        result = calculate_quote.invoke({"query": enhanced_query})
         response = f"**Sales Quote:**\n\n{result}"
         logger.info("[SALES] Successfully generated quote")
     except Exception as e:
         response = f"I encountered an error generating your quote: {str(e)}"
         logger.error(f"[SALES] Error: {str(e)}")
     
-    # Add AI response to messages
+    # Add AI response to messages, preserve is_priority
     return {
-        "messages": messages + [AIMessage(content=response)]
+        "messages": messages + [AIMessage(content=response)],
+        "is_priority": is_priority
     }
 
 
@@ -435,9 +575,10 @@ def run_agent(user_input: str) -> str:
     # Get the graph
     app = get_agent_graph()
     
-    # Create initial state
+    # Create initial state with is_priority flag (will be set by supervisor)
     initial_state = {
-        "messages": [HumanMessage(content=user_input)]
+        "messages": [HumanMessage(content=user_input)],
+        "is_priority": False  # Default; supervisor_node will update if urgency detected
     }
     
     # Run the graph

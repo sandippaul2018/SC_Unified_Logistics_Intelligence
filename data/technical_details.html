@@ -246,7 +246,8 @@
     <div class="container">
         <div class="header">
             <h1>⚙️ Technical Architecture & Design</h1>
-            <p>Comprehensive System Documentation | Version 1.1 | January 13, 2026 | 5 Tabs | World Dashboard</p>
+            <p>Comprehensive System Documentation | Version 1.4 | January 20, 2026 | Multi-Agent System with Dynamic Pricing</p>
+            <p style="font-size: 0.95em; margin-top: 10px;">Latest: Dynamic pricing engine • Implicit preferences • Weight unit conversion • Intelligent surcharges • Conversation history context</p>
         </div>
         
         <div class="content">
@@ -563,6 +564,42 @@ generate_sops()
   → Creates 5 policy documents
   → Crew management, customs, weather, failures, strikes
   → Output: 5 SOP files in data/documents/sops/
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+pricing_engine.py (230+ lines)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Class: PricingEngine
+Purpose: Dynamic pricing with intelligent surcharges
+
+Key Methods:
+  calculate_quote(origin, destination, weight, mode)
+    → Parses weight units (kg, tons, tonnes)
+    → Detects implicit preferences (fastest→Air, cheapest→Sea)
+    → Looks up base rates from rates.csv
+    → Calculates surcharges:
+      • Capacity surcharge: 10% (from lane_utilization.json)
+      • Urgency surcharge: 15% (if is_priority flag)
+      • Congestion surcharge: 20% (if destination congested)
+    → Returns multi-carrier pricing with transit times
+    
+  convert_weight_to_kg(weight_str, unit)
+    → Supports: kg, kilograms, tons, tonnes
+    → Auto-converts: 1 ton = 1000 kg
+    → Handles decimals: 2.5 tons = 2500 kg
+    
+  calculate_surcharges(lane_key, is_priority)
+    → Loads lane_utilization.json
+    → Calculates capacity surcharge from utilization %
+    → Applies urgency and congestion factors
+    → Returns: total_surcharge_percent
+
+Example Calculation:
+  Input: "Shanghai to LA, 500kg, fastest"
+  → Mode: Air (detected from "fastest")
+  → Base rate: $1.50/kg
+  → Weight: 500kg
+  → Surcharges: Capacity 10% + Urgency 15% = 25%
+  → Final: $1.50 × 500 × 1.25 = $937.50
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</div>
                 
                 <h3>3. Application Logic (app.py)</h3>
@@ -701,7 +738,8 @@ Index: Automatic (ChromaDB handles internally)</div>
 │  Keyword-based routing - NO LLM overhead                        │
 │  • tracker_keywords: ["shp-", "shipment", "where", "status"]   │
 │  • knowledge_keywords: ["policy", "rules", "customs", "why"]   │
-│  • sales_keywords: ["quote", "price", "cost", "rate"]          │
+│  • sales_keywords: ["quote", "price", "cost", "rate",          │
+│                     "fastest", "cheapest", "quickest"]         │
 │  • Route to appropriate agent node                             │
 └────────────────────────────────────────────────────────────────┘
                             │
@@ -766,20 +804,86 @@ def consult_policy_documents(question: str) -> str:
     # Return top-3 results with excerpts
     
 @tool
-def calculate_quote(origin: str, destination: str, weight_kg: float) -> str:
-    """Generate shipping quote from rates database.
+def calculate_quote(origin: str, destination: str, weight_kg: float, mode: str = None) -> str:
+    """Generate shipping quote with dynamic pricing and surcharges.
     
     Args:
         origin: Origin city/country
         destination: Destination city/country
-        weight_kg: Shipment weight in kilograms
+        weight_kg: Shipment weight (supports: kg, tons, tonnes with decimals)
+        mode: Shipping mode (Air/Sea/Road) - optional, auto-detected from preferences
     
     Returns:
-        Quote with carrier options and pricing
+        Quote with multi-carrier pricing, surcharges, and preference messaging
+        
+    Features:
+        • Weight unit conversion: kg, kilograms, tons, tonnes (1 ton = 1000 kg)
+        • Implicit preferences: "fastest"→Air, "cheapest"→Sea
+        • Conversation history context for incomplete queries
+        • Dynamic surcharges: Capacity (10%) + Urgency (15%) + Congestion (20%)
+        • Multi-carrier comparison: Air (1-4d), Sea (15-30d), Road (5-12d)
+    
+    Examples:
+        "Shanghai to LA, 500kg" → Returns all 3 modes
+        "Shanghai to LA 500kg Air" → Returns Air mode only
+        "Shanghai to LA, fastest, 500kg" → Detects Air preference
+        "I need the cheapest option for 2 tons" → Detects tons + Sea preference
     """
-    # Query rates.csv
-    # Calculate pricing for all matching routes
-    # Return formatted quote with multiple carriers</div>
+    # Parse weight and convert to kg
+    # Detect implicit preferences from query
+    # Check conversation history for context
+    # Look up rates and surcharges
+    # Calculate final pricing
+    # Return formatted quote with preference messaging</div>
+                
+                <h3>Agent Tools Enhancement Details (src/agents/tools.py - 591 lines)</h3>
+                <div class="code-block">Key Enhancements (Latest Implementation):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. WEIGHT UNIT CONVERSION (Lines 320-350)
+   ──────────────────────────────────────
+   regex_patterns = {
+       'kg': r'(\d+(?:\.\d+)?)\s*(?:kg|kilograms?)',
+       'tons': r'(\d+(?:\.\d+)?)\s*(?:tons?|tonnes?)',
+   }
+   
+   Supports:
+   ✓ 500kg, 500 kg, 500 kilograms
+   ✓ 2.5 tons, 2.5 tonnes, 2 tons
+   ✓ Automatic conversion: 1 ton = 1000 kg
+   
+   Result: Always normalizes to kg internally
+   
+2. IMPLICIT PREFERENCE DETECTION (Lines 380-410)
+   ──────────────────────────────────────────────
+   Fastest Keywords: ["fastest", "quickest", "urgent"]
+   → Maps to: Air mode (1-4 days)
+   → Adds: "Based on your request for the fastest delivery..."
+   
+   Cheapest Keywords: ["cheapest", "economical", "budget", "lowest"]
+   → Maps to: Sea mode (15-30 days)
+   → Adds: "Based on your request for the most economical option..."
+   
+   Priority: Implicit preferences checked BEFORE explicit mode
+   
+3. INCOMPLETE QUERY HANDLING (Lines 315-345)
+   ─────────────────────────────────────────
+   If origin/destination/weight missing:
+   1. Search conversation history for previous shipments
+   2. Extract source and weight from matching history
+   3. Ask user for missing information intelligently
+   4. Resume quote generation with populated fields
+   
+4. PRICING INTEGRATION (Lines 450-510)
+   ──────────────────────────────────
+   Returns markdown table with:
+   | Carrier | Mode | Base Rate | Surcharges | Final Price | Transit |
+   |---------|------|-----------|-----------|------------|---------|
+   | Maersk  | Sea  | $1.00/kg  | 30%       | $1.30/kg   | 20 days |
+   | Fedex   | Air  | $2.50/kg  | 25%       | $3.13/kg   | 3 days  |
+   
+   Revenue Mode: Tracks pricing uplift (standard vs dynamic)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</div>
                 
                 <h3>RAG Engine (Retrieval Augmented Generation)</h3>
                 <table>

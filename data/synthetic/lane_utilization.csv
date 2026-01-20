@@ -1,0 +1,51 @@
+Origin,Destination,Mode,Current_Capacity_Pct,Demand_Index
+"Shanghai, China","Los Angeles, USA",Sea,0.606,1.4848
+"Shanghai, China","Los Angeles, USA",Air,0.9229,1.3876
+"Mumbai, India","London, UK",Sea,0.8026,1.4697
+"Mumbai, India","London, UK",Air,0.7293,1.4474
+"New York, USA","Rotterdam, Netherlands",Sea,0.4858,1.2989
+"New York, USA","Rotterdam, Netherlands",Air,0.4858,1.4609
+Singapore,"Hamburg, Germany",Sea,0.4319,1.0442
+Singapore,"Hamburg, Germany",Air,0.8764,1.098
+"Dubai, UAE","Rotterdam, Netherlands",Sea,0.7306,1.0226
+"Dubai, UAE","Rotterdam, Netherlands",Air,0.7894,1.1627
+"London, UK","Paris, France",Sea,0.4113,1.1943
+"London, UK","Paris, France",Air,0.9335,1.1357
+"London, UK","Paris, France",Road,0.8578,1.4144
+"Hamburg, Germany","Amsterdam, Netherlands",Sea,0.5168,1.1784
+"Hamburg, Germany","Amsterdam, Netherlands",Air,0.5,1.1405
+"Hamburg, Germany","Amsterdam, Netherlands",Road,0.5009,1.2713
+"Los Angeles, USA","Seattle, USA",Sea,0.5673,1.0705
+"Los Angeles, USA","Seattle, USA",Air,0.6886,1.4011
+"Los Angeles, USA","Seattle, USA",Road,0.6376,1.0373
+"Shanghai, China","Beijing, China",Sea,0.5602,1.4934
+"Shanghai, China","Beijing, China",Air,0.7365,1.3861
+"Shanghai, China","Beijing, China",Road,0.4767,1.0994
+"Mumbai, India","Delhi, India",Sea,0.5607,1.0028
+"Mumbai, India","Delhi, India",Air,0.6015,1.4077
+"Mumbai, India","Delhi, India",Road,0.6508,1.3534
+"Dubai, UAE","Rotterdam, Netherlands",Sea,0.8318,1.3645
+"Los Angeles, USA","Seattle, USA",Sea,0.5098,1.3856
+"Shanghai, China","Los Angeles, USA",Sea,0.6828,1.037
+"Mumbai, India","Delhi, India",Air,0.7258,1.1792
+"London, UK","Paris, France",Air,0.4255,1.0579
+"Dubai, UAE","Rotterdam, Netherlands",Air,0.7341,1.4316
+"Hamburg, Germany","Amsterdam, Netherlands",Sea,0.4938,1.3116
+"Shanghai, China","Los Angeles, USA",Air,0.4358,1.1654
+"Mumbai, India","Delhi, India",Sea,0.9219,1.0318
+"New York, USA","Rotterdam, Netherlands",Air,0.9311,1.1555
+"Mumbai, India","London, UK",Sea,0.8446,1.1626
+"London, UK","Paris, France",Road,0.5675,1.3648
+"Hamburg, Germany","Amsterdam, Netherlands",Road,0.4537,1.3188
+"Mumbai, India","London, UK",Air,0.7763,1.4436
+"New York, USA","Rotterdam, Netherlands",Sea,0.6421,1.2361
+"Shanghai, China","Beijing, China",Air,0.4671,1.0598
+"Los Angeles, USA","Seattle, USA",Air,0.6723,1.3566
+"Shanghai, China","Beijing, China",Road,0.4189,1.3804
+"Los Angeles, USA","Seattle, USA",Road,0.9001,1.2806
+"Mumbai, India","Delhi, India",Road,0.5423,1.3855
+Singapore,"Hamburg, Germany",Air,0.7644,1.2469
+"London, UK","Paris, France",Sea,0.5714,1.2614
+"Hamburg, Germany","Amsterdam, Netherlands",Air,0.686,1.2138
+"Shanghai, China","Beijing, China",Sea,0.7007,1.0127
+Singapore,"Hamburg, Germany",Sea,0.5017,1.0539
